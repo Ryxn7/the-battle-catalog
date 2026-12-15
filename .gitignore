@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files: never commit real keys. Only the placeholder template is tracked.
+.env
+.env.*
+!.env.example
+
+# Internal project notes, kept locally (still tracked in the private backup repo)
+CLAUDE.md
+
+# Local tool state (Claude Code settings + skills, impeccable design-tool cache)
+.claude/
+.impeccable/
+
+# Editor/OS noise
+.DS_Store
+Thumbs.db
+*.log

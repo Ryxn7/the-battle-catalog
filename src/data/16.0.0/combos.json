@@ -1,0 +1,4197 @@
+{
+ "source": "https://battlecats.miraheze.org Module:Lineup/combos2.json",
+ "count": 265,
+ "combos": [
+  {
+   "name": "Cat Army",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Behind Closed Doors",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     13,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cap'n Ahab",
+   "buff": "Base Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     51,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Deathrock",
+   "buff": "Cannon Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     19,
+     0
+    ],
+    [
+     148,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cool Japan",
+   "buff": "Unit Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     18,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     61,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Sunbathers",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     6,
+     2
+    ],
+    [
+     199,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sound of Wings",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     56,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Choppers",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     13,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     72,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Apples and Oranges",
+   "buff": "Base Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     14,
+     1
+    ],
+    [
+     39,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Take a Bow",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     1,
+     0
+    ],
+    [
+     169,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sister Act",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     16,
+     0
+    ],
+    [
+     131,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Hecks Angels",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     17,
+     1
+    ],
+    [
+     158,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Lingerie Special",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     123,
+     1
+    ],
+    [
+     15,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "In Bloom",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     72,
+     1
+    ],
+    [
+     127,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Childhood Friends",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     269,
+     0
+    ],
+    [
+     209,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Rawhide",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     4,
+     0
+    ],
+    [
+     145,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Puppeteers Guild",
+   "buff": "Cannon Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     226,
+     0
+    ],
+    [
+     126,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pyon Pyon for Two",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     37,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Helping Hand",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     30,
+     0
+    ],
+    [
+     9,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Fall in Love",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     56,
+     1
+    ],
+    [
+     109,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Frog Prince",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     150,
+     1
+    ],
+    [
+     18,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Treasured Grandchild",
+   "buff": "Cannon Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     59,
+     0
+    ],
+    [
+     132,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "No Stage Fright",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     9,
+     0
+    ],
+    [
+     41,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Biohazard",
+   "buff": "Research Power Up",
+   "size": "Sm",
+   "cats": [
+    [
+     19,
+     0
+    ],
+    [
+     11,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Midsummer Sun",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     127,
+     1
+    ],
+    [
+     38,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Reindeer's Gift",
+   "buff": "Starting Money Up",
+   "size": "Sm",
+   "cats": [
+    [
+     74,
+     0
+    ],
+    [
+     244,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Silver Screen",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     153,
+     1
+    ],
+    [
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Long-Legged",
+   "buff": "\"Slow\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     3,
+     0
+    ],
+    [
+     168,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Life of the Party",
+   "buff": "Base Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     128,
+     1
+    ],
+    [
+     32,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Good Jobs!",
+   "buff": "XP Rewards Up",
+   "size": "Sm",
+   "cats": [
+    [
+     237,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Thirteen",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     239,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Itchy Riches",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     238,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Attack of the Li'ls",
+   "buff": "Unit Speed Up",
+   "size": "M",
+   "cats": [
+    [
+     209,
+     0
+    ],
+    [
+     210,
+     0
+    ],
+    [
+     211,
+     0
+    ],
+    [
+     245,
+     0
+    ],
+    [
+     246,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "X-Files",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     197,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Legs for Days",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     3,
+     1
+    ],
+    [
+     94,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Art History",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     148,
+     1
+    ],
+    [
+     60,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Moby Dick",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     51,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     97,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Back to School",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     6,
+     0
+    ],
+    [
+     97,
+     0
+    ],
+    [
+     74,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Eye of the Storm",
+   "buff": "Unit Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     60,
+     0
+    ],
+    [
+     88,
+     0
+    ],
+    [
+     78,
+     0
+    ],
+    [
+     126,
+     0
+    ],
+    [
+     154,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Mo' Hawks",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     0,
+     2
+    ],
+    [
+     98,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Saucers",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     5,
+     1
+    ],
+    [
+     96,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mecha",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     78,
+     1
+    ],
+    [
+     81,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Macho Man",
+   "buff": "\"Strengthen\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     3,
+     2
+    ],
+    [
+     9,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Bouncing Four",
+   "buff": "Starting Money Up",
+   "size": "M",
+   "cats": [
+    [
+     123,
+     1
+    ],
+    [
+     88,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pulling Strings",
+   "buff": "Starting Money Up",
+   "size": "Sm",
+   "cats": [
+    [
+     52,
+     1
+    ],
+    [
+     126,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "King and Queen",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     7,
+     2
+    ],
+    [
+     42,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Enter The Ninja",
+   "buff": "Unit Speed Up",
+   "size": "M",
+   "cats": [
+    [
+     18,
+     0
+    ],
+    [
+     261,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Troubled Youth",
+   "buff": "\"Strengthen\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     130,
+     0
+    ],
+    [
+     194,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Duet",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     16,
+     0
+    ],
+    [
+     148,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Firewatch",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     7,
+     0
+    ],
+    [
+     98,
+     0
+    ],
+    [
+     203,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pork on Rice",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     106,
+     0
+    ],
+    [
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Smiles at Cats",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     0,
+     0
+    ],
+    [
+     107,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Lion King",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     4,
+     2
+    ],
+    [
+     109,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Peach 'n Banana",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     136,
+     0
+    ],
+    [
+     14,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Honnoji's Curse",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     128,
+     0
+    ],
+    [
+     73,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cool in the Heat",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     42,
+     0
+    ],
+    [
+     127,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Apollo Mission",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     78,
+     0
+    ],
+    [
+     138,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bony Bone",
+   "buff": "Research Power Up",
+   "size": "Sm",
+   "cats": [
+    [
+     52,
+     1
+    ],
+    [
+     19,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Chivalry and Candy",
+   "buff": "\"Slow\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     85,
+     0
+    ],
+    [
+     20,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Ratings Competition",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     196,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cats 'n Tanks",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     63,
+     0
+    ],
+    [
+     81,
+     0
+    ],
+    [
+     80,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Headband",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     63,
+     0
+    ],
+    [
+     70,
+     1
+    ],
+    [
+     136,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Watch Me Whip",
+   "buff": "Cannon Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     13,
+     0
+    ],
+    [
+     122,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Masquerade",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     130,
+     0
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     80,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Crazy Hearts",
+   "buff": "Starting Money Up",
+   "size": "L",
+   "cats": [
+    [
+     91,
+     0
+    ],
+    [
+     92,
+     0
+    ],
+    [
+     93,
+     0
+    ],
+    [
+     94,
+     0
+    ],
+    [
+     95,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Power of Darkness",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     2,
+     2
+    ],
+    [
+     13,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Gross!!!",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     3,
+     0
+    ],
+    [
+     94,
+     0
+    ],
+    [
+     176,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Nyanko, Inc.",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     70,
+     0
+    ],
+    [
+     122,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Seasons of Love",
+   "buff": "\"Strong\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     100,
+     0
+    ],
+    [
+     104,
+     0
+    ],
+    [
+     109,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Flash in the Pan",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     32,
+     1
+    ],
+    [
+     80,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Blossoming",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     72,
+     1
+    ],
+    [
+     79,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Bento Special",
+   "buff": "Starting Money Up",
+   "size": "M",
+   "cats": [
+    [
+     74,
+     1
+    ],
+    [
+     61,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Speak of the Devil",
+   "buff": "Bounty Up",
+   "size": "M",
+   "cats": [
+    [
+     44,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Classical Arts",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     126,
+     1
+    ],
+    [
+     152,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sportswoman",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     100,
+     1
+    ],
+    [
+     36,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gentlemen",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     80,
+     1
+    ],
+    [
+     49,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Spinners",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     17,
+     0
+    ],
+    [
+     104,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Longnecks",
+   "buff": "Worker Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     4,
+     1
+    ],
+    [
+     169,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Feel the Dance",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     22,
+     1
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     10,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Special Treatment",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     143,
+     0
+    ],
+    [
+     79,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Horror Movies",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     19,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     33,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cat High",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     201,
+     1
+    ],
+    [
+     31,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Spearfight",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     138,
+     0
+    ],
+    [
+     24,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Heart Beat",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     212,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Lolly Fanciers",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     15,
+     2
+    ],
+    [
+     172,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Master-Apprentice",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     10,
+     0
+    ],
+    [
+     132,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Three Kings",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     109,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Girlish Innocents",
+   "buff": "Base Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     100,
+     0
+    ],
+    [
+     150,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Headbanger's Ball",
+   "buff": "Starting Money Up",
+   "size": "M",
+   "cats": [
+    [
+     4,
+     0
+    ],
+    [
+     95,
+     0
+    ],
+    [
+     148,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Showoffs",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     17,
+     2
+    ],
+    [
+     154,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sweets",
+   "buff": "Cannon Recharge Up",
+   "size": "M",
+   "cats": [
+    [
+     15,
+     2
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     176,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Pointy Bits",
+   "buff": "\"Strengthen\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     240,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Yesterday's Enemy",
+   "buff": "Cannon Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     130,
+     0
+    ],
+    [
+     172,
+     0
+    ],
+    [
+     268,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Punchpunchpunch!",
+   "buff": "Unit Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     8,
+     0
+    ],
+    [
+     99,
+     0
+    ],
+    [
+     100,
+     0
+    ],
+    [
+     34,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Lust for Battle",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     2,
+     0
+    ],
+    [
+     130,
+     0
+    ],
+    [
+     44,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Punish the Lewd",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     80,
+     1
+    ],
+    [
+     257,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Team of Two",
+   "buff": "Unit Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     152,
+     0
+    ],
+    [
+     81,
+     0
+    ],
+    [
+     123,
+     0
+    ],
+    [
+     104,
+     0
+    ],
+    [
+     88,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Double Typhoon",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     75,
+     0
+    ],
+    [
+     267,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Trick of the Wind",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     267,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "IT Crowd",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     260,
+     0
+    ],
+    [
+     35,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Aerial Recon",
+   "buff": "Research Power Up",
+   "size": "M",
+   "cats": [
+    [
+     5,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     260,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Under Arrest",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     212,
+     0
+    ],
+    [
+     79,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Cat Circus",
+   "buff": "Starting Money Up",
+   "size": "M",
+   "cats": [
+    [
+     4,
+     2
+    ],
+    [
+     130,
+     0
+    ],
+    [
+     226,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Checkered Skirt",
+   "buff": "Research Power Up",
+   "size": "Sm",
+   "cats": [
+    [
+     23,
+     0
+    ],
+    [
+     159,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Double Date",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     152,
+     0
+    ],
+    [
+     81,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Lazing About",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     33,
+     0
+    ],
+    [
+     79,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Curses!!!",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     128,
+     0
+    ],
+    [
+     70,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Immodest Modesty",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     23,
+     2
+    ],
+    [
+     51,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Jibbly Studio",
+   "buff": "Cannon Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     5,
+     2
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     55,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Pumpkinpants",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     3,
+     1
+    ],
+    [
+     227,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Paranormal Activity",
+   "buff": "Worker Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     38,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Liver Trouble",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     79,
+     0
+    ],
+    [
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Age of Dinosaurs",
+   "buff": "Base Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     7,
+     0
+    ],
+    [
+     46,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Toying Around",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     147,
+     0
+    ],
+    [
+     127,
+     0
+    ],
+    [
+     81,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rich and Poor",
+   "buff": "Starting Money Up",
+   "size": "Sm",
+   "cats": [
+    [
+     0,
+     0
+    ],
+    [
+     129,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Koi And Dragon",
+   "buff": "Cannon Recharge Up",
+   "size": "M",
+   "cats": [
+    [
+     104,
+     0
+    ],
+    [
+     86,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Playing Slayer",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     2,
+     1
+    ],
+    [
+     177,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "As Above, So Below",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     5,
+     2
+    ],
+    [
+     83,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Future of War",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     195,
+     0
+    ],
+    [
+     260,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bazooka Bros.",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     11,
+     1
+    ],
+    [
+     268,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Rivalry",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     268,
+     0
+    ],
+    [
+     24,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Heavenly Kings",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     71,
+     2
+    ],
+    [
+     25,
+     2
+    ],
+    [
+     95,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Sweep the Area",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     11,
+     0
+    ],
+    [
+     87,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Steel Saviors",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     81,
+     1
+    ],
+    [
+     43,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Galactic Travel",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     78,
+     0
+    ],
+    [
+     135,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Struck by Lightning",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     76,
+     0
+    ],
+    [
+     19,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Neckless Chic",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     8,
+     2
+    ],
+    [
+     171,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Blue Lagoon",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     134,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Dog Gods",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     130,
+     0
+    ],
+    [
+     258,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Volcanic Fury",
+   "buff": "Cannon Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     125,
+     0
+    ],
+    [
+     97,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Cursed Strength",
+   "buff": "Cannon Recharge Up",
+   "size": "M",
+   "cats": [
+    [
+     70,
+     1
+    ],
+    [
+     57,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Secret Agency",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     18,
+     0
+    ],
+    [
+     134,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Living in Love",
+   "buff": "Cannon Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     100,
+     0
+    ],
+    [
+     259,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Jungle Women",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     130,
+     0
+    ],
+    [
+     105,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Dreams of Flying",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     135,
+     0
+    ],
+    [
+     18,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Offering to the Gods",
+   "buff": "Base Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     271,
+     0
+    ],
+    [
+     74,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Blessed Strength",
+   "buff": "Cannon Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     24,
+     2
+    ],
+    [
+     84,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Gang of Killers",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     212,
+     1
+    ],
+    [
+     268,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Classic Headwear",
+   "buff": "Cannon Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     282,
+     0
+    ],
+    [
+     137,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Arm Day Everyday",
+   "buff": "Unit Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     170,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Like a Record, Baby",
+   "buff": "Cannon Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     124,
+     1
+    ],
+    [
+     267,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Blessed Business",
+   "buff": "Worker Max Up",
+   "size": "M",
+   "cats": [
+    [
+     272,
+     0
+    ],
+    [
+     260,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "My Very Best Friend",
+   "buff": "\"Witch Killer\" Effects Up",
+   "size": "XL",
+   "cats": [
+    [
+     299,
+     0
+    ],
+    [
+     300,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Hot, Fresh 'n' Fast",
+   "buff": "Bounty Up",
+   "size": "M",
+   "cats": [
+    [
+     303,
+     0
+    ],
+    [
+     283,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Commuter Life",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     70,
+     0
+    ],
+    [
+     284,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Take Me Out",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     201,
+     1
+    ],
+    [
+     287,
+     0
+    ],
+    [
+     38,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Green Thumb",
+   "buff": "Starting Money Up",
+   "size": "Sm",
+   "cats": [
+    [
+     308,
+     0
+    ],
+    [
+     127,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Purple Heart",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     304,
+     0
+    ],
+    [
+     79,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Marine Tours",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     305,
+     1
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     311,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Pedal Powered",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     306,
+     0
+    ],
+    [
+     17,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Nationals",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     201,
+     1
+    ],
+    [
+     307,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Trainspotting",
+   "buff": "Cannon Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     284,
+     0
+    ],
+    [
+     149,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Brunch Rush",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     273,
+     1
+    ],
+    [
+     153,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Black & White",
+   "buff": "Worker Max Up",
+   "size": "Sm",
+   "cats": [
+    [
+     319,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Royal Submariner",
+   "buff": "Worker Start Level Up",
+   "size": "Sm",
+   "cats": [
+    [
+     316,
+     0
+    ],
+    [
+     109,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cutting Edge",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     286,
+     0
+    ],
+    [
+     260,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Contest of Champs",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     325,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     100,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Put On Ice",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     152,
+     0
+    ],
+    [
+     324,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Greatswords",
+   "buff": "Cannon Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     323,
+     0
+    ],
+    [
+     125,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Thanks for All",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     342,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "You Will Find Happiness",
+   "buff": "\"EVA Angel Killer\" Effects Up",
+   "size": "XL",
+   "cats": [
+    [
+     402,
+     0
+    ],
+    [
+     405,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Miracle Performance",
+   "buff": "\"Critical\" Rate Up",
+   "size": "M",
+   "cats": [
+    [
+     16,
+     0
+    ],
+    [
+     418,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Roasted Marshmallow",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     359,
+     0
+    ],
+    [
+     176,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Meowin' in the Rain",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     360,
+     0
+    ],
+    [
+     343,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Chance of Tornado",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     361,
+     0
+    ],
+    [
+     267,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "High Voltage",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     401,
+     0
+    ],
+    [
+     260,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Two As One",
+   "buff": "Cannon Recharge Up",
+   "size": "M",
+   "cats": [
+    [
+     351,
+     0
+    ],
+    [
+     123,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Boiled Egg",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     417,
+     0
+    ],
+    [
+     329,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cheating Heart?",
+   "buff": "Research Power Up",
+   "size": "M",
+   "cats": [
+    [
+     431,
+     0
+    ],
+    [
+     21,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Part-Time Coworkers",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     397,
+     1
+    ],
+    [
+     273,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Imperial Court",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     338,
+     0
+    ],
+    [
+     81,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Soft and Flexible",
+   "buff": "Base Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     436,
+     0
+    ],
+    [
+     176,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Power in Numbers",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     427,
+     0
+    ],
+    [
+     63,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Scantily Clad",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     336,
+     1
+    ],
+    [
+     23,
+     0
+    ],
+    [
+     15,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cosplay Fans",
+   "buff": "\"Strengthen\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     357,
+     1
+    ],
+    [
+     70,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Post-Apocalypse",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     322,
+     1
+    ],
+    [
+     17,
+     1
+    ],
+    [
+     14,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kimono Champs",
+   "buff": "Research Power Up",
+   "size": "L",
+   "cats": [
+    [
+     334,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     282,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Growth Spurt",
+   "buff": "Worker Max Up",
+   "size": "M",
+   "cats": [
+    [
+     358,
+     0
+    ],
+    [
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Dragons Old and Young",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     396,
+     0
+    ],
+    [
+     312,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wheels of Fate",
+   "buff": "Cannon Recharge Up",
+   "size": "M",
+   "cats": [
+    [
+     439,
+     0
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     14,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Independence Day",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     355,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     247,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Fresh Catch",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "L",
+   "cats": [
+    [
+     335,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     311,
+     0
+    ],
+    [
+     74,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Shields of all Sizes",
+   "buff": "Bounty Up",
+   "size": "Sm",
+   "cats": [
+    [
+     505,
+     0
+    ],
+    [
+     210,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Co-op Mode",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     502,
+     0
+    ],
+    [
+     74,
+     0
+    ],
+    [
+     104,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Bad Guys",
+   "buff": "Research Power Up",
+   "size": "L",
+   "cats": [
+    [
+     519,
+     0
+    ],
+    [
+     172,
+     0
+    ],
+    [
+     319,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cat Ears",
+   "buff": "\"Slow\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     496,
+     0
+    ],
+    [
+     268,
+     0
+    ],
+    [
+     16,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "I Want To Be A Teacher",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     542,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Spinning Out",
+   "buff": "Starting Money Up",
+   "size": "Sm",
+   "cats": [
+    [
+     558,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Offshore Accounts",
+   "buff": "Starting Money Up",
+   "size": "M",
+   "cats": [
+    [
+     238,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Ninjutsu Cute",
+   "buff": "\"Critical\" Rate Up",
+   "size": "Sm",
+   "cats": [
+    [
+     397,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Clear Skies",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     287,
+     2
+    ],
+    [
+     376,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Drinking Age",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     528,
+     1
+    ],
+    [
+     452,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Witch Trial",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     55,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Breakfast in Undies",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     153,
+     0
+    ],
+    [
+     15,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Street Bazaar",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     146,
+     0
+    ],
+    [
+     303,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Working Vacation",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     40,
+     0
+    ],
+    [
+     14,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Dragon Driller",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     443,
+     1
+    ],
+    [
+     312,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mythic Driver",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     444,
+     1
+    ],
+    [
+     313,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Brave Cutter",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     445,
+     1
+    ],
+    [
+     211,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Whale Digger",
+   "buff": "\"Critical\" Rate Up",
+   "size": "Sm",
+   "cats": [
+    [
+     446,
+     1
+    ],
+    [
+     311,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sexy Sawer",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     447,
+     1
+    ],
+    [
+     245,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mini-Saurus",
+   "buff": "Research Power Up",
+   "size": "Sm",
+   "cats": [
+    [
+     209,
+     1
+    ],
+    [
+     46,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Little Warriors",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     210,
+     1
+    ],
+    [
+     149,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Micro Fighters",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     211,
+     1
+    ],
+    [
+     47,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Minicyclone",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     245,
+     1
+    ],
+    [
+     38,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Big Game Hunter",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     246,
+     1
+    ],
+    [
+     49,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mystery Club",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     247,
+     1
+    ],
+    [
+     308,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Don't Mess With Me!",
+   "buff": "Worker Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     624,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Triple Single",
+   "buff": "Unit Speed Up",
+   "size": "M",
+   "cats": [
+    [
+     626,
+     0
+    ],
+    [
+     627,
+     0
+    ],
+    [
+     628,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Dance a Little, Eat a Little",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     311,
+     1
+    ],
+    [
+     495,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tiny Ancient Hunt",
+   "buff": "Unit Attack Up",
+   "size": "Sm",
+   "cats": [
+    [
+     312,
+     1
+    ],
+    [
+     37,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Étoile minimum",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     313,
+     1
+    ],
+    [
+     41,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sacrifice",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     617,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Warriors of Justice",
+   "buff": "Cannon Recharge Up",
+   "size": "L",
+   "cats": [
+    [
+     525,
+     1
+    ],
+    [
+     78,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "One-Way Ticket to Hell",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     534,
+     1
+    ],
+    [
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Going Stones",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     569,
+     0
+    ],
+    [
+     324,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cat Transport",
+   "buff": "Worker Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     594,
+     0
+    ],
+    [
+     658,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Dream Box",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     607,
+     0
+    ],
+    [
+     14,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Land-Air Assault",
+   "buff": "Unit Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     632,
+     2
+    ],
+    [
+     96,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Forbidden Compound",
+   "buff": "Cannon Recharge Up",
+   "size": "Sm",
+   "cats": [
+    [
+     619,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Berserkers",
+   "buff": "Bounty Up",
+   "size": "L",
+   "cats": [
+    [
+     618,
+     2
+    ],
+    [
+     323,
+     2
+    ],
+    [
+     99,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Truant Angel",
+   "buff": "\"Strong\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     642,
+     2
+    ],
+    [
+     669,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Dark End to the Holiday",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     631,
+     2
+    ],
+    [
+     442,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Elohim, Essaim",
+   "buff": "\"Slow\" Effects Up",
+   "size": "L",
+   "cats": [
+    [
+     617,
+     2
+    ],
+    [
+     93,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     247,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Wicked Flames",
+   "buff": "Unit Defense Up",
+   "size": "M",
+   "cats": [
+    [
+     620,
+     2
+    ],
+    [
+     663,
+     2
+    ],
+    [
+     319,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Bustin' Phantoms",
+   "buff": "Research Power Up",
+   "size": "Sm",
+   "cats": [
+    [
+     633,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Violated Chivalry",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     634,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Anger Management",
+   "buff": "Worker Start Level Up",
+   "size": "M",
+   "cats": [
+    [
+     625,
+     2
+    ],
+    [
+     621,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Bring it On!",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     721,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Go to Hell!",
+   "buff": "\"Weaken\" Effects Up",
+   "size": "L",
+   "cats": [
+    [
+     559,
+     2
+    ],
+    [
+     227,
+     2
+    ],
+    [
+     268,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Hunting Club",
+   "buff": "\"Slow\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     647,
+     0
+    ],
+    [
+     130,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Like the Wind",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     649,
+     1
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     545,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Catcademy Anthem",
+   "buff": "Research Power Up",
+   "size": "L",
+   "cats": [
+    [
+     650,
+     0
+    ],
+    [
+     651,
+     0
+    ],
+    [
+     652,
+     0
+    ],
+    [
+     696,
+     0
+    ],
+    [
+     735,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Full Transparency",
+   "buff": "Bounty Up",
+   "size": "M",
+   "cats": [
+    [
+     655,
+     1
+    ],
+    [
+     382,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Dragon Aquarium",
+   "buff": "Unit Speed Up",
+   "size": "M",
+   "cats": [
+    [
+     660,
+     0
+    ],
+    [
+     311,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Windburst",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "L",
+   "cats": [
+    [
+     668,
+     1
+    ],
+    [
+     24,
+     1
+    ],
+    [
+     659,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Zero-Gravity Tour",
+   "buff": "Cannon Recharge Up",
+   "size": "L",
+   "cats": [
+    [
+     674,
+     1
+    ],
+    [
+     247,
+     1
+    ],
+    [
+     260,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "#TopSecret",
+   "buff": "\"Critical\" Rate Up",
+   "size": "Sm",
+   "cats": [
+    [
+     397,
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Dark Contract",
+   "buff": "Starting Money Up",
+   "size": "L",
+   "cats": [
+    [
+     682,
+     1
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     211,
+     2
+    ],
+    [
+     531,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "David Beats Goliath",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     692,
+     0
+    ],
+    [
+     209,
+     0
+    ],
+    [
+     313,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Thunder Heel Drop",
+   "buff": "Unit Defense Up",
+   "size": "Sm",
+   "cats": [
+    [
+     698,
+     0
+    ],
+    [
+     245,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Sigh of Relief",
+   "buff": "Research Power Up",
+   "size": "M",
+   "cats": [
+    [
+     712,
+     1
+    ],
+    [
+     98,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pop!",
+   "buff": "Worker Max Up",
+   "size": "M",
+   "cats": [
+    [
+     784,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Traffic Violation",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     715,
+     0
+    ],
+    [
+     14,
+     1
+    ],
+    [
+     17,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Steel Tennis",
+   "buff": "Unit Speed Up",
+   "size": "M",
+   "cats": [
+    [
+     719,
+     0
+    ],
+    [
+     675,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Wartime Burial",
+   "buff": "\"Strengthen\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     723,
+     0
+    ],
+    [
+     24,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Insatiable Hunger",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     725,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cosmic Warriors",
+   "buff": "Starting Money Up",
+   "size": "M",
+   "cats": [
+    [
+     733,
+     0
+    ],
+    [
+     78,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "By Gun and Sword",
+   "buff": "\"Knockback\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     754,
+     0
+    ],
+    [
+     11,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Red Strike",
+   "buff": "\"Kaijin Slayer\" Effects Activated",
+   "size": "",
+   "cats": [
+    [
+     831,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Blue Strike",
+   "buff": "Research Power Up",
+   "size": "XL",
+   "cats": [
+    [
+     832,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Yellow Strike",
+   "buff": "\"Immune to Waves\" Effects Activated",
+   "size": "",
+   "cats": [
+    [
+     833,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Green Strike",
+   "buff": "Deploy Cost Down",
+   "size": "XL",
+   "cats": [
+    [
+     834,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Pink Strike",
+   "buff": "Unit Speed Up",
+   "size": "XL",
+   "cats": [
+    [
+     835,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Royal Barrage",
+   "buff": "Unit Attack Up",
+   "size": "M",
+   "cats": [
+    [
+     760,
+     0
+    ],
+    [
+     109,
+     1
+    ],
+    [
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gold and Silver Strike",
+   "buff": "Immunity to Surge Activated",
+   "size": "",
+   "cats": [
+    [
+     857,
+     0
+    ],
+    [
+     858,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Primal Fear",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     769,
+     1
+    ],
+    [
+     531,
+     2
+    ],
+    [
+     697,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Wilderness Wail",
+   "buff": "\"Massive Damage\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     763,
+     0
+    ],
+    [
+     659,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Traffic Safety Week",
+   "buff": "\"Slow\" Effects Up",
+   "size": "M",
+   "cats": [
+    [
+     774,
+     0
+    ],
+    [
+     17,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "PAC-MAN Fever",
+   "buff": "\"Resistant\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     866,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Welcome!",
+   "buff": "Unit Speed Up",
+   "size": "Sm",
+   "cats": [
+    [
+     874,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Only one of us leaves!",
+   "buff": "Starting Money Up",
+   "size": "Sm",
+   "cats": [
+    [
+     874,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Reserve Element",
+   "buff": "Cannon Recharge Up",
+   "size": "M",
+   "cats": [
+    [
+     781,
+     1
+    ],
+    [
+     689,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Physical Exorcism",
+   "buff": "\"Freeze\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     799,
+     0
+    ],
+    [
+     665,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Love Me To Death",
+   "buff": "\"Strengthen\" Effects Up",
+   "size": "Sm",
+   "cats": [
+    [
+     880,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2376 @@
+{
+ "source": "https://git.battlecatsmodding.org/fieryhenry/BCData/raw/branch/main/game_data/en/16.0.0/DataLocal/t_unit.csv + resLocal/Enemyname.tsv",
+ "enemies": {
+  "2": {
+   "name": "Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "3": {
+   "name": "Snache",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "4": {
+   "name": "Those Guys",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "5": {
+   "name": "Hippoe",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "6": {
+   "name": "Pigge",
+   "traits": [
+    "red"
+   ]
+  },
+  "7": {
+   "name": "Jackie Peng",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "8": {
+   "name": "Gory",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "9": {
+   "name": "Baa Baa",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "10": {
+   "name": "Sir Seal",
+   "traits": [
+    "red"
+   ]
+  },
+  "11": {
+   "name": "Le'boin",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "12": {
+   "name": "Kang Roo",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "13": {
+   "name": "One Horn",
+   "traits": [
+    "red"
+   ]
+  },
+  "14": {
+   "name": "Teacher Bear",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "15": {
+   "name": "Croco",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "16": {
+   "name": "B.B.Bunny",
+   "traits": [
+    "red"
+   ]
+  },
+  "17": {
+   "name": "Squire Rel",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "18": {
+   "name": "Assassin Bear",
+   "traits": [
+    "dark"
+   ]
+  },
+  "19": {
+   "name": "Shy Boy",
+   "traits": [
+    "red",
+    "floating"
+   ]
+  },
+  "20": {
+   "name": "The Face",
+   "traits": [
+    "floating"
+   ]
+  },
+  "23": {
+   "name": "Ms. Sign",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "24": {
+   "name": "Mooth",
+   "traits": [
+    "floating"
+   ]
+  },
+  "25": {
+   "name": "Evil Emperor Nyandam",
+   "traits": [
+    "red"
+   ]
+  },
+  "26": {
+   "name": "Teacher Bun Bun",
+   "traits": [
+    "floating"
+   ]
+  },
+  "33": {
+   "name": "Master A.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "34": {
+   "name": "R.Ost",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "35": {
+   "name": "Otta-smack-u",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "36": {
+   "name": "Kory",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "37": {
+   "name": "Camelle",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "38": {
+   "name": "Duche",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "39": {
+   "name": "Owlbrow",
+   "traits": [
+    "floating"
+   ]
+  },
+  "40": {
+   "name": "Bore",
+   "traits": [
+    "red"
+   ]
+  },
+  "41": {
+   "name": "THE SLOTH",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "42": {
+   "name": "Rain D.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "43": {
+   "name": "Dagshund",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "44": {
+   "name": "Celeboodle",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "45": {
+   "name": "H. Nah",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "46": {
+   "name": "Dober P.D",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "47": {
+   "name": "Ururun Wolf",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "48": {
+   "name": "Doge Dark",
+   "traits": [
+    "dark"
+   ]
+  },
+  "49": {
+   "name": "Metal Hippoe",
+   "traits": [
+    "metal"
+   ]
+  },
+  "50": {
+   "name": "St. Pigge the 2nd",
+   "traits": [
+    "red"
+   ]
+  },
+  "51": {
+   "name": "J.K. Bun Bun",
+   "traits": [
+    "red",
+    "floating"
+   ]
+  },
+  "52": {
+   "name": "Bun Bun Black",
+   "traits": [
+    "floating",
+    "dark"
+   ]
+  },
+  "53": {
+   "name": "Gory Dark",
+   "traits": [
+    "dark"
+   ]
+  },
+  "54": {
+   "name": "Shadow Boxer K",
+   "traits": [
+    "dark"
+   ]
+  },
+  "55": {
+   "name": "Director Kurosawah",
+   "traits": [
+    "dark"
+   ]
+  },
+  "56": {
+   "name": "Super Metal Hippoe",
+   "traits": [
+    "metal"
+   ]
+  },
+  "58": {
+   "name": "Metal One Horn",
+   "traits": [
+    "metal"
+   ]
+  },
+  "60": {
+   "name": "CyberFace",
+   "traits": [
+    "metal"
+   ]
+  },
+  "61": {
+   "name": "Sir Metal Seal",
+   "traits": [
+    "metal"
+   ]
+  },
+  "64": {
+   "name": "Chief Peng",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "65": {
+   "name": "Dark Emperor Santa",
+   "traits": [
+    "red",
+    "aku"
+   ]
+  },
+  "66": {
+   "name": "Red Cyclone",
+   "traits": [
+    "red",
+    "floating"
+   ]
+  },
+  "67": {
+   "name": "Lione Hippoe",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "68": {
+   "name": "Lucky Sloth",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "69": {
+   "name": "Bears Be Bare",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "71": {
+   "name": "White Cyclone",
+   "traits": [
+    "floating"
+   ]
+  },
+  "72": {
+   "name": "Dark Cyclone",
+   "traits": [
+    "floating",
+    "dark"
+   ]
+  },
+  "73": {
+   "name": "Metal Cyclone",
+   "traits": [
+    "metal"
+   ]
+  },
+  "77": {
+   "name": "Crazed Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "78": {
+   "name": "Crazed Tank Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "79": {
+   "name": "Crazed Axe Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "80": {
+   "name": "Crazed Gross Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "81": {
+   "name": "Crazed Cow Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "82": {
+   "name": "Crazed Bird Cat",
+   "traits": [
+    "floating"
+   ]
+  },
+  "83": {
+   "name": "Crazed Fish Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "84": {
+   "name": "Crazed Lizard Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "85": {
+   "name": "Crazed Titan Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "86": {
+   "name": "Teacher A",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "87": {
+   "name": "Samurai Doggy",
+   "traits": [
+    "red",
+    "dark"
+   ]
+  },
+  "89": {
+   "name": "Gory Groom",
+   "traits": [
+    "dark"
+   ]
+  },
+  "101": {
+   "name": "Sunny Celeboodle",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "102": {
+   "name": "Bearkini",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "103": {
+   "name": "Lord Enma",
+   "traits": [
+    "red"
+   ]
+  },
+  "104": {
+   "name": "Dashing Face",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "105": {
+   "name": "Ghost Doge",
+   "traits": [
+    "floating"
+   ]
+  },
+  "106": {
+   "name": "Ghost Snache",
+   "traits": [
+    "floating"
+   ]
+  },
+  "107": {
+   "name": "Ghost Baa Baa",
+   "traits": [
+    "floating"
+   ]
+  },
+  "108": {
+   "name": "Fireworks Guys (High-Yield)",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "109": {
+   "name": "Fireworks Guys (Low-Yield)",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "110": {
+   "name": "Mighty Gui Zuli",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "111": {
+   "name": "Hermit Peng",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "112": {
+   "name": "Master Da Xun",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "113": {
+   "name": "Pigge Back",
+   "traits": [
+    "red"
+   ]
+  },
+  "114": {
+   "name": "Divine Cyclone",
+   "traits": [
+    "angel"
+   ]
+  },
+  "115": {
+   "name": "Heavenly Hippoe",
+   "traits": [
+    "angel"
+   ]
+  },
+  "116": {
+   "name": "Gabriel",
+   "traits": [
+    "angel"
+   ]
+  },
+  "117": {
+   "name": "Angelic Gory",
+   "traits": [
+    "angel"
+   ]
+  },
+  "118": {
+   "name": "Angel Fanboy",
+   "traits": [
+    "metal"
+   ]
+  },
+  "119": {
+   "name": "Wall Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "120": {
+   "name": "Ginger Snache",
+   "traits": [
+    "red"
+   ]
+  },
+  "121": {
+   "name": "Sunfish Jones",
+   "traits": [
+    "angel"
+   ]
+  },
+  "125": {
+   "name": "Pigeon de Sable",
+   "traits": [
+    "floating"
+   ]
+  },
+  "126": {
+   "name": "Dark Otter",
+   "traits": [
+    "dark"
+   ]
+  },
+  "127": {
+   "name": "Angelic Sleipnir",
+   "traits": [
+    "angel"
+   ]
+  },
+  "129": {
+   "name": "Beefcake Cat",
+   "traits": [
+    "floating"
+   ]
+  },
+  "130": {
+   "name": "Dancer Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "131": {
+   "name": "Hyper Mr.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "133": {
+   "name": "Dark Lazer",
+   "traits": [
+    "dark"
+   ]
+  },
+  "134": {
+   "name": "Heavy Assault C.A.T.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "136": {
+   "name": "Unicycle Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "137": {
+   "name": "Flying Ninja Cat",
+   "traits": [
+    "floating"
+   ]
+  },
+  "138": {
+   "name": "Skelecat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "139": {
+   "name": "Pastry Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "140": {
+   "name": "Riceball Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "141": {
+   "name": "Gato Amigo",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "142": {
+   "name": "Loincloth Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "148": {
+   "name": "Trolly Blogger",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "149": {
+   "name": "Metal Doge",
+   "traits": [
+    "metal"
+   ]
+  },
+  "150": {
+   "name": "Li'l Nyandam",
+   "traits": [
+    "red"
+   ]
+  },
+  "151": {
+   "name": "Le'noir",
+   "traits": [
+    "dark"
+   ]
+  },
+  "158": {
+   "name": "Marching Kory",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "162": {
+   "name": "Chickful A",
+   "traits": [
+    "angel"
+   ]
+  },
+  "169": {
+   "name": "Shibalien",
+   "traits": [
+    "alien"
+   ]
+  },
+  "170": {
+   "name": "Kroxo",
+   "traits": [
+    "alien"
+   ]
+  },
+  "171": {
+   "name": "Hyppoh",
+   "traits": [
+    "alien"
+   ]
+  },
+  "172": {
+   "name": "Imperator Sael",
+   "traits": [
+    "alien"
+   ]
+  },
+  "173": {
+   "name": "Maawth",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "174": {
+   "name": "LeMurr",
+   "traits": [
+    "alien"
+   ]
+  },
+  "175": {
+   "name": "Helmut Krabbe",
+   "traits": [
+    "alien"
+   ]
+  },
+  "176": {
+   "name": "I.M. Phace",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "177": {
+   "name": "Ursamajor",
+   "traits": [
+    "alien"
+   ]
+  },
+  "178": {
+   "name": "Cli-One",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "179": {
+   "name": "Nimoy Bore",
+   "traits": [
+    "alien"
+   ]
+  },
+  "180": {
+   "name": "Elizabeth the LVIth",
+   "traits": [
+    "alien"
+   ]
+  },
+  "181": {
+   "name": "Cosmic Cyclone",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "182": {
+   "name": "Galactic Overseer Nyandam",
+   "traits": [
+    "alien"
+   ]
+  },
+  "183": {
+   "name": "Corrupted Valkyrie",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "184": {
+   "name": "Scissoroo",
+   "traits": [
+    "alien"
+   ]
+  },
+  "185": {
+   "name": "Cyberhorn",
+   "traits": [
+    "alien"
+   ]
+  },
+  "186": {
+   "name": "Mistress Celeboodle",
+   "traits": [
+    "alien"
+   ]
+  },
+  "187": {
+   "name": "Professor A.",
+   "traits": [
+    "red"
+   ]
+  },
+  "199": {
+   "name": "Pumpkin Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "200": {
+   "name": "Count Owlbrow",
+   "traits": [
+    "floating"
+   ]
+  },
+  "201": {
+   "name": "Vlad de Sable",
+   "traits": [
+    "floating"
+   ]
+  },
+  "207": {
+   "name": "Capy",
+   "traits": [
+    "red"
+   ]
+  },
+  "208": {
+   "name": "Berserkory",
+   "traits": [
+    "red"
+   ]
+  },
+  "209": {
+   "name": "Brollow",
+   "traits": [
+    "floating"
+   ]
+  },
+  "210": {
+   "name": "Calamary",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "211": {
+   "name": "Alpacky",
+   "traits": [
+    "alien"
+   ]
+  },
+  "212": {
+   "name": "Elder Sloth",
+   "traits": [
+    "alien"
+   ]
+  },
+  "213": {
+   "name": "Bun Bun Symbiote",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "214": {
+   "name": "Raging Bahamut Cat",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "215": {
+   "name": "Christmas D.",
+   "traits": [
+    "red"
+   ]
+  },
+  "232": {
+   "name": "Prisoner Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "233": {
+   "name": "Gentleman Bros.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "234": {
+   "name": "Cruel Angel Clionel",
+   "traits": [
+    "angel"
+   ]
+  },
+  "237": {
+   "name": "Mr. Mole",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "238": {
+   "name": "The Perfect Cyclone",
+   "traits": [
+    "floating"
+   ]
+  },
+  "244": {
+   "name": "Manic Mohawk Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "245": {
+   "name": "Manic Eraser Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "246": {
+   "name": "Manic Dark Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "247": {
+   "name": "Manic Macho Legs",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "248": {
+   "name": "Manic Lion Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "249": {
+   "name": "Manic Flying Cat",
+   "traits": [
+    "floating"
+   ]
+  },
+  "250": {
+   "name": "Manic Island Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "251": {
+   "name": "Manic King Dragon",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "252": {
+   "name": "Manic Jamiera Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "256": {
+   "name": "Mr. Angel",
+   "traits": [
+    "angel"
+   ]
+  },
+  "257": {
+   "name": "Two Can",
+   "traits": [
+    "red",
+    "dark"
+   ]
+  },
+  "258": {
+   "name": "Tackey",
+   "traits": [
+    "dark"
+   ]
+  },
+  "259": {
+   "name": "King Wahwah",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "260": {
+   "name": "Codename \"Red Riding\"",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "262": {
+   "name": "Kite Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "263": {
+   "name": "Boraphim",
+   "traits": [
+    "angel"
+   ]
+  },
+  "264": {
+   "name": "Ritual Drum Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "265": {
+   "name": "Festive Otter",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "268": {
+   "name": "Henry",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "269": {
+   "name": "Hannya",
+   "traits": [
+    "red"
+   ]
+  },
+  "273": {
+   "name": "Queen B",
+   "traits": [
+    "floating",
+    "alien"
+   ]
+  },
+  "274": {
+   "name": "Li'l Bun Bun",
+   "traits": [
+    "floating"
+   ]
+  },
+  "282": {
+   "name": "Razorback",
+   "traits": [
+    "dark"
+   ]
+  },
+  "283": {
+   "name": "Festival Sign Girl",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "284": {
+   "name": "Vendor El",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "286": {
+   "name": "Zoge",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "287": {
+   "name": "Znache",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "288": {
+   "name": "Zomboe",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "289": {
+   "name": "Zigge",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "290": {
+   "name": "Zackie Peng",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "291": {
+   "name": "Zory",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "292": {
+   "name": "Zir Zeal",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "293": {
+   "name": "Zang Roo",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "294": {
+   "name": "Zroco",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "295": {
+   "name": "Lord Gravey",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "296": {
+   "name": "Zyclone",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "297": {
+   "name": "Xmas Pudding Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "305": {
+   "name": "Miss Haka",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "306": {
+   "name": "Big Sal",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "308": {
+   "name": "Le'mammoth",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "309": {
+   "name": "Ice Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "311": {
+   "name": "Coffin Zoge",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "312": {
+   "name": "Zamelle",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "313": {
+   "name": "Killer Cat",
+   "traits": [
+    "dark"
+   ]
+  },
+  "318": {
+   "name": "Inumusha",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "319": {
+   "name": "Daboo of the Dead",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "320": {
+   "name": "Dolphina",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "333": {
+   "name": "Easter Duche",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "334": {
+   "name": "Easter B.B.Bunny",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "338": {
+   "name": "Golden Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "339": {
+   "name": "Gold Hippoe",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "340": {
+   "name": "Pure Gold R.Ost",
+   "traits": [
+    "metal"
+   ]
+  },
+  "342": {
+   "name": "Cala Maria",
+   "traits": [
+    "angel"
+   ]
+  },
+  "343": {
+   "name": "Red Slug",
+   "traits": [
+    "red"
+   ]
+  },
+  "344": {
+   "name": "Black Slug",
+   "traits": [
+    "dark"
+   ]
+  },
+  "345": {
+   "name": "Angelic Slug",
+   "traits": [
+    "angel"
+   ]
+  },
+  "356": {
+   "name": "Hermit Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "357": {
+   "name": "Croakley",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "358": {
+   "name": "Gary Gory",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "360": {
+   "name": "Metal Snache",
+   "traits": [
+    "metal"
+   ]
+  },
+  "361": {
+   "name": "THE METAL SLOTH",
+   "traits": [
+    "metal"
+   ]
+  },
+  "362": {
+   "name": "Shibalien Elite",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "363": {
+   "name": "Star Peng",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "364": {
+   "name": "General GreGory",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "365": {
+   "name": "Le'Solar",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "366": {
+   "name": "Project A",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "367": {
+   "name": "Corporal Weyland",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "368": {
+   "name": "Spacefish Jones",
+   "traits": [
+    "floating",
+    "alien",
+    "starred"
+   ]
+  },
+  "369": {
+   "name": "The Cat God",
+   "traits": [
+    "floating"
+   ]
+  },
+  "377": {
+   "name": "Youcan",
+   "traits": [
+    "angel",
+    "alien",
+    "starred"
+   ]
+  },
+  "379": {
+   "name": "Super Cosmic Cyclone",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "381": {
+   "name": "Winged Pigge",
+   "traits": [
+    "angel"
+   ]
+  },
+  "382": {
+   "name": "Mystic Mask Yulala",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "389": {
+   "name": "Hackey",
+   "traits": [
+    "red"
+   ]
+  },
+  "390": {
+   "name": "UltraBaaBaa",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "391": {
+   "name": "Pigge Victorious",
+   "traits": [
+    "red"
+   ]
+  },
+  "392": {
+   "name": "Bang-Bang",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "398": {
+   "name": "Crazed Moneko",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "399": {
+   "name": "Corrupted Moneko",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "400": {
+   "name": "Glowstick Guys",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "407": {
+   "name": "Mecha-Bun",
+   "traits": [
+    "floating"
+   ]
+  },
+  "408": {
+   "name": "Relic Bun-Bun",
+   "traits": [
+    "relic"
+   ]
+  },
+  "409": {
+   "name": "Relic Doge",
+   "traits": [
+    "relic"
+   ]
+  },
+  "413": {
+   "name": "Gorilliam",
+   "traits": [
+    "alien"
+   ]
+  },
+  "414": {
+   "name": "Sir Rel",
+   "traits": [
+    "relic"
+   ]
+  },
+  "415": {
+   "name": "Oldhorn",
+   "traits": [
+    "relic"
+   ]
+  },
+  "416": {
+   "name": "Othom",
+   "traits": [
+    "floating",
+    "relic"
+   ]
+  },
+  "418": {
+   "name": "Selena",
+   "traits": [
+    "dark"
+   ]
+  },
+  "419": {
+   "name": "Kid Tappa",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "420": {
+   "name": "Ribbo",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "421": {
+   "name": "Cat God",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "422": {
+   "name": "Loris",
+   "traits": [
+    "relic"
+   ]
+  },
+  "423": {
+   "name": "Heavenly Le'saint",
+   "traits": [
+    "angel"
+   ]
+  },
+  "424": {
+   "name": "The Red Malice",
+   "traits": [
+    "red"
+   ]
+  },
+  "425": {
+   "name": "Lowkey",
+   "traits": [
+    "floating",
+    "relic"
+   ]
+  },
+  "426": {
+   "name": "M. Ost",
+   "traits": [
+    "relic"
+   ]
+  },
+  "427": {
+   "name": "Dead Donny Dash",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "428": {
+   "name": "CTO Seal",
+   "traits": [
+    "red"
+   ]
+  },
+  "429": {
+   "name": "Cadaver Bear",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "430": {
+   "name": "Dread Bore",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "432": {
+   "name": "Satan Claus",
+   "traits": [
+    "alien"
+   ]
+  },
+  "433": {
+   "name": "Bakoo",
+   "traits": [
+    "dark"
+   ]
+  },
+  "436": {
+   "name": "Sister Lione",
+   "traits": [
+    "floating"
+   ]
+  },
+  "439": {
+   "name": "Lucky Dags",
+   "traits": [
+    "dark"
+   ]
+  },
+  "440": {
+   "name": "Primeval Cyclone",
+   "traits": [
+    "relic"
+   ]
+  },
+  "441": {
+   "name": "Li'l Bore",
+   "traits": [
+    "red"
+   ]
+  },
+  "442": {
+   "name": "Bears Be Back",
+   "traits": [
+    "red",
+    "floating",
+    "dark",
+    "angel",
+    "alien",
+    "zombie"
+   ]
+  },
+  "444": {
+   "name": "Ms. Madonna",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "445": {
+   "name": "Mesocosmocyclone",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "446": {
+   "name": "Gardeneel Bros.",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "447": {
+   "name": "Axoloty",
+   "traits": [
+    "alien",
+    "starred"
+   ]
+  },
+  "448": {
+   "name": "Final Boss Giga-God",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "449": {
+   "name": "Filibuster Obstructa",
+   "traits": [
+    "floating",
+    "alien",
+    "starred"
+   ]
+  },
+  "451": {
+   "name": "Haterbaa 2.0",
+   "traits": [
+    "metal"
+   ]
+  },
+  "452": {
+   "name": "Dogumaru",
+   "traits": [
+    "relic"
+   ]
+  },
+  "459": {
+   "name": "Gummy Cat",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "470": {
+   "name": "Zuche",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "471": {
+   "name": "The Thrillerz",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "479": {
+   "name": "Mr. Puffington",
+   "traits": [
+    "relic"
+   ]
+  },
+  "481": {
+   "name": "Puffsley's Comet",
+   "traits": [
+    "alien"
+   ]
+  },
+  "493": {
+   "name": "Masked Okame",
+   "traits": [
+    "red",
+    "dark"
+   ]
+  },
+  "497": {
+   "name": "Kappy Jr.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "498": {
+   "name": "Urs & Fenrir",
+   "traits": [
+    "relic"
+   ]
+  },
+  "499": {
+   "name": "Croconator",
+   "traits": [
+    "metal"
+   ]
+  },
+  "500": {
+   "name": "Gobble",
+   "traits": [
+    "floating"
+   ]
+  },
+  "513": {
+   "name": "Death Angel Z-Onel",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "514": {
+   "name": "Li'l Zyclone",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "515": {
+   "name": "St. Dober",
+   "traits": [
+    "angel"
+   ]
+  },
+  "518": {
+   "name": "Master Uril",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "519": {
+   "name": "Koronium",
+   "traits": [
+    "metal"
+   ]
+  },
+  "523": {
+   "name": "Johnnyleon",
+   "traits": [
+    "red",
+    "alien",
+    "zombie"
+   ]
+  },
+  "528": {
+   "name": "Idi:Re",
+   "traits": [
+    "relic"
+   ]
+  },
+  "529": {
+   "name": "Zollow",
+   "traits": [
+    "floating",
+    "zombie"
+   ]
+  },
+  "540": {
+   "name": "Bore Jr.",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "541": {
+   "name": "Chocolate Doge",
+   "traits": [
+    "dark"
+   ]
+  },
+  "543": {
+   "name": "Raynard",
+   "traits": [
+    "red"
+   ]
+  },
+  "549": {
+   "name": "Mr. Mer",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "550": {
+   "name": "Wafer Cat XL",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "551": {
+   "name": "Ragin' Gory",
+   "traits": [
+    "dark",
+    "behemoth"
+   ]
+  },
+  "553": {
+   "name": "Elder Flame Doron",
+   "traits": [
+    "relic"
+   ]
+  },
+  "554": {
+   "name": "Aku Doge",
+   "traits": [
+    "aku"
+   ]
+  },
+  "555": {
+   "name": "Sinner Snache",
+   "traits": [
+    "aku"
+   ]
+  },
+  "556": {
+   "name": "Cerberus Kids",
+   "traits": [
+    "aku"
+   ]
+  },
+  "557": {
+   "name": "Condemned Peng",
+   "traits": [
+    "aku"
+   ]
+  },
+  "558": {
+   "name": "Aku Gory",
+   "traits": [
+    "aku"
+   ]
+  },
+  "559": {
+   "name": "Le'Behemoth",
+   "traits": [
+    "aku"
+   ]
+  },
+  "560": {
+   "name": "Fallen Bear",
+   "traits": [
+    "aku"
+   ]
+  },
+  "561": {
+   "name": "Wicked Face",
+   "traits": [
+    "aku"
+   ]
+  },
+  "562": {
+   "name": "Aku Cyclone",
+   "traits": [
+    "aku"
+   ]
+  },
+  "563": {
+   "name": "Wicked Cat",
+   "traits": [
+    "aku"
+   ]
+  },
+  "564": {
+   "name": "Wicked Tank Cat",
+   "traits": [
+    "aku"
+   ]
+  },
+  "565": {
+   "name": "Wicked Axe Cat",
+   "traits": [
+    "aku"
+   ]
+  },
+  "572": {
+   "name": "Dark Priest Mamon",
+   "traits": [
+    "aku"
+   ]
+  },
+  "573": {
+   "name": "High Priest Mamon",
+   "traits": [
+    "aku"
+   ]
+  },
+  "574": {
+   "name": "Lord of Ruin Jagando",
+   "traits": [
+    "aku"
+   ]
+  },
+  "578": {
+   "name": "Large White Ball",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "579": {
+   "name": "Large Red Ball",
+   "traits": [
+    "red"
+   ]
+  },
+  "580": {
+   "name": "Large Iron Ball",
+   "traits": [
+    "metal"
+   ]
+  },
+  "585": {
+   "name": "Medu-san",
+   "traits": [
+    "aku"
+   ]
+  },
+  "586": {
+   "name": "Miz Devil",
+   "traits": [
+    "aku"
+   ]
+  },
+  "587": {
+   "name": "Sathankhamun VIII",
+   "traits": [
+    "aku"
+   ]
+  },
+  "588": {
+   "name": "Midnite D.",
+   "traits": [
+    "aku"
+   ]
+  },
+  "589": {
+   "name": "Ackey",
+   "traits": [
+    "aku"
+   ]
+  },
+  "590": {
+   "name": "Deathkory",
+   "traits": [
+    "aku"
+   ]
+  },
+  "591": {
+   "name": "Masked Grandmaster Cat",
+   "traits": [
+    "relic"
+   ]
+  },
+  "594": {
+   "name": "Red EnerG",
+   "traits": [
+    "red"
+   ]
+  },
+  "601": {
+   "name": "Ultima Beast Naala",
+   "traits": [
+    "relic",
+    "behemoth"
+   ]
+  },
+  "602": {
+   "name": "Zapy",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "605": {
+   "name": "Wild Doge",
+   "traits": [
+    "traitless",
+    "behemoth"
+   ]
+  },
+  "606": {
+   "name": "Casaurian Ahirujo",
+   "traits": [
+    "red",
+    "behemoth"
+   ]
+  },
+  "607": {
+   "name": "Pterowl Hazuku",
+   "traits": [
+    "floating",
+    "behemoth"
+   ]
+  },
+  "608": {
+   "name": "Crustaceous Scissorex",
+   "traits": [
+    "alien",
+    "behemoth"
+   ]
+  },
+  "609": {
+   "name": "J.J. Jackrabbit",
+   "traits": [
+    "red",
+    "colossus"
+   ]
+  },
+  "610": {
+   "name": "Li'l Doge",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "611": {
+   "name": "Golem Sunfish",
+   "traits": [
+    "floating",
+    "relic"
+   ]
+  },
+  "612": {
+   "name": "THE FOLIVOREAN",
+   "traits": [
+    "aku",
+    "behemoth"
+   ]
+  },
+  "613": {
+   "name": "Casaurian Darkjo",
+   "traits": [
+    "dark",
+    "behemoth"
+   ]
+  },
+  "614": {
+   "name": "Haniwanwan",
+   "traits": [
+    "relic"
+   ]
+  },
+  "615": {
+   "name": "Angelic Beast Rajakong",
+   "traits": [
+    "angel",
+    "behemoth"
+   ]
+  },
+  "616": {
+   "name": "Formicidaean Ariant",
+   "traits": [
+    "zombie",
+    "behemoth"
+   ]
+  },
+  "617": {
+   "name": "Great Angel Chibinel",
+   "traits": [
+    "angel",
+    "colossus"
+   ]
+  },
+  "618": {
+   "name": "Spiritual Yulala",
+   "traits": [
+    "relic"
+   ]
+  },
+  "626": {
+   "name": "Cumulus Gallus",
+   "traits": [
+    "traitless",
+    "behemoth"
+   ]
+  },
+  "629": {
+   "name": "Ancient Magamojoe",
+   "traits": [
+    "relic",
+    "behemoth"
+   ]
+  },
+  "630": {
+   "name": "Great Ape Luza",
+   "traits": [
+    "relic",
+    "behemoth"
+   ]
+  },
+  "631": {
+   "name": "Zero Luza",
+   "traits": [
+    "relic",
+    "colossus"
+   ]
+  },
+  "632": {
+   "name": "Metafilibuster",
+   "traits": [
+    "floating"
+   ]
+  },
+  "636": {
+   "name": "Vermilingua Rangmaster",
+   "traits": [
+    "aku",
+    "behemoth"
+   ]
+  },
+  "638": {
+   "name": "Devil Wife",
+   "traits": [
+    "aku"
+   ]
+  },
+  "640": {
+   "name": "Mini White Cyclone",
+   "traits": [
+    "floating"
+   ]
+  },
+  "642": {
+   "name": "Suidae Piggicus",
+   "traits": [
+    "alien",
+    "behemoth"
+   ]
+  },
+  "643": {
+   "name": "Elephantidae Papaou",
+   "traits": [
+    "traitless",
+    "behemoth"
+   ]
+  },
+  "651": {
+   "name": "Lutrinae Gokurakko",
+   "traits": [
+    "angel"
+   ]
+  },
+  "652": {
+   "name": "Iguanidae Ibilujon",
+   "traits": [
+    "relic",
+    "behemoth"
+   ]
+  },
+  "654": {
+   "name": "Lophiiformes Angaburu",
+   "traits": [
+    "floating",
+    "zombie",
+    "behemoth"
+   ]
+  },
+  "656": {
+   "name": "Mega Baa Baa",
+   "traits": [
+    "traitless",
+    "colossus"
+   ]
+  },
+  "657": {
+   "name": "Crocodylidae Kurocroc",
+   "traits": [
+    "dark",
+    "behemoth"
+   ]
+  },
+  "660": {
+   "name": "Mini Angel Cyclone",
+   "traits": [
+    "angel"
+   ]
+  },
+  "676": {
+   "name": "Esoteric Uril",
+   "traits": [
+    "relic"
+   ]
+  },
+  "679": {
+   "name": "Sage of Mind Soractes",
+   "traits": [
+    "floating",
+    "sage"
+   ]
+  },
+  "681": {
+   "name": "Dogenstein",
+   "traits": [
+    "traitless",
+    "sage"
+   ]
+  },
+  "682": {
+   "name": "Tarsiriel",
+   "traits": [
+    "angel",
+    "sage"
+   ]
+  },
+  "684": {
+   "name": "Dark Dober",
+   "traits": [
+    "dark",
+    "sage"
+   ]
+  },
+  "694": {
+   "name": "Doctor K.O.",
+   "traits": [
+    "red",
+    "sage"
+   ]
+  },
+  "696": {
+   "name": "Techn-Old Hyena",
+   "traits": [
+    "alien",
+    "sage",
+    "starred"
+   ]
+  },
+  "699": {
+   "name": "Diabrollow",
+   "traits": [
+    "aku",
+    "sage"
+   ]
+  },
+  "700": {
+   "name": "Oldstrich",
+   "traits": [
+    "zombie",
+    "sage"
+   ]
+  },
+  "701": {
+   "name": "Sage of Life Dr. Nova",
+   "traits": [
+    "relic",
+    "sage"
+   ]
+  },
+  "702": {
+   "name": "Idi:Ne",
+   "traits": [
+    "relic"
+   ]
+  },
+  "715": {
+   "name": "Prof. Owlbrowley",
+   "traits": [
+    "floating",
+    "dark",
+    "sage"
+   ]
+  },
+  "717": {
+   "name": "Shachiko",
+   "traits": [
+    "relic",
+    "sage"
+   ]
+  },
+  "724": {
+   "name": "Puffzerker",
+   "traits": [
+    "red"
+   ]
+  },
+  "725": {
+   "name": "Commander Ostromeda",
+   "traits": [
+    "alien"
+   ]
+  },
+  "731": {
+   "name": "Sage of Logic Newtone",
+   "traits": [
+    "red",
+    "sage"
+   ]
+  },
+  "737": {
+   "name": "Ange Lackey",
+   "traits": [
+    "angel",
+    "sage"
+   ]
+  },
+  "746": {
+   "name": "Deathshund",
+   "traits": [
+    "zombie"
+   ]
+  },
+  "747": {
+   "name": "Darkmadillo",
+   "traits": [
+    "dark"
+   ]
+  },
+  "752": {
+   "name": "Kaijin Doge",
+   "traits": [
+    "red"
+   ]
+  },
+  "753": {
+   "name": "Malizabeth",
+   "traits": [
+    "aku"
+   ]
+  },
+  "754": {
+   "name": "Madam Peng",
+   "traits": [
+    "dark"
+   ]
+  },
+  "755": {
+   "name": "Baron Face",
+   "traits": [
+    "red",
+    "floating"
+   ]
+  },
+  "756": {
+   "name": "Archbaron Face",
+   "traits": [
+    "red",
+    "floating"
+   ]
+  },
+  "757": {
+   "name": "Countess Koryessa",
+   "traits": [
+    "dark"
+   ]
+  },
+  "758": {
+   "name": "High Countess Koryessa",
+   "traits": [
+    "dark"
+   ]
+  },
+  "770": {
+   "name": "Le'Prude",
+   "traits": [
+    "red"
+   ]
+  },
+  "774": {
+   "name": "Sage of Selection Darvin",
+   "traits": [
+    "alien",
+    "sage"
+   ]
+  },
+  "777": {
+   "name": "Mind-Controlled Silver Ranger",
+   "traits": [
+    "traitless"
+   ]
+  },
+  "778": {
+   "name": "Mind-Controlled Gold Ranger",
+   "traits": [
+    "floating"
+   ]
+  },
+  "779": {
+   "name": "Mesmerizing Mage Mimon",
+   "traits": [
+    "angel"
+   ]
+  },
+  "788": {
+   "name": "Marquis Clionius",
+   "traits": [
+    "aku",
+    "sage"
+   ]
+  },
+  "794": {
+   "name": "Mini Perfect Cyclone",
+   "traits": [
+    "floating"
+   ]
+  }
+ }
+}

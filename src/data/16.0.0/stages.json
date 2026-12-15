@@ -1,0 +1,1594 @@
+{
+ "source": "https://git.battlecatsmodding.org/fieryhenry/BCData/raw/branch/main/game_data/en/16.0.0/resLocal/Map_Name.csv + https://battlecats.miraheze.org/wiki/Legend_Stages",
+ "categories": [
+  {
+   "key": "main",
+   "name": "Main Story",
+   "maxStars": 1,
+   "subChapters": [
+    {
+     "id": "main_3000",
+     "mapId": 3000,
+     "name": "Empire of Cats Ch. 1",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3001",
+     "mapId": 3001,
+     "name": "Empire of Cats Ch. 2",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3002",
+     "mapId": 3002,
+     "name": "Empire of Cats Ch. 3",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3003",
+     "mapId": 3003,
+     "name": "Into the Future Ch. 1",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3004",
+     "mapId": 3004,
+     "name": "Into the Future Ch. 2",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3005",
+     "mapId": 3005,
+     "name": "Into the Future Ch. 3",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3006",
+     "mapId": 3006,
+     "name": "Cats of the Cosmos Ch. 1",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3007",
+     "mapId": 3007,
+     "name": "Cats of the Cosmos Ch. 2",
+     "maxStars": 1
+    },
+    {
+     "id": "main_3008",
+     "mapId": 3008,
+     "name": "Cats of the Cosmos Ch. 3",
+     "maxStars": 1
+    }
+   ]
+  },
+  {
+   "key": "zombie",
+   "name": "Zombie Outbreaks",
+   "maxStars": 1,
+   "overlayOn": "main",
+   "subChapters": [
+    {
+     "id": "zombie_20000",
+     "mapId": 20000,
+     "name": "Empire of Cats Ch. 1 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3000"
+    },
+    {
+     "id": "zombie_20001",
+     "mapId": 20001,
+     "name": "Empire of Cats Ch. 2 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3001"
+    },
+    {
+     "id": "zombie_20002",
+     "mapId": 20002,
+     "name": "Empire of Cats Ch. 3 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3002"
+    },
+    {
+     "id": "zombie_21000",
+     "mapId": 21000,
+     "name": "Into the Future Ch. 1 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3003"
+    },
+    {
+     "id": "zombie_21001",
+     "mapId": 21001,
+     "name": "Into the Future Ch. 2 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3004"
+    },
+    {
+     "id": "zombie_21002",
+     "mapId": 21002,
+     "name": "Into the Future Ch. 3 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3005"
+    },
+    {
+     "id": "zombie_22000",
+     "mapId": 22000,
+     "name": "Cats of the Cosmos Ch. 1 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3006"
+    },
+    {
+     "id": "zombie_22001",
+     "mapId": 22001,
+     "name": "Cats of the Cosmos Ch. 2 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3007"
+    },
+    {
+     "id": "zombie_22002",
+     "mapId": 22002,
+     "name": "Cats of the Cosmos Ch. 3 (Zombie)",
+     "maxStars": 1,
+     "overlayOf": "main_3008"
+    }
+   ]
+  },
+  {
+   "key": "sol",
+   "name": "Stories of Legend",
+   "maxStars": 4,
+   "subChapters": [
+    {
+     "id": "sol_0",
+     "mapId": 0,
+     "name": "The Legend Begins",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_1",
+     "mapId": 1,
+     "name": "Passion Land",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_2",
+     "mapId": 2,
+     "name": "Glucosamine Desert",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_3",
+     "mapId": 3,
+     "name": "Swimming Cats",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_4",
+     "mapId": 4,
+     "name": "Risque Terrain",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_5",
+     "mapId": 5,
+     "name": "Western Street",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_6",
+     "mapId": 6,
+     "name": "Sea of Tuna",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_7",
+     "mapId": 7,
+     "name": "Bamboo Island",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_8",
+     "mapId": 8,
+     "name": "Squishy Cave",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_9",
+     "mapId": 9,
+     "name": "Volkanos Volcano",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_10",
+     "mapId": 10,
+     "name": "Neverending Cat Story",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_11",
+     "mapId": 11,
+     "name": "Castle of Fish",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_12",
+     "mapId": 12,
+     "name": "Sushi Island",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_13",
+     "mapId": 13,
+     "name": "The Scratching Post",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_14",
+     "mapId": 14,
+     "name": "Parthenon",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_15",
+     "mapId": 15,
+     "name": "Low Tide Beach",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_16",
+     "mapId": 16,
+     "name": "Alcatraz",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_17",
+     "mapId": 17,
+     "name": "Jail Break Tunnel",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_18",
+     "mapId": 18,
+     "name": "Capone's Jail",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_19",
+     "mapId": 19,
+     "name": "Silk Road",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_20",
+     "mapId": 20,
+     "name": "Stairway to Darkness",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_21",
+     "mapId": 21,
+     "name": "Prince of Darkness",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_22",
+     "mapId": 22,
+     "name": "Dead End Night",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_23",
+     "mapId": 23,
+     "name": "Battle Royale",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_24",
+     "mapId": 24,
+     "name": "Scars of War",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_25",
+     "mapId": 25,
+     "name": "Sea Polluter",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_26",
+     "mapId": 26,
+     "name": "Body & Soul",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_27",
+     "mapId": 27,
+     "name": "Weak & Mildly Acidic",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_28",
+     "mapId": 28,
+     "name": "Intrepid Cats",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_29",
+     "mapId": 29,
+     "name": "Shadow Cosmopolis",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_30",
+     "mapId": 30,
+     "name": "Galapa-Goth",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_31",
+     "mapId": 31,
+     "name": "Kombu Cape",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_32",
+     "mapId": 32,
+     "name": "Axis of Evil",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_33",
+     "mapId": 33,
+     "name": "Suburbs of the Dead",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_34",
+     "mapId": 34,
+     "name": "Quarantine Isles",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_35",
+     "mapId": 35,
+     "name": "Mouseyland",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_36",
+     "mapId": 36,
+     "name": "Walk of Fame",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_37",
+     "mapId": 37,
+     "name": "Cutpurse Coast",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_38",
+     "mapId": 38,
+     "name": "Above & Below",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_39",
+     "mapId": 39,
+     "name": "Windless Island",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_40",
+     "mapId": 40,
+     "name": "IT Catacombs",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_41",
+     "mapId": 41,
+     "name": "Grotesque Gallery",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_42",
+     "mapId": 42,
+     "name": "Area 22",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_43",
+     "mapId": 43,
+     "name": "Beyond the Savannah",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_44",
+     "mapId": 44,
+     "name": "Blizzard Boulevard",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_45",
+     "mapId": 45,
+     "name": "Singularityville",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_46",
+     "mapId": 46,
+     "name": "Ends of the Earth",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_47",
+     "mapId": 47,
+     "name": "The Legend Ends",
+     "maxStars": 4
+    },
+    {
+     "id": "sol_48",
+     "mapId": 48,
+     "name": "Laboratory of Relics",
+     "maxStars": 4
+    }
+   ]
+  },
+  {
+   "key": "ul",
+   "name": "Uncanny Legends",
+   "maxStars": 4,
+   "subChapters": [
+    {
+     "id": "ul_13000",
+     "mapId": 13000,
+     "name": "A New Legend",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13001",
+     "mapId": 13001,
+     "name": "Here Be Dragons",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13002",
+     "mapId": 13002,
+     "name": "The Endless Wood",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13003",
+     "mapId": 13003,
+     "name": "Primeval Currents",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13004",
+     "mapId": 13004,
+     "name": "Barking Bay",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13005",
+     "mapId": 13005,
+     "name": "Abyss Gazers",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13006",
+     "mapId": 13006,
+     "name": "Neo-Necropolis",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13007",
+     "mapId": 13007,
+     "name": "Law of the Wildlands",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13008",
+     "mapId": 13008,
+     "name": "Pararila Peninsula",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13009",
+     "mapId": 13009,
+     "name": "Coup de Chat",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13010",
+     "mapId": 13010,
+     "name": "Cherry Isles",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13011",
+     "mapId": 13011,
+     "name": "Depths of My Heart",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13012",
+     "mapId": 13012,
+     "name": "Ghost Sea",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13013",
+     "mapId": 13013,
+     "name": "Exile's Resort",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13014",
+     "mapId": 13014,
+     "name": "Roads of Torment",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13015",
+     "mapId": 13015,
+     "name": "Heaven's Back Alley",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13016",
+     "mapId": 13016,
+     "name": "Battle in the Bath",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13017",
+     "mapId": 13017,
+     "name": "Ancient Mountains",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13018",
+     "mapId": 13018,
+     "name": "Marine Ministry",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13019",
+     "mapId": 13019,
+     "name": "The Devils' Academy",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13020",
+     "mapId": 13020,
+     "name": "The Gelatin Mines",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13021",
+     "mapId": 13021,
+     "name": "Drunken Foundry",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13022",
+     "mapId": 13022,
+     "name": "Unearthed Artifacts",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13023",
+     "mapId": 13023,
+     "name": "Realm of Whyworry",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13024",
+     "mapId": 13024,
+     "name": "Pumping Titanium",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13025",
+     "mapId": 13025,
+     "name": "Morningstar Isle",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13026",
+     "mapId": 13026,
+     "name": "In the Sleeping Forest",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13027",
+     "mapId": 13027,
+     "name": "Laboratory Island",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13028",
+     "mapId": 13028,
+     "name": "Forgotten Graves",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13029",
+     "mapId": 13029,
+     "name": "Dawn of the Beginning",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13030",
+     "mapId": 13030,
+     "name": "The Happy Lucky Temple",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13031",
+     "mapId": 13031,
+     "name": "Theatre of Fear",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13032",
+     "mapId": 13032,
+     "name": "Diver's City",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13033",
+     "mapId": 13033,
+     "name": "Nasi-Go-Round",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13034",
+     "mapId": 13034,
+     "name": "DNA Plantation",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13035",
+     "mapId": 13035,
+     "name": "Ancient Forest Labyrinth",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13036",
+     "mapId": 13036,
+     "name": "Castle of the Sentinels",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13037",
+     "mapId": 13037,
+     "name": "Spacetime Distortion",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13038",
+     "mapId": 13038,
+     "name": "Imminent Disaster",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13039",
+     "mapId": 13039,
+     "name": "Bikura, Harbor of Evil",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13040",
+     "mapId": 13040,
+     "name": "Dead Heat Land",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13041",
+     "mapId": 13041,
+     "name": "Rose-Colored Road",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13042",
+     "mapId": 13042,
+     "name": "Behemoth's Peak",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13043",
+     "mapId": 13043,
+     "name": "Moodist Beach",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13044",
+     "mapId": 13044,
+     "name": "Cat-Chasing Village",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13045",
+     "mapId": 13045,
+     "name": "Bazaar of the Pirate King",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13046",
+     "mapId": 13046,
+     "name": "Between Truth and Lies",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13047",
+     "mapId": 13047,
+     "name": "Humanity Catified",
+     "maxStars": 4
+    },
+    {
+     "id": "ul_13048",
+     "mapId": 13048,
+     "name": "Sacred Forest",
+     "maxStars": 4
+    }
+   ]
+  },
+  {
+   "key": "zl",
+   "name": "Zero Legends",
+   "maxStars": 2,
+   "subChapters": [
+    {
+     "id": "zl_34000",
+     "mapId": 34000,
+     "name": "Zero Field",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34001",
+     "mapId": 34001,
+     "name": "The Edge of Spacetime",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34002",
+     "mapId": 34002,
+     "name": "Cats Cradle Basin",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34003",
+     "mapId": 34003,
+     "name": "The Ururuvu Journals",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34004",
+     "mapId": 34004,
+     "name": "New World Area: Ehen",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34005",
+     "mapId": 34005,
+     "name": "Cats of a Common Sea",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34006",
+     "mapId": 34006,
+     "name": "Truth in Extremes",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34007",
+     "mapId": 34007,
+     "name": "Demon of Deciliter Bay",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34008",
+     "mapId": 34008,
+     "name": "Garden of Wilted Thoughts",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34009",
+     "mapId": 34009,
+     "name": "Stratospheric Pathway",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34010",
+     "mapId": 34010,
+     "name": "Konjac Valley",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34011",
+     "mapId": 34011,
+     "name": "Candy Paradise",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34012",
+     "mapId": 34012,
+     "name": "Secluded Cavy Island",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34013",
+     "mapId": 34013,
+     "name": "Resort De La Cospa",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34014",
+     "mapId": 34014,
+     "name": "Restricted Area",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34015",
+     "mapId": 34015,
+     "name": "Cruise Ship Panic",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34016",
+     "mapId": 34016,
+     "name": "En Garde Shrine",
+     "maxStars": 2
+    },
+    {
+     "id": "zl_34017",
+     "mapId": 34017,
+     "name": "Forest Playground",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34018",
+     "mapId": 34018,
+     "name": "Newtown Trench",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34019",
+     "mapId": 34019,
+     "name": "Truth's Devouring Maw",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34020",
+     "mapId": 34020,
+     "name": "A Journey of Moments",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34021",
+     "mapId": 34021,
+     "name": "Patisserie Parklands",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34022",
+     "mapId": 34022,
+     "name": "Reverse Royal Grave",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34023",
+     "mapId": 34023,
+     "name": "Sleeping Chasm",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34024",
+     "mapId": 34024,
+     "name": "Forgotten Republic",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34025",
+     "mapId": 34025,
+     "name": "Booklet Islands",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34026",
+     "mapId": 34026,
+     "name": "Vainglorious Venture",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34027",
+     "mapId": 34027,
+     "name": "Phantasmagoria",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34028",
+     "mapId": 34028,
+     "name": "Muscle Empire",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34029",
+     "mapId": 34029,
+     "name": "Artisan's Sanctum",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34030",
+     "mapId": 34030,
+     "name": "Eden of Evolution",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34031",
+     "mapId": 34031,
+     "name": "New Horizon",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34032",
+     "mapId": 34032,
+     "name": "Bento Region",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34033",
+     "mapId": 34033,
+     "name": "Haute Horror",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34034",
+     "mapId": 34034,
+     "name": "Yandere Chemistry",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34035",
+     "mapId": 34035,
+     "name": "Six Flans",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34036",
+     "mapId": 34036,
+     "name": "Noodle Nirvana",
+     "maxStars": 1
+    },
+    {
+     "id": "zl_34037",
+     "mapId": 34037,
+     "name": "Boogie Boroughs",
+     "maxStars": 1
+    }
+   ]
+  },
+  {
+   "key": "tower",
+   "name": "Towers",
+   "maxStars": 1,
+   "subChapters": [
+    {
+     "id": "tower_7000",
+     "mapId": 7000,
+     "name": "Heavenly Tower",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7001",
+     "mapId": 7001,
+     "name": "Red Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7002",
+     "mapId": 7002,
+     "name": "Dark Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7003",
+     "mapId": 7003,
+     "name": "Angel Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7004",
+     "mapId": 7004,
+     "name": "Alien Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7005",
+     "mapId": 7005,
+     "name": "Zombie Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7006",
+     "mapId": 7006,
+     "name": "Infernal Tower",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7007",
+     "mapId": 7007,
+     "name": "Traitless Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7008",
+     "mapId": 7008,
+     "name": "Aku Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7009",
+     "mapId": 7009,
+     "name": "Relic Citadel",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7010",
+     "mapId": 7010,
+     "name": "Golden Tower",
+     "maxStars": 1
+    },
+    {
+     "id": "tower_7011",
+     "mapId": 7011,
+     "name": "Temptation's Tower",
+     "maxStars": 1
+    }
+   ]
+  },
+  {
+   "key": "growing",
+   "name": "Catfruit & Growing Stages",
+   "maxStars": 1,
+   "subChapters": [
+    {
+     "id": "growing_1422",
+     "mapId": 1422,
+     "name": "Growing Catfruit",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14000",
+     "mapId": 14000,
+     "name": "Growing Yellow",
+     "maxStars": 1,
+     "retired": {
+      "since": "15.2",
+      "replacedBy": "growing_1422"
+     }
+    },
+    {
+     "id": "growing_14001",
+     "mapId": 14001,
+     "name": "Growing Blue",
+     "maxStars": 1,
+     "retired": {
+      "since": "15.2",
+      "replacedBy": "growing_1422"
+     }
+    },
+    {
+     "id": "growing_14002",
+     "mapId": 14002,
+     "name": "Growing Red",
+     "maxStars": 1,
+     "retired": {
+      "since": "15.2",
+      "replacedBy": "growing_1422"
+     }
+    },
+    {
+     "id": "growing_14003",
+     "mapId": 14003,
+     "name": "Growing Purple",
+     "maxStars": 1,
+     "retired": {
+      "since": "15.2",
+      "replacedBy": "growing_1422"
+     }
+    },
+    {
+     "id": "growing_14004",
+     "mapId": 14004,
+     "name": "Growing Green",
+     "maxStars": 1,
+     "retired": {
+      "since": "15.2",
+      "replacedBy": "growing_1422"
+     }
+    },
+    {
+     "id": "growing_14005",
+     "mapId": 14005,
+     "name": "Facing Danger",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14006",
+     "mapId": 14006,
+     "name": "Siege of Hippoe!",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14007",
+     "mapId": 14007,
+     "name": "Cat Ticket Chance!",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14008",
+     "mapId": 14008,
+     "name": "Merciless XP!",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14009",
+     "mapId": 14009,
+     "name": "XP Colosseum",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14010",
+     "mapId": 14010,
+     "name": "XP Megablitz!",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14011",
+     "mapId": 14011,
+     "name": "XP Stage",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14012",
+     "mapId": 14012,
+     "name": "Clionel Ascendant",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14013",
+     "mapId": 14013,
+     "name": "River Styx",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14014",
+     "mapId": 14014,
+     "name": "Queen's Coronation",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14015",
+     "mapId": 14015,
+     "name": "Dead on Debut",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14016",
+     "mapId": 14016,
+     "name": "King Wahwah's Revenge",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14017",
+     "mapId": 14017,
+     "name": "Deeply Dreaming",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14018",
+     "mapId": 14018,
+     "name": "Crimson Catastrophe",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14019",
+     "mapId": 14019,
+     "name": "Heaven of Darkness",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14020",
+     "mapId": 14020,
+     "name": "Peerless",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14021",
+     "mapId": 14021,
+     "name": "Wrath of Heaven",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14022",
+     "mapId": 14022,
+     "name": "Sweet Irony",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14023",
+     "mapId": 14023,
+     "name": "Dimension of Despair",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14024",
+     "mapId": 14024,
+     "name": "The Crazed Cat",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14025",
+     "mapId": 14025,
+     "name": "The Crazed Tank",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14026",
+     "mapId": 14026,
+     "name": "The Crazed Axe",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14027",
+     "mapId": 14027,
+     "name": "The Crazed Gross",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14028",
+     "mapId": 14028,
+     "name": "The Crazed Cow",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14029",
+     "mapId": 14029,
+     "name": "The Crazed Bird",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14030",
+     "mapId": 14030,
+     "name": "The Crazed Fish",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14031",
+     "mapId": 14031,
+     "name": "The Crazed Lizard",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14032",
+     "mapId": 14032,
+     "name": "The Crazed Titan",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14033",
+     "mapId": 14033,
+     "name": "Blue Impact",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14034",
+     "mapId": 14034,
+     "name": "Crazed Moneko",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14035",
+     "mapId": 14035,
+     "name": "Red Sky at Morning",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14036",
+     "mapId": 14036,
+     "name": "The Rolling Dead",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14037",
+     "mapId": 14037,
+     "name": "Typhoon Nemo",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14038",
+     "mapId": 14038,
+     "name": "The Great Diablo",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14039",
+     "mapId": 14039,
+     "name": "Bottom of the Swamp",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14040",
+     "mapId": 14040,
+     "name": "Cat Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14041",
+     "mapId": 14041,
+     "name": "Tank Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14042",
+     "mapId": 14042,
+     "name": "Axe Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14043",
+     "mapId": 14043,
+     "name": "Gross Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14044",
+     "mapId": 14044,
+     "name": "Cow Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14045",
+     "mapId": 14045,
+     "name": "Bird Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14046",
+     "mapId": 14046,
+     "name": "Fish Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14047",
+     "mapId": 14047,
+     "name": "Lizard Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14048",
+     "mapId": 14048,
+     "name": "Titan Maniac",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14049",
+     "mapId": 14049,
+     "name": "The 2nd Dimension",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14050",
+     "mapId": 14050,
+     "name": "XP Bonanza!",
+     "maxStars": 1
+    },
+    {
+     "id": "growing_14051",
+     "mapId": 14051,
+     "name": "Growing Evil",
+     "maxStars": 1
+    }
+   ],
+   "groups": [
+    {
+     "key": "catfruit",
+     "name": "Catfruit Stages",
+     "ids": [
+      "growing_1422",
+      "growing_14051",
+      "growing_14000",
+      "growing_14001",
+      "growing_14002",
+      "growing_14003",
+      "growing_14004"
+     ]
+    },
+    {
+     "key": "xp",
+     "name": "XP Stages",
+     "ids": [
+      "growing_14011",
+      "growing_14010",
+      "growing_14009",
+      "growing_14008",
+      "growing_14050"
+     ]
+    },
+    {
+     "key": "ticket",
+     "name": "Cat Ticket Stages",
+     "ids": [
+      "growing_14007",
+      "growing_14006",
+      "growing_14005"
+     ]
+    },
+    {
+     "key": "crazed",
+     "name": "Crazed Stages",
+     "ids": [
+      "growing_14024",
+      "growing_14025",
+      "growing_14026",
+      "growing_14027",
+      "growing_14028",
+      "growing_14029",
+      "growing_14030",
+      "growing_14031",
+      "growing_14032"
+     ]
+    },
+    {
+     "key": "manic",
+     "name": "Manic Stages",
+     "ids": [
+      "growing_14040",
+      "growing_14041",
+      "growing_14042",
+      "growing_14043",
+      "growing_14044",
+      "growing_14045",
+      "growing_14046",
+      "growing_14047",
+      "growing_14048"
+     ]
+    },
+    {
+     "key": "special",
+     "name": "Special Stages",
+     "ids": [
+      "growing_14034"
+     ]
+    },
+    {
+     "key": "cyclone",
+     "name": "Cyclone Stages",
+     "ids": [
+      "growing_14018",
+      "growing_14019",
+      "growing_14020",
+      "growing_14021",
+      "growing_14022",
+      "growing_14023",
+      "growing_14035",
+      "growing_14036",
+      "growing_14049",
+      "growing_14037",
+      "growing_14038"
+     ]
+    },
+    {
+     "key": "advent",
+     "name": "Advent Stages",
+     "ids": [
+      "growing_14012",
+      "growing_14013",
+      "growing_14014",
+      "growing_14015",
+      "growing_14016",
+      "growing_14017",
+      "growing_14033",
+      "growing_14039"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dojo",
+   "name": "Catclaw Dojo",
+   "maxStars": 1,
+   "subChapters": [
+    {
+     "id": "dojo_37000",
+     "mapId": 37000,
+     "name": "Catclaw Championships Rank 1",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37001",
+     "mapId": 37001,
+     "name": "Catclaw Championships Rank 2",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37002",
+     "mapId": 37002,
+     "name": "Catclaw Championships Rank 3",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37003",
+     "mapId": 37003,
+     "name": "Catclaw Championships Rank 4",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37004",
+     "mapId": 37004,
+     "name": "Catclaw Championships Rank 5",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37005",
+     "mapId": 37005,
+     "name": "Catclaw Championships Rank 6",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37006",
+     "mapId": 37006,
+     "name": "Catclaw Championships Rank 7",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37007",
+     "mapId": 37007,
+     "name": "Catclaw Championships Rank 8",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37008",
+     "mapId": 37008,
+     "name": "Catclaw Championships Rank 9",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37009",
+     "mapId": 37009,
+     "name": "Catclaw Championships Rank 10",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37010",
+     "mapId": 37010,
+     "name": "Catclaw Championships Rank 11",
+     "maxStars": 1
+    },
+    {
+     "id": "dojo_37011",
+     "mapId": 37011,
+     "name": "Catclaw Championships Rank 12",
+     "maxStars": 1
+    }
+   ]
+  },
+  {
+   "key": "aku",
+   "name": "The Aku Realms",
+   "maxStars": 1,
+   "groupUnder": "main",
+   "subChapters": [
+    {
+     "id": "aku_30000",
+     "mapId": 30000,
+     "name": "The Aku Realms",
+     "maxStars": 1
+    }
+   ]
+  }
+ ]
+}

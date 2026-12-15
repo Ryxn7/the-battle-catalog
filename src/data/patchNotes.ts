@@ -1,0 +1,122 @@
+/**
+ * Release notes for the Dashboard's "What's new" card, newest first. Only the
+ * first entry is shown; older ones stay here as the site's changelog.
+ *
+ * One entry per site update that ships something a player would notice: a game
+ * data refresh (new cats, stages, talents, the tier list) or a fixed feature.
+ * Restyles don't get a line. Every number is COUNTED, never estimated: diff the
+ * previous data folder against the new one (`git show HEAD:src/data/<old>/cats.json`
+ * etc.) before writing an entry, the same discipline as the data scripts.
+ */
+export interface PatchNoteItem {
+  title: string
+  detail: string
+  /** The tab the change lives on, linked from the item. */
+  to?: string
+  toLabel?: string
+  /** Cat ids shown as a strip of icons under the item (e.g. the new cats). */
+  cats?: number[]
+}
+
+export interface PatchNote {
+  /** Shown as "Patch 16.0": the game version the bundled data targets. */
+  version: string
+  /** ISO date the site update shipped. */
+  date: string
+  /** One line for the collapsed card. */
+  summary: string
+  items: PatchNoteItem[]
+}
+
+export const PATCH_NOTES: PatchNote[] = [
+  {
+    // Counted 2026-12-12 against the 15.4.1 data in d827cb0.
+    version: '16.0',
+    date: '2026-12-12',
+    summary:
+      '14 new cats, the latest tier list, new talents and Ultra Talents, and 6 new stage maps.',
+    items: [
+      {
+        title: '14 new cats',
+        detail:
+          '8 Uber Rares, 1 Legend Rare and 5 Special cats, including Eternis the Voyager and Seijuro Hiko. 7 more cats got a new True or Ultra Form, among them Ultimate Kalisa χ, Catman Forever and Teravolta.',
+        to: '/collection',
+        toLabel: 'Collection',
+        // 886 Eternis, 881 Seijuro Hiko (LR), the other Ubers, then the Specials.
+        cats: [886, 881, 872, 873, 874, 877, 878, 879, 880, 882, 883, 884, 885, 871],
+      },
+      {
+        title: 'xskull’s latest tier list',
+        detail:
+          '210 Uber and Legend Rares ranked. 4 newcomers, with Eternis the Truthseeker and Mega Shark vs. The White Hare debuting at A+, and 28 cats moved up or down.',
+        to: '/tiers',
+        toLabel: 'Tier List',
+      },
+      {
+        title: 'New talents and Ultra Talents',
+        detail:
+          '16 more cats have talents (Saber, Lucifer the Fallen, Hattori Hanzo and more), and 8 gained Ultra Talents, including Shining Amaterasu, Empress Chronos and Hades the Punisher.',
+        to: '/talents',
+        toLabel: 'Talents',
+      },
+      {
+        title: '6 new stage maps',
+        detail:
+          'Four new Zero Legends chapters (Yandere Chemistry, Six Flans, Noodle Nirvana and Boogie Boroughs), Temptation’s Tower, and the new Growing Catfruit map. Six more Zero Legends chapters, Candy Paradise through En Garde Shrine, now have their second crown.',
+        to: '/stages',
+        toLabel: 'Stages',
+      },
+      {
+        title: 'Old Growing stages retired',
+        detail:
+          'The game replaced Growing Yellow, Blue, Red, Purple and Green with Growing Catfruit. They stay listed, crossed out, and your clears are kept. Catfruit & Growing Stages are now grouped by type: XP, Crazed, Manic, Cyclone and more.',
+        to: '/stages',
+        toLabel: 'Stages',
+      },
+      {
+        // Counted against d827cb0's stageEnemies.json: 271 of 433 Main Story
+        // levels gained an enemy (none lost one), 21 gained their boss.
+        title: 'Main Story enemy lists fixed',
+        detail:
+          '271 of the 433 Main Story stages were missing at least one enemy in the stage panel, and 21 Into the Future and Cats of the Cosmos stages were missing their boss. They all show now, and the unit suggestions for those stages use the full list.',
+        to: '/stages',
+        toLabel: 'Stages',
+      },
+      {
+        title: 'Black is now Dark',
+        detail:
+          'The game renamed the Black trait to Dark, so trait filters, talents and stage threats say Dark too.',
+      },
+      {
+        title: '5 new Cat Combos',
+        detail:
+          'Welcome!, Physical Exorcism, Love Me To Death and two more. PAC-MAN Fever and Traffic Safety Week also have English names now.',
+        to: '/combos',
+        toLabel: 'Combos',
+      },
+      {
+        title: 'Roll Plan fixed',
+        detail:
+          'A format change in godfat’s seed data made Platinum and Legend capsules look like regular banners, which broke capsule and fest advice. Both work again, on the Seed Tracker too.',
+        to: '/plan',
+        toLabel: 'Roll Plan',
+      },
+      {
+        title: 'Better on phones',
+        detail:
+          'Nothing gets cut off on small screens, buttons are easier to tap, and details that needed a mouse hover are written out.',
+      },
+      {
+        title: 'A new name',
+        detail: 'Battle Cats Companion is now The Battle Catalog. Same app, same data.',
+      },
+      {
+        // Not a restyle but a new thing to play with, so it gets a line (owner's
+        // call). Desktop only: the scene needs a window at least 1300px wide.
+        title: 'A new look',
+        detail:
+          'On a wide screen, the empty sides of every page are now a night sky with a moon, drifting clouds and the Basic Cat. Click it to make it jump, drag it around and throw it, or leave it alone and it falls asleep.',
+      },
+    ],
+  },
+]

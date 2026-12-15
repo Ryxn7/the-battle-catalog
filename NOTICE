@@ -1,0 +1,28 @@
+The Battle Catalog
+==================
+
+This project includes a TypeScript port of the gacha roll simulation from
+battle-cats-rolls:
+
+    https://gitlab.com/godfat/battle-cats-rolls
+    Copyright (c) 2018-2026, Lin Jen-Shin (godfat)
+    Licensed under the Apache License, Version 2.0
+
+Ported files (with modifications — translated from Ruby to TypeScript):
+    src/lib/seedTracker.ts   (from lib/battle-cats-rolls/gacha.rb,
+                              gacha_pool.rb, cat.rb)
+    src/lib/godfat.ts        (data structures from build/bc-en.yaml)
+
+The Seed Tracker feature also fetches banner/event data at runtime from the
+battle-cats-rolls repository, so credit for that data's collection and upkeep
+belongs to the battle-cats-rolls maintainers.
+
+You may obtain a copy of the Apache License, Version 2.0 at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+License for the specific language governing permissions and limitations
+under the License.

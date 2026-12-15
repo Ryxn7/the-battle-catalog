@@ -1,0 +1,1675 @@
+{
+ "34": [
+  {
+   "id": 5,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  },
+  {
+   "id": 6,
+   "name": "Survive",
+   "type": "defense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Survive\" ability. Level up to improve chance of surviving a lethal strike!"
+  },
+  {
+   "id": 7,
+   "name": "Dodge",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Dodge\" ability. Level up to increase the length of Dodge effects!"
+  }
+ ],
+ "42": [
+  {
+   "id": 5,
+   "name": "Strengthen",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Strengthen\" ability. Level up to further increase attack power when in effect!"
+  },
+  {
+   "id": 6,
+   "name": "Dodge",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Dodge\" ability. Level up to increase the length of Dodge effects!"
+  },
+  {
+   "id": 7,
+   "name": "Attacks Metal",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Metal\" will be added."
+  }
+ ],
+ "43": [
+  {
+   "id": 5,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 6,
+   "name": "Curse Immunity",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Curse Immunity\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Barrier Breaker",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Barrier Breaker\" ability. Level up to increase likelihood of Barrier destruction!"
+  }
+ ],
+ "57": [
+  {
+   "id": 5,
+   "name": "Critical",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Upgrade the \"Critical\" ability. Level up to increase likelihood of Critical attacks!"
+  },
+  {
+   "id": 6,
+   "name": "Dodge Metal",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    150,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Dodge Metal\" ability. Level up to increase the chance of Dodging!"
+  },
+  {
+   "id": 7,
+   "name": "Money Up",
+   "type": "utility",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Extra Bounties\" ability."
+  }
+ ],
+ "72": [
+  {
+   "id": 5,
+   "name": "Attacks Floating",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Floating\" will be added."
+  },
+  {
+   "id": 6,
+   "name": "Wave Attack",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Wave Attack\" ability. Level up to increase likelihood of Wave Attack!"
+  },
+  {
+   "id": 7,
+   "name": "Immune to Freeze",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Freeze\" ability."
+  }
+ ],
+ "83": [
+  {
+   "id": 5,
+   "name": "Behemoth Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the Behemoth Slayer ability."
+  },
+  {
+   "id": 6,
+   "name": "Sage Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks Sage Slayer ability."
+  },
+  {
+   "id": 7,
+   "name": "Immune to Weaken",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Weaken\" ability."
+  }
+ ],
+ "84": [
+  {
+   "id": 5,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  },
+  {
+   "id": 6,
+   "name": "Attacks Metal",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Metal\" will be added."
+  },
+  {
+   "id": 7,
+   "name": "Attacks Relic",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Relic\" will be added."
+  }
+ ],
+ "85": [
+  {
+   "id": 5,
+   "name": "Slow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Upgrades the \"Slow\" ability. Level up to increase the chance of Slowing enemies!"
+  },
+  {
+   "id": 6,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 7,
+   "name": "Immune to Waves",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Waves\" ability."
+  }
+ ],
+ "86": [
+  {
+   "id": 5,
+   "name": "Sage Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks Sage Slayer ability."
+  },
+  {
+   "id": 6,
+   "name": "Slow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Upgrades the \"Slow\" ability. Level up to increase the chance of Slowing enemies!"
+  },
+  {
+   "id": 7,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  }
+ ],
+ "87": [
+  {
+   "id": 5,
+   "name": "Immune to Slow",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Slow\" ability."
+  },
+  {
+   "id": 6,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Behemoth Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the Behemoth Slayer ability."
+  }
+ ],
+ "105": [
+  {
+   "id": 5,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 6,
+   "name": "Attacks Relic",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Relic\" will be added."
+  },
+  {
+   "id": 7,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  }
+ ],
+ "106": [
+  {
+   "id": 5,
+   "name": "Attacks Aku",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Target Enemy: Aku will be added."
+  },
+  {
+   "id": 6,
+   "name": "Curse Immunity",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Curse Immunity\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Defense Up",
+   "type": "defense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's HP will increase. Level up to further increase HP!"
+  }
+ ],
+ "107": [
+  {
+   "id": 5,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 6,
+   "name": "Attacks Zombie",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Zombie\" will be added."
+  },
+  {
+   "id": 7,
+   "name": "Mini-Surge",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Mini-Surge\" ability. Level up to increase chance of Mini-Surge!"
+  }
+ ],
+ "124": [
+  {
+   "id": 5,
+   "name": "Mini-Wave",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Mini-Wave\" ability. Level up to increase chance of Mini-Wave!"
+  },
+  {
+   "id": 6,
+   "name": "Savage Blow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Savage Blow\" ability. Level up to increase likelihood of Savage Blow attacks!"
+  },
+  {
+   "id": 7,
+   "name": "Defense Up",
+   "type": "defense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's HP will increase greatly. Level up to increase it much further!"
+  }
+ ],
+ "125": [
+  {
+   "id": 5,
+   "name": "Attacks Red",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Red\" will be added."
+  },
+  {
+   "id": 6,
+   "name": "Attacks Zombie",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Zombie\" will be added."
+  },
+  {
+   "id": 7,
+   "name": "Attacks Aku",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Target Enemy: Aku will be added."
+  }
+ ],
+ "134": [
+  {
+   "id": 5,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  },
+  {
+   "id": 6,
+   "name": "Curse",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the Curse ability. Curses last longer with each upgrade."
+  },
+  {
+   "id": 7,
+   "name": "Immune to Slow",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Slow\" ability."
+  }
+ ],
+ "136": [
+  {
+   "id": 5,
+   "name": "Mini-Wave",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Mini-Wave\" ability. Level up to increase chance of Mini-Wave!"
+  },
+  {
+   "id": 6,
+   "name": "Immune to Waves",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Waves\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Knockback",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Knockback\" ability. Level up to increase likelihood of Knockback!"
+  }
+ ],
+ "143": [
+  {
+   "id": 5,
+   "name": "Sage Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks Sage Slayer ability."
+  },
+  {
+   "id": 6,
+   "name": "Mini-Surge",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Mini-Surge\" ability. Level up to increase chance of Mini-Surge!"
+  },
+  {
+   "id": 7,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  }
+ ],
+ "194": [
+  {
+   "id": 5,
+   "name": "Attacks Aku",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Target Enemy: Aku will be added."
+  },
+  {
+   "id": 6,
+   "name": "Surge Attack",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Surge Attack\" ability. Level up to increase likelihood of Surge Attacks!"
+  }
+ ],
+ "195": [
+  {
+   "id": 5,
+   "name": "Attacks Angel",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Angel\" will be added."
+  },
+  {
+   "id": 6,
+   "name": "Dodge",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Dodge\" ability. Level up to increase the length of Dodge effects!"
+  }
+ ],
+ "203": [
+  {
+   "id": 5,
+   "name": "Curse Immunity",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Curse Immunity\" ability."
+  },
+  {
+   "id": 6,
+   "name": "Strengthen",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Strengthen\" ability. Level up to further increase attack power when in effect!"
+  },
+  {
+   "id": 7,
+   "name": "Slow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Slow\" ability. Level up to Slow enemies for even longer!"
+  }
+ ],
+ "226": [
+  {
+   "id": 5,
+   "name": "Attacks Traitless",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Traitless\" will be added."
+  },
+  {
+   "id": 6,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Colossus Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the Colossus Slayer ability."
+  }
+ ],
+ "257": [
+  {
+   "id": 5,
+   "name": "Behemoth Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the Behemoth Slayer ability."
+  },
+  {
+   "id": 6,
+   "name": "Slow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Slow\" ability. Level up to Slow enemies for even longer!"
+  },
+  {
+   "id": 7,
+   "name": "Shortened Cooldown",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Upgrade the \"Shortened Cooldown\" ability. Level up for a shorter cooldown!"
+  }
+ ],
+ "258": [
+  {
+   "id": 5,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 6,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  },
+  {
+   "id": 7,
+   "name": "Shield Piercing",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Shield Piercing\" ability. Level up to increase likelihood of Shield Piercing effect!"
+  }
+ ],
+ "259": [
+  {
+   "id": 5,
+   "name": "Attack Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack power will increase. Level up to further increase attack!"
+  },
+  {
+   "id": 6,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  }
+ ],
+ "261": [
+  {
+   "id": 5,
+   "name": "Strong",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Strong\" ability."
+  },
+  {
+   "id": 6,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 7,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  }
+ ],
+ "271": [
+  {
+   "id": 5,
+   "name": "Dodge",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Dodge\" ability. Level up to increase the length of Dodge effects!"
+  },
+  {
+   "id": 6,
+   "name": "Strengthen",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Strengthen\" ability. Level up to further increase attack power when in effect!"
+  }
+ ],
+ "272": [
+  {
+   "id": 5,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 6,
+   "name": "Immune to Waves",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Waves\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Immune to Freeze",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Freeze\" ability."
+  }
+ ],
+ "334": [
+  {
+   "id": 5,
+   "name": "Mini-Surge",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Mini-Surge\" ability. Level up to increase chance of Mini-Surge!"
+  },
+  {
+   "id": 6,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  }
+ ],
+ "335": [
+  {
+   "id": 5,
+   "name": "Dodge",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Dodge\" ability. Level up to increase the length of Dodge effects!"
+  },
+  {
+   "id": 6,
+   "name": "Speed Up",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's movement speed will increase. Level up to further increase speed!"
+  },
+  {
+   "id": 7,
+   "name": "Immune to Freeze",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Freeze\" ability."
+  }
+ ],
+ "336": [
+  {
+   "id": 5,
+   "name": "Sage Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks Sage Slayer ability."
+  },
+  {
+   "id": 6,
+   "name": "Attack Rate Up",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's attack frequency is increased. After lvl. up, attacks become even more frequent."
+  },
+  {
+   "id": 7,
+   "name": "Slow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Slow\" ability. Level up to Slow enemies for even longer!"
+  }
+ ],
+ "338": [
+  {
+   "id": 5,
+   "name": "Counter-Surge",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks \"Counter-Surge\". Fires Surge when hit by Surge."
+  },
+  {
+   "id": 6,
+   "name": "Resist Surge",
+   "type": "resist",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Resist Surge\" ability. Level up to decrease damage from Surge attacks further!"
+  },
+  {
+   "id": 7,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  }
+ ],
+ "351": [
+  {
+   "id": 5,
+   "name": "Savage Blow",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Savage Blow\" ability. Level up to increase likelihood of Savage Blow attacks!"
+  },
+  {
+   "id": 6,
+   "name": "Immune to Slow",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Slow\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  }
+ ],
+ "357": [
+  {
+   "id": 5,
+   "name": "Mini-Wave",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Mini-Wave\" ability. Level up to increase chance of Mini-Wave!"
+  },
+  {
+   "id": 6,
+   "name": "Colossus Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the Colossus Slayer ability."
+  },
+  {
+   "id": 7,
+   "name": "Curse Immunity",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Curse Immunity\" ability."
+  }
+ ],
+ "358": [
+  {
+   "id": 5,
+   "name": "CatCombo",
+   "type": "utility",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the CatCombo ability: \"%s\""
+  },
+  {
+   "id": 6,
+   "name": "Surge Attack",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Surge Attack\" ability. Level up to increase likelihood of Surge Attacks!"
+  },
+  {
+   "id": 7,
+   "name": "Defense Up",
+   "type": "defense",
+   "maxLevel": 5,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "description": "Unit's HP will increase greatly. Level up to increase it much further!"
+  }
+ ],
+ "439": [
+  {
+   "id": 5,
+   "name": "Surge Attack",
+   "type": "special",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unlocks the \"Surge Attack\" ability. Level up to increase likelihood of Surge Attacks!"
+  },
+  {
+   "id": 6,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  },
+  {
+   "id": 7,
+   "name": "Colossus Slayer",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Unlocks the Colossus Slayer ability."
+  }
+ ],
+ "533": [
+  {
+   "id": 5,
+   "name": "Attacks Dark",
+   "type": "special",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "\"Target Enemy: Dark\" will be added."
+  },
+  {
+   "id": 6,
+   "name": "Strengthen",
+   "type": "offense",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    100,
+    15,
+    15,
+    15,
+    15,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Gain the \"Strengthen\" ability. Level up to further increase attack power when in effect!"
+  },
+  {
+   "id": 7,
+   "name": "Immune to Explosion",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Explosion\" ability."
+  }
+ ],
+ "534": [
+  {
+   "id": 5,
+   "name": "Immune to Surge",
+   "type": "resist",
+   "maxLevel": 1,
+   "npCostPerLevel": [
+    150
+   ],
+   "description": "Gain the \"Immune to Surge\" ability."
+  },
+  {
+   "id": 6,
+   "name": "Cost Down",
+   "type": "utility",
+   "maxLevel": 10,
+   "npCostPerLevel": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "description": "Unit's deploy Cost will decrease. Level up to further decrease deploy Cost!"
+  }
+ ]
+}

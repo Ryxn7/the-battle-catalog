@@ -1,0 +1,510 @@
+@import "tailwindcss";
+
+/* `touch:` = a coarse pointer (a finger). Tap-target bumps hang off this so the
+   desktop density stays exactly as designed and only phones/tablets grow. */
+@custom-variant touch (@media (pointer: coarse));
+
+/*
+ * ── Theme: HUD colour on the instrument's structure ─────────────────────────
+ *
+ * COLOUR is the July "HUD" palette (commit 6682cf8), restored 2026-12-11 at
+ * the owner's request: they prefer it to the near-black neutral graphite that
+ * d827cb0 swapped in. A deep blue-black obsidian ground, one cyan brand accent,
+ * a cool-neon rarity spectrum, and on the page backdrop two faint glows (cyan,
+ * violet) over a hairline blueprint grid.
+ *
+ * STRUCTURE is d827cb0's and stays, except the typeface (Fredoka headings +
+ * Nunito text since 2026-12-12, the owner's pick): a type scale with an 11px
+ * floor; two surfaces, never three;
+ * hairline-ruled rows instead of a card around every group; depth from one
+ * light source (.raised) rather than a halo; one authored motion (.reveal);
+ * the touch: and safe-area rules. Inside the UI, colour still carries meaning:
+ * the accent marks the logo, the active tab, the primary action and focus, and
+ * every other hue is a status. The backdrop glows are the one decorative use
+ * of colour, and they stay faint.
+ *
+ * @theme redefines what Tailwind's zinc, accent, emerald, amber, red, fuchsia
+ * and rarity utilities mean, so editing these values reskins the app; the
+ * components read tokens, never raw hues.
+ */
+
+/* Type (owner's pick, 2026-12-12, from a side-by-side preview): Fredoka, round
+   and bubbly, for headings, the brand and names; Nunito, soft but very legible,
+   for everything you read. Both variable in weight, one file per subset, OFL,
+   self-hosted from Google Fonts' files so the PWA works offline and no request
+   leaves the origin. Fredoka has no tabular figures, so numbers always set in
+   Nunito (see .tabular-nums below). */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fredoka-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fredoka-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  /* ── Ground ───────────────────────────────────────────────────────────────
+     Deep cool obsidian with a blue undertone: the 6682cf8 surfaces, verbatim.
+     Steps are real lightness changes, so a raised surface reads as raised
+     without a border doing the work. (d827cb0 went neutral partly because a
+     blue-black ground nudges the warm pixel sprites toward green; the owner
+     prefers this ground regardless.) */
+  --color-zinc-950: #060911; /* page */
+  --color-zinc-900: #0d1220; /* raised: panels, header */
+  --color-zinc-800: #161c2e; /* raised again: wells, inputs, hover */
+  --color-zinc-700: #262e46; /* strong divider, control border */
+  --color-zinc-600: #3f4864; /* disabled edge, faintest labels */
+
+  /* Text. The HUD's blue-grey hue and chroma at the graphite theme's OKLCH
+     lightness, step for step: d827cb0 moved body copy from zinc-100 to
+     zinc-300, so the July text values copied verbatim would have dimmed every
+     paragraph. zinc-500 to zinc-100 were then nudged up until their WCAG
+     contrast on zinc-950/900/800 is at least the graphite theme's. Near
+     white, sRGB has almost no room for chroma, so the cool cast shows from
+     zinc-200 down; zinc-50 stays pure white. */
+  --color-zinc-500: #667190; /* tertiary text: footnotes, provenance */
+  --color-zinc-400: #919dba; /* secondary text: meta, captions */
+  --color-zinc-300: #bdc7e1; /* body text */
+  --color-zinc-200: #dde6f6;
+  --color-zinc-100: #fcfdff; /* primary text, headings */
+  --color-zinc-50: #ffffff;
+
+  /* ── Brand ────────────────────────────────────────────────────────────────
+     HUD cyan. Still scarce: the logo, the active tab, the primary action, the
+     focus ring. If it shows up more than three times on a screen, something
+     has started using it as decoration. accent-2 is a lighter cyan on the same
+     hue, for text on an accent wash (the accent badge is bg-accent/15 with
+     text-accent-2), the way each status hue pairs its -300 with its -500. */
+  --color-accent: #22d3ee;
+  --color-accent-2: #6ae5fc;
+
+  /* ── Meaning ──────────────────────────────────────────────────────────────
+     Owned / cleared / ready: spring teal-green. */
+  --color-emerald-200: #b7f5da;
+  --color-emerald-300: #74e8bf;
+  --color-emerald-400: #45dda3;
+  --color-emerald-500: #22cf8f;
+  --color-emerald-700: #0f8f61;
+  --color-emerald-800: #0b6b49;
+  --color-emerald-900: #0a5238;
+  --color-emerald-950: #05231a;
+
+  /* Caution / held / crowns / fest: electric gold. */
+  --color-amber-200: #ffe6a8;
+  --color-amber-300: #ffd36b;
+  --color-amber-400: #f7bf38;
+  --color-amber-500: #efb01f;
+  --color-amber-700: #a9760d;
+  --color-amber-900: #573a06;
+  --color-amber-950: #2a1c03;
+
+  /* Never / errors: coral-red. */
+  --color-red-300: #ff8fa0;
+  --color-red-500: #fb5468;
+  --color-red-900: #6a1622;
+  --color-red-950: #300a11;
+
+  /* Talents / Ultra: violet-magenta. */
+  --color-fuchsia-300: #e0a0ff;
+  --color-fuchsia-500: #bf6dff;
+  --color-fuchsia-900: #4b1d6e;
+  --color-fuchsia-950: #290f3f;
+
+  /* ── Rarity ───────────────────────────────────────────────────────────────
+     The HUD's cool-neon spectrum: teal, sky, indigo, violet, magenta. Hue
+     walks round the cool side of the wheel and chroma climbs with rarity
+     (lightness does not). Special and Rare sit close to the cyan accent; that
+     closeness is part of the HUD look. Harmonized, not the game's own rarity
+     hues. */
+  --color-rarity-normal: #7a879f;
+  --color-rarity-special: #26d3bd;
+  --color-rarity-rare: #38c4f7;
+  --color-rarity-super: #7c85ff;
+  --color-rarity-uber: #b16bff;
+  --color-rarity-legend: #f562c6;
+
+  --font-sans: 'Nunito', ui-rounded, ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  /* Headings (h1-h3, set in base below), the brand and the name line of a row
+     or card, via the font-display utility. */
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-300 antialiased;
+    font-family: var(--font-sans);
+    /* HUD backdrop, restored verbatim from 6682cf8: a cyan glow top-left and a
+       violet glow top-right over a 46px hairline blueprint grid. Alpha stays
+       between 2% and 7% so it reads as texture, and it is fixed, so it does not
+       scroll. Panels are opaque, so only text set straight on the page ground
+       sees it, and the brightest band sits behind the sticky header. The
+       rgba() values are literal (accent cyan, the July violet, a blue-grey grid
+       line): retheming the accent token does not move them. */
+    background-color: var(--color-zinc-950);
+    background-image:
+      radial-gradient(1100px 600px at 12% -10%, rgba(34, 211, 238, 0.07), transparent 60%),
+      radial-gradient(900px 520px at 100% 0%, rgba(139, 92, 246, 0.06), transparent 55%),
+      linear-gradient(rgba(120, 160, 220, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 160, 220, 0.022) 1px, transparent 1px);
+    background-size: auto, auto, 46px 46px, 46px 46px;
+    background-position: center;
+    background-attachment: fixed;
+    /* Installed as a PWA the page cannot scroll away from a bad layout, so make
+       sure nothing can push the viewport sideways. */
+    overflow-x: hidden;
+  }
+
+  /* Headings are Fredoka. Its round forms need far less negative tracking than
+     Archivo did, so only the display sizes are pulled in, and only slightly. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  h1 {
+    letter-spacing: -0.012em;
+  }
+  h2 {
+    letter-spacing: -0.006em;
+  }
+
+  /* Numerals are the content here: NP, percentages, roll positions, scores.
+     Lining tabular figures everywhere means columns of them actually align.
+     Always in Nunito, even inside a Fredoka heading: Fredoka's digits are
+     proportional, Nunito's are tabular by default. */
+  .tabular-nums {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* One consistent cyan focus ring instead of the browser default. Mixed to
+     70% so it doesn't glare on the dark ground; still 5.2:1 or better against
+     every surface. */
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline-offset: 1px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    color: #fff;
+  }
+
+  @media (pointer: coarse) {
+    button,
+    [role='button'],
+    a {
+      touch-action: manipulation;
+    }
+  }
+
+  /* Native controls inherit the ground rather than painting a white box. */
+  select option {
+    background-color: var(--color-zinc-900);
+    color: var(--color-zinc-100);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-zinc-700) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-zinc-700);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-zinc-600);
+  }
+}
+
+/*
+ * Depth comes from one light source above the surface: a hairline catching the
+ * light on the top edge, and a real shadow with offset and blur beneath. That is
+ * a lit object. The zero-offset coloured halo this app used before is a sticker.
+ */
+.raised {
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05),
+    0 1px 2px -1px rgb(0 0 0 / 0.6),
+    0 4px 12px -4px rgb(0 0 0 / 0.5);
+}
+
+/* The one authored motion: revealing withheld detail. Progressive disclosure is
+   the spine of this UI, so the reveal is the single gesture worth animating.
+   Exponential ease-out over a short distance, from content that is already in
+   the DOM: the panel settles, it does not perform. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  animation: reveal 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* iOS Safari zooms the whole page into any field under 16px on focus, and
+   never zooms back out. Inputs here are 12-14px by design (text-xs / text-sm),
+   so on touch they render at 16px; desktop keeps the tighter size. Unlayered on
+   purpose: inside @layer base, the text-* utility on every input outranked it
+   (utilities beat base whatever the specificity), so it never applied. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Skip offscreen rendering for large card grids (the whole cat roster). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}
+/* A collapsed card is ~80px on a phone; estimating 150 made the scrollbar jump
+   as cards rendered in. `auto` still remembers each card's real size once seen. */
+@media (max-width: 639px) {
+  .cv-auto {
+    contain-intrinsic-size: auto 90px;
+  }
+}
+
+/* The tab bar scrolls horizontally on narrow screens; the scrollbar itself is
+   noise, so hide it and let the fade at the edge imply more content. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pixel-art sprites (cat/enemy icons) should not be blurred when scaled. */
+.sprite {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Respect the notch / home indicator when installed to a home screen. */
+.pad-safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.pad-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* Landscape on a notched phone: the notch sits at a side edge. Zero in portrait,
+   and it stacks with each section's own px-4, so nothing else has to change. */
+.pad-safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* ── Night sides (EXPERIMENTAL, 2026-12-12) ─────────────────────────────────
+   The decorative night scene and cat in the side gutters of wide screens
+   (components/NightSides.tsx). All of it is ambient or playful motion, so
+   under reduced motion it stops outright: the global rule above only shortens
+   durations, and an infinite animation at 0.01ms flickers instead of stopping. */
+@keyframes night-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes night-drift {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(12%);
+  }
+}
+/* A meteor every 11s: crosses in the first 7% of the cycle, then waits. */
+@keyframes night-shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-28deg);
+  }
+  1% {
+    opacity: 1;
+  }
+  7%,
+  100% {
+    opacity: 0;
+    transform: translate(-140px, 74px) rotate(-28deg);
+  }
+}
+@keyframes night-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes night-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes night-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -26px) scale(1.1);
+  }
+}
+@keyframes night-burst {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+}
+@keyframes night-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.05);
+  }
+  25% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+@keyframes night-orbit {
+  from {
+    transform: rotate(0deg) translateX(14px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(14px) rotate(-360deg);
+  }
+}
+.night-twinkle {
+  animation: night-twinkle 3.6s ease-in-out infinite;
+}
+.night-drift {
+  animation: night-drift 18s ease-in-out infinite alternate;
+}
+.night-shoot {
+  transform-origin: left center;
+  animation: night-shoot 11s linear infinite;
+}
+.night-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: night-blink 4.6s infinite;
+}
+.night-step {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: night-step 0.36s ease-in-out infinite;
+}
+.night-zzz {
+  animation: night-zzz 2.4s ease-out infinite;
+}
+.night-burst {
+  animation: night-burst 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.night-pop {
+  animation: night-pop 1.2s ease-out forwards;
+}
+.night-orbit {
+  animation: night-orbit 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-motion {
+    animation: none !important;
+  }
+}

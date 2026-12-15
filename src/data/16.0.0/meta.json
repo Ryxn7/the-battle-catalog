@@ -1,0 +1,91 @@
+{
+  "gameVersion": "16.0.0",
+  "fetchedAt": "2026-12-10T21:11:33.477Z",
+  "source": "battlecats.miraheze.org (Bucket API, bucket: cat)",
+  "catCount": 889,
+  "rarityCounts": {
+    "N": 10,
+    "EX": 221,
+    "SR": 105,
+    "UR": 341,
+    "RR": 194,
+    "LR": 18
+  },
+  "talents": {
+    "source": "fieryhenry/BCData en 16.0.0 (git.battlecatsmodding.org) (SkillAcquisition + SkillDescriptions + SkillLevel)",
+    "fetchedAt": "2026-12-11T07:23:21.711Z",
+    "catsWithTalents": 190,
+    "catsWithUltraTalents": 38,
+    "note": "Talent id = slot index 0-7 (stable; keys user_talents.talent_id). npCostPerLevel from SkillLevel.csv via each slot's LvID."
+  },
+  "evolutions": {
+    "source": "fieryhenry/BCData en 16.0.0 (git.battlecatsmodding.org) DataLocal/unitbuy.csv (cols 28-37 True, 39-48 Ultra)",
+    "fetchedAt": "2026-12-10T21:11:53.815Z",
+    "catsWithTrueRecipe": 283,
+    "catsWithUltraRecipe": 24
+  },
+  "combos": {
+    "source": "https://battlecats.miraheze.org Module:Lineup/combos2.json",
+    "fetchedAt": "2026-12-10T21:13:26.646Z",
+    "count": 265
+  },
+  "stages": {
+    "source": "fieryhenry/BCData en 16.0.0 (git.battlecatsmodding.org) resLocal/Map_Name.csv (names) + DataLocal/Map_option.csv (crowns) + battlecats.miraheze.org Legend Stages (ZL names BCData lacks, ZL crown cross-check)",
+    "fetchedAt": "2026-12-12T06:17:54.854Z",
+    "subChapterCount": 232,
+    "activeSubChapterCount": 227,
+    "retiredSubChapters": 5,
+    "wikiSourcedSubChapters": 0,
+    "note": "Crowns are per sub-chapter. Where BCData and the wiki both name a ZL sub-chapter, the names are cross-checked. Retired sub-chapters (RETIRED table: Growing Yellow-Green, growing_14000-14004, removed in 15.2) stay listed under their old ids with a `retired` marker, since saved clears key on them; Growing Catfruit, their replacement, is event map 1422, listed first under growing via EXTRA_MAPS. Every crown count is re-checked against BCData DataLocal/Map_option.csv on every run: a mismatch aborts, except in Zero Legends, where the wiki lags and the game's count wins (4 this run: zl_34013, zl_34014, zl_34015, zl_34016). The growing category also carries display-only `groups` (CATAMIN_GROUPS, placed by each map's wiki stage-type category); every growing sub-chapter must be in exactly one group or the run aborts."
+  },
+  "abilities": {
+    "source": "https://battlecats.miraheze.org MediaWiki:Custom-CatData.json (highest form per cat)",
+    "fetchedAt": "2026-12-10T21:13:25.067Z",
+    "catsWithAbilities": 856
+  },
+  "pools": {
+    "source": "https://battlecats.miraheze.org Category:Gacha Event — curated family sets, membership parsed from each page",
+    "fetchedAt": "2026-12-10T21:14:05.385Z",
+    "poolCount": 44,
+    "catsAssigned": 327
+  },
+  "enemies": {
+    "source": "fieryhenry/BCData en 16.0.0 (git.battlecatsmodding.org) DataLocal/t_unit.csv + stage*.csv, plus battlecats.miraheze.org stage pages for sub-chapters BCData has no files for",
+    "fetchedAt": "2026-12-11T23:01:34.925Z",
+    "enemyCount": 380,
+    "stageFilesParsed": 2112,
+    "wikiScrapedSubChapters": 0,
+    "invasionStages": 6,
+    "contentLandmarks": 64,
+    "note": "Trait columns derived by agreement with the wiki bucket(enemy_stats), and RE-VERIFIED on every run (the script aborts if a column stops agreeing). Stage files and level names are resolved PER MAP ID (MAP_FAMILIES): the growing category is the Catamin Stages, stageRB### + StageName_RB (Map_Name 14000+), plus Growing Catfruit, event map 1422 (stageRS422 + StageName_RS line 422). Until 2026-12 the 14000+ ids read the event family (stageRS###) by mistake, so content landmarks (LANDMARKS: namesake bosses and level names) are now asserted on every run and abort on any miss. Wiki-scraped sub-chapters join enemy names to ids via the {{Enemy Info}} image number (= id - 2). Invasion Stages (scripts/invasions.mjs) have no stage file of their own — an Invasion replaces a stage already on the map — so each is scraped from its wiki page and appended as its host sub-chapter's final level, after that page is verified to claim the sub-chapter we file it under. Enemy BASES (Aku Altar, Origin Base, Relic Doge Base, Surge Base) live at \"<name> (Enemy Base)\" and do not resolve; they are reported and dropped, never guessed. Main-story stage files (stage##, W, Space) open with ONE header line and every other family with two; until 2026-12 a fixed two dropped each main-story level's first row, Cats of the Cosmos stage bosses among them. Rows may have 9 cells (16.0 rewrote China without trailing commas). A failed download or a level with no enemies now aborts the run."
+  },
+  "stageStrategy": {
+    "source": "battlecats.miraheze.org per-stage pages (Stage Info, Strategy, Recommended Units, Battleground)",
+    "fetchedAt": "2026-12-11",
+    "stagesTotal": 2118,
+    "verified": 1633,
+    "mismatched": 0,
+    "withStrategy": 1620,
+    "withUnitAdvice": 221,
+    "note": "One file per sub-chapter in src/data/15.4.1/strategy/, LAZY-LOADED (3.5 MB total; must never enter the main bundle). ENUMERATE, DON'T GUESS: earlier passes assumed title schemes and silently lost whole categories. Use list=allpages&apprefix=X/ to discover real subpages before concluding anything is missing. Schemes: Legend = bare name ('Neutrino Snowlands'); Towers/Dojo = subpages ('Heavenly Tower/Floor 50', 'Red Citadel/Top Floor' — our level names already match, including 'Top Floor'); Dojo also '(Rank N)' ('Rank-Up Test 1 (Rank 1)'); Main Story = one page per campaign ('Korea (Empire of Cats)') shared by 3 chapters, Strategy split into ===Chapter N=== sub-sections sliced per chapter. BCData's 'Black Citadel' is the wiki's 'Dark Citadel' (SUB_PAGE_ALIAS). BCData uses curly apostrophes where the wiki uses ASCII, and capitalisation differs ('Utopia is Over There'), so a search fallback accepts a hit ONLY when it normalises equal. Disambiguation pages ({{Disambig}}) are rejected. A BARE title is verified against the page's sub-chapter field; a qualified title already names it. Headings may be bold-wrapped (==='''Recommended Units'''===). Unit links resolve via cats.json pageName, exact. 8 stages remain unjoinable — BCData placeholder names ('Stage 2') with no name to match on; they are reported, never guessed. Refresh: node scripts/fetch-stage-strategy.mjs (raw wikitext cached in OS temp dir; delete to force refetch). INVASION STAGES: an Invasion replaces a stage that is already on the map, so it is NOT a sub-chapter — each is appended as its host sub-chapter's final level and its wiki page title lives in scripts/invasions.mjs, shared with fetch-enemy-data.mjs so the enemy and strategy joins can't drift apart. The list is the wiki's own 'Invasion Stage' index (6 single stages + the Zombie Outbreaks category); event stages merely named '... Invasion' are not Invasion Stages. Their pages are subpages ('Eldritch Forces/Invasion'), which no other title scheme would find, and each is VERIFIED to state the sub-chapter (or, on {{Story Info}} pages, the stage location) we file it under. TEMPLATES: Legend/Tower/Dojo pages use {{Stage Info}}; Main Story and two invasions use {{Story Info}}, whose difficulty fields are chapter-suffixed (enemies/enemies2/enemies3), so the chapter picks the field the same way chapterSlice picks the Strategy section.",
+    "withPage": 1633,
+    "noPage": 485,
+    "withMentions": 1328
+  },
+  "talentPriority": {
+    "source": "https://thanksfeanor.pythonanywhere.com/talentpriority (r/battlecats Pin Advisory Team)",
+    "sourceVersion": "v3.1 (BCEN 10.9) [2021-10-02]",
+    "fetchedAt": "2026-12-11",
+    "catsCovered": 116,
+    "catsWithTalents": 190,
+    "talentsScored": 583,
+    "note": "Two pages merged by scripts/fetch-talent-priority.mjs: Appendix A's score tables (/talentpriority/data/0..3) give the team's mean 0-10 vote per talent plus its standard deviation, and the main tier page buckets those into Top/High/Medium/Low/DoNotUnlock and adds markers the tables drop ('(*)' controversial, '<&>' unlock-together, '[Lv1 Only]' caps). JOIN: both pages link cats as /UDP/NNN = our cats.json id. Talents join POSITIONALLY (slot order, matching talents.json) because the vocabularies differ, and the join is VERIFIED: every implied name pair must be identical or a listed synonym, else the build aborts. All 116 cats matched on talent count and all 583 name pairs verified. STALENESS: the source is v3.1 (BCEN 10.9) [2021-10-02], so the 74 cats with talents released since have no score and are left unrated (shown, never queued); do not invent scores for them. The optimizer ranks on score against NP, NOT on the tier bucket (see src/lib/optimizer.ts). Refresh: node scripts/fetch-talent-priority.mjs (raw HTML cached in the OS temp dir; delete it to force a refetch). Review the ranking: node scripts/run-ts.mjs scripts/verify-talent-queue.ts"
+  },
+  "tierList": {
+    "source": "battlecatstierlist.com/current-tier-list (xskull)",
+    "fetchedAt": "2026-12-10",
+    "resolved": 210,
+    "dropped": 0,
+    "note": "Uber/Legend tier placements, scraped from the page's \"Text Version\" block by scripts/fetch-tier-source.mjs into scripts/tier-list-source.json, then resolved to our cat ids here (alias map + drop-and-report, never guessed). Audit every name->id with scripts/review-tier-resolution.mjs; a short nickname can substring-collide (the old \"Izu\" -> Mizli bug). Refresh: node scripts/fetch-tier-source.mjs && node scripts/fetch-tier-data.mjs."
+  }
+}

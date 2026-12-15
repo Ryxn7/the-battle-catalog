@@ -1,0 +1,1504 @@
+{
+ "source": "battlecatstierlist.com/current-tier-list",
+ "author": "xskull (The Battle Cats Tier List)",
+ "url": "https://www.battlecatstierlist.com/current-tier-list",
+ "fetchedOn": "2026-12-10",
+ "tierOrder": [
+  "SSS",
+  "SS",
+  "S+",
+  "S",
+  "S-",
+  "A+",
+  "A",
+  "A-",
+  "B+",
+  "B",
+  "B-",
+  "C+",
+  "C",
+  "C-",
+  "D+",
+  "D",
+  "D-",
+  "E+",
+  "E",
+  "E-",
+  "F+",
+  "F",
+  "F-"
+ ],
+ "count": 210,
+ "placements": {
+  "34": {
+   "name": "Ultralan Pasalan",
+   "base": "E+",
+   "uf": null,
+   "ut": "D+",
+   "best": "D+"
+  },
+  "42": {
+   "name": "Ice Crystal Cat",
+   "base": "C",
+   "uf": null,
+   "ut": "A",
+   "best": "A"
+  },
+  "43": {
+   "name": "Cat Machine Mk 3",
+   "base": "B-",
+   "uf": null,
+   "ut": "B-",
+   "best": "B-"
+  },
+  "44": {
+   "name": "Greater Balrog Cat",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "57": {
+   "name": "Paladin Cat",
+   "base": "C",
+   "uf": null,
+   "ut": "C",
+   "best": "C"
+  },
+  "59": {
+   "name": "Cats in the Stroller",
+   "base": "S-",
+   "uf": "S+",
+   "ut": null,
+   "best": "S+"
+  },
+  "71": {
+   "name": "Immortal Yukimura",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "72": {
+   "name": "Immortal Keiji",
+   "base": "S",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "73": {
+   "name": "Phantasmal Nobunaga",
+   "base": "F-",
+   "uf": "C",
+   "ut": null,
+   "best": "C"
+  },
+  "75": {
+   "name": "Ultimate Windy α",
+   "base": "B",
+   "uf": "S",
+   "ut": null,
+   "best": "S"
+  },
+  "76": {
+   "name": "Ultimate Thundia β",
+   "base": "C-",
+   "uf": "S+",
+   "ut": null,
+   "best": "S+"
+  },
+  "83": {
+   "name": "God-Emperor Sodom",
+   "base": "D",
+   "uf": null,
+   "ut": "C",
+   "best": "C"
+  },
+  "84": {
+   "name": "God-Emperor Megidora",
+   "base": "E-",
+   "uf": null,
+   "ut": "D-",
+   "best": "D-"
+  },
+  "85": {
+   "name": "God-Emperor Vars",
+   "base": "D",
+   "uf": null,
+   "ut": "C-",
+   "best": "C-"
+  },
+  "86": {
+   "name": "God-Emperor Kamukura",
+   "base": "D-",
+   "uf": null,
+   "ut": "D-",
+   "best": "D-"
+  },
+  "87": {
+   "name": "God-Emperor Raiden",
+   "base": "D",
+   "uf": null,
+   "ut": "C",
+   "best": "C"
+  },
+  "105": {
+   "name": "Divine Kuu γ",
+   "base": "E+",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "106": {
+   "name": "Divine Kai μ",
+   "base": "A",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "107": {
+   "name": "Divine Coppermine κ",
+   "base": "F",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "124": {
+   "name": "Immortal Masamune",
+   "base": "E-",
+   "uf": null,
+   "ut": "A",
+   "best": "A"
+  },
+  "125": {
+   "name": "Immortal Shingen",
+   "base": "B",
+   "uf": null,
+   "ut": "A+",
+   "best": "A+"
+  },
+  "134": {
+   "name": "King Gamereon",
+   "base": "B",
+   "uf": null,
+   "ut": "B",
+   "best": "B"
+  },
+  "135": {
+   "name": "Supernova Cosmo",
+   "base": "B",
+   "uf": "SS",
+   "ut": null,
+   "best": "SS"
+  },
+  "136": {
+   "name": "The Peach Devils",
+   "base": "A-",
+   "uf": null,
+   "ut": "A-",
+   "best": "A-"
+  },
+  "137": {
+   "name": "Ultra Kasa Jizo",
+   "base": "A",
+   "uf": "SS",
+   "ut": null,
+   "best": "SS"
+  },
+  "138": {
+   "name": "Ultra Kaguya",
+   "base": "D+",
+   "uf": "A",
+   "ut": null,
+   "best": "A"
+  },
+  "143": {
+   "name": "Joyful Nurse Cat",
+   "base": "E-",
+   "uf": null,
+   "ut": "D",
+   "best": "D"
+  },
+  "158": {
+   "name": "Hellrider Kenshin",
+   "base": "B",
+   "uf": "A",
+   "ut": null,
+   "best": "A"
+  },
+  "159": {
+   "name": "Ultimate Kalisa χ",
+   "base": "A+",
+   "uf": "S+",
+   "ut": null,
+   "best": "S+"
+  },
+  "168": {
+   "name": "Assassinlan Pasalan",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "169": {
+   "name": "E. Kubilan Pasalan",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "170": {
+   "name": "Lufalan Pasalan",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "171": {
+   "name": "Piccolan Pasalan",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "177": {
+   "name": "Ascendant Dioramos",
+   "base": "C",
+   "uf": "SS",
+   "ut": null,
+   "best": "SS"
+  },
+  "194": {
+   "name": "Inferno Akira",
+   "base": "D",
+   "uf": null,
+   "ut": "S+",
+   "best": "S+"
+  },
+  "195": {
+   "name": "Mission Control Mekako",
+   "base": "B",
+   "uf": null,
+   "ut": "A-",
+   "best": "A-"
+  },
+  "196": {
+   "name": "Catman Forever",
+   "base": "A-",
+   "uf": "S",
+   "ut": null,
+   "best": "S"
+  },
+  "203": {
+   "name": "Kachiyama Assault Brigade",
+   "base": "C+",
+   "uf": null,
+   "ut": "B+",
+   "best": "B+"
+  },
+  "212": {
+   "name": "The Spectral Cat",
+   "base": "E",
+   "uf": "A",
+   "ut": null,
+   "best": "A"
+  },
+  "226": {
+   "name": "Mad Doctor Klay",
+   "base": "A-",
+   "uf": null,
+   "ut": "S-",
+   "best": "S-"
+  },
+  "229": {
+   "name": "Hallowindy, type α",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "230": {
+   "name": "Spooky Thundia, type β",
+   "base": "E-",
+   "uf": null,
+   "ut": null,
+   "best": "E-"
+  },
+  "240": {
+   "name": "Shishilan Pasalan",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "241": {
+   "name": "Frostspirit Kai, type μ",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "242": {
+   "name": "Santa Kuu, type γ",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "243": {
+   "name": "Holy Coppermine, type κ",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "257": {
+   "name": "Almighty Zeus",
+   "base": "E",
+   "uf": null,
+   "ut": "A-",
+   "best": "A-"
+  },
+  "258": {
+   "name": "Almighty Anubis",
+   "base": "C",
+   "uf": null,
+   "ut": "S+",
+   "best": "S+"
+  },
+  "259": {
+   "name": "Almighty Aphrodite",
+   "base": "A",
+   "uf": null,
+   "ut": "A+",
+   "best": "A+"
+  },
+  "261": {
+   "name": "Akuma Hayabusa",
+   "base": "B",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "269": {
+   "name": "Mighty Lord Gao",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "271": {
+   "name": "Almighty Amaterasu",
+   "base": "S",
+   "uf": null,
+   "ut": "S+",
+   "best": "S+"
+  },
+  "272": {
+   "name": "Almighty Ganesha",
+   "base": "S",
+   "uf": null,
+   "ut": "SS",
+   "best": "SS"
+  },
+  "274": {
+   "name": "Tropical Kalisa, type χ",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "275": {
+   "name": "Brightsummer Cat",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "283": {
+   "name": "Pai-Pai DX",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "291": {
+   "name": "Mami & Cat",
+   "base": "C-",
+   "uf": null,
+   "ut": null,
+   "best": "C-"
+  },
+  "302": {
+   "name": "Queen Succubus Cat",
+   "base": "F+",
+   "uf": null,
+   "ut": null,
+   "best": "F+"
+  },
+  "304": {
+   "name": "CAT-10 Gigapult",
+   "base": "E",
+   "uf": "S-",
+   "ut": null,
+   "best": "S-"
+  },
+  "305": {
+   "name": "B.C.S. Beartooth",
+   "base": "B+",
+   "uf": "A",
+   "ut": null,
+   "best": "A"
+  },
+  "306": {
+   "name": "NEK-03 Cloud Emperor",
+   "base": "C",
+   "uf": "A",
+   "ut": null,
+   "best": "A"
+  },
+  "310": {
+   "name": "Xmas Spirit Nurse",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "316": {
+   "name": "Almighty Poseidon",
+   "base": "S+",
+   "uf": null,
+   "ut": null,
+   "best": "S+"
+  },
+  "318": {
+   "name": "Mitama the Oracle",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "322": {
+   "name": "The One-Hit Wonders",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "330": {
+   "name": "Spring Breeze Kenshin",
+   "base": "D+",
+   "uf": null,
+   "ut": null,
+   "best": "D+"
+  },
+  "331": {
+   "name": "Malevolent Mad-Duck",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "333": {
+   "name": "Diabolic Gao",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "334": {
+   "name": "Fox Queen Himeyuri",
+   "base": "A",
+   "uf": null,
+   "ut": "A",
+   "best": "A"
+  },
+  "335": {
+   "name": "Mer-Queen Ruri",
+   "base": "B",
+   "uf": null,
+   "ut": "B+",
+   "best": "B+"
+  },
+  "336": {
+   "name": "Eternal Reika",
+   "base": "B+",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "338": {
+   "name": "Immortal Yoshimoto",
+   "base": "C",
+   "uf": null,
+   "ut": "B-",
+   "best": "B-"
+  },
+  "351": {
+   "name": "Divine Twinstars Φ",
+   "base": "C",
+   "uf": null,
+   "ut": "C+",
+   "best": "C+"
+  },
+  "354": {
+   "name": "Seashore Kai, type μ",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "355": {
+   "name": "Orbital Annihilator Ragnarok",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "357": {
+   "name": "Jester Queen Deale",
+   "base": "C",
+   "uf": null,
+   "ut": "B-",
+   "best": "B-"
+  },
+  "358": {
+   "name": "Opulent Verbena",
+   "base": "E",
+   "uf": null,
+   "ut": "B",
+   "best": "B"
+  },
+  "359": {
+   "name": "Bazifenix",
+   "base": "B+",
+   "uf": "A-",
+   "ut": null,
+   "best": "A-"
+  },
+  "360": {
+   "name": "Mizunade",
+   "base": "D",
+   "uf": "S+",
+   "ut": null,
+   "best": "S+"
+  },
+  "361": {
+   "name": "Aervantex",
+   "base": "F",
+   "uf": "C",
+   "ut": null,
+   "best": "C"
+  },
+  "378": {
+   "name": "Gothic Mitama",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "380": {
+   "name": "Meow-sketeer",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "396": {
+   "name": "Ganglion the Unleashed",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "397": {
+   "name": "Sacred Blade Sakura Z",
+   "base": "C",
+   "uf": "B-",
+   "ut": null,
+   "best": "B-"
+  },
+  "401": {
+   "name": "Teravolta",
+   "base": "C",
+   "uf": "B-",
+   "ut": null,
+   "best": "B-"
+  },
+  "417": {
+   "name": "Subterra Saviors",
+   "base": "A",
+   "uf": "A+",
+   "ut": null,
+   "best": "A+"
+  },
+  "427": {
+   "name": "Heavenly Cat Heroes",
+   "base": "D-",
+   "uf": "S+",
+   "ut": null,
+   "best": "S+"
+  },
+  "431": {
+   "name": "Arcane Commissioner Gravicci",
+   "base": "S",
+   "uf": "S+",
+   "ut": null,
+   "best": "S+"
+  },
+  "435": {
+   "name": "Wind Dancer Valkyrie",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "436": {
+   "name": "Mystican Pasalan",
+   "base": "F+",
+   "uf": null,
+   "ut": null,
+   "best": "F+"
+  },
+  "438": {
+   "name": "Waverider Kuu, type γ",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "439": {
+   "name": "Almighty Chronos",
+   "base": "S",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "441": {
+   "name": "Valiant D'arktanyan",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "448": {
+   "name": "Immortal Miyamoto",
+   "base": "B-",
+   "uf": null,
+   "ut": null,
+   "best": "B-"
+  },
+  "449": {
+   "name": "Divine Jeanne ψ",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "450": {
+   "name": "God-Emperor Babel",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "451": {
+   "name": "Colossal Benkei",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "455": {
+   "name": "Starlight MOMOCO",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "461": {
+   "name": "Legelan Pasalan",
+   "base": "C-",
+   "uf": null,
+   "ut": null,
+   "best": "C-"
+  },
+  "463": {
+   "name": "Doom Engine Pandora",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "478": {
+   "name": "Luminalia",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "481": {
+   "name": "Professor Abyss",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "484": {
+   "name": "Dark Rider Valkyrie",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "493": {
+   "name": "Gaia the Supreme",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "494": {
+   "name": "Seabreeze Coppermine, type κ",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "496": {
+   "name": "Cleansing Flame Kaihime",
+   "base": "D+",
+   "uf": "A+",
+   "ut": null,
+   "best": "A+"
+  },
+  "502": {
+   "name": "Divine Myrcia ξ",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "505": {
+   "name": "God-Emperor Gladios",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "519": {
+   "name": "Lasvoss Reborn",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "525": {
+   "name": "Kinrangers GigaForce",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "526": {
+   "name": "Snow Angel Twinstars, type Φ",
+   "base": "D-",
+   "uf": null,
+   "ut": null,
+   "best": "D-"
+  },
+  "529": {
+   "name": "Ritual Saint Kasli",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "533": {
+   "name": "Bad Blaster Saki",
+   "base": "A+",
+   "uf": null,
+   "ut": "A+",
+   "best": "A+"
+  },
+  "534": {
+   "name": "Almighty Hades",
+   "base": "S",
+   "uf": null,
+   "ut": "S",
+   "best": "S"
+  },
+  "543": {
+   "name": "Kasli, Daughter of Chaos",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "544": {
+   "name": "True Kyosaka Nanaho",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "546": {
+   "name": "Sukelan Kakulan",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "547": {
+   "name": "Heavenly Herald Rei",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "559": {
+   "name": "Hell Commissioner Emma",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "563": {
+   "name": "Aquablaster Saki",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "564": {
+   "name": "Fabulous Pasalan",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "569": {
+   "name": "Gravolodon",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "570": {
+   "name": "Halloween Knight Vars",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "584": {
+   "name": "Maeda Christmas DX",
+   "base": "C-",
+   "uf": null,
+   "ut": null,
+   "best": "C-"
+  },
+  "585": {
+   "name": "Mighty Aegis Garu",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "586": {
+   "name": "Tyrant Cat",
+   "base": "B-",
+   "uf": null,
+   "ut": null,
+   "best": "B-"
+  },
+  "587": {
+   "name": "Chocoladite",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "588": {
+   "name": "First-Love Myrcia, type ξ",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "594": {
+   "name": "Ultra Atlantis Logistix",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "595": {
+   "name": "Everbloom Lord Kamukura",
+   "base": "E+",
+   "uf": null,
+   "ut": null,
+   "best": "E+"
+  },
+  "597": {
+   "name": "Akane Tendo (Gi)",
+   "base": "E-",
+   "uf": null,
+   "ut": null,
+   "best": "E-"
+  },
+  "607": {
+   "name": "Fabled Adventure Girl Kanna",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "609": {
+   "name": "Dark Beastlord Garu",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "612": {
+   "name": "Empress Cat",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "614": {
+   "name": "The Southern Sunflare",
+   "base": "E+",
+   "uf": null,
+   "ut": null,
+   "best": "E+"
+  },
+  "617": {
+   "name": "Devil Hunter Satoru",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "618": {
+   "name": "Immortal Amakusa",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "619": {
+   "name": "Divine Lilin π",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "620": {
+   "name": "God-Emperor Hevijak",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "625": {
+   "name": "Ragelan Pasalan",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "631": {
+   "name": "Yaminora",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "632": {
+   "name": "Obliterator Diabolosa",
+   "base": "S-",
+   "uf": null,
+   "ut": null,
+   "best": "S-"
+  },
+  "633": {
+   "name": "Grand Chunchun Haunters",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "634": {
+   "name": "Demon Knight Kyklops",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "641": {
+   "name": "Iz the Alluring Dancer",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "642": {
+   "name": "Almighty Lucifer",
+   "base": "S-",
+   "uf": null,
+   "ut": null,
+   "best": "S-"
+  },
+  "644": {
+   "name": "Minty Love Mekako",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "647": {
+   "name": "Divine Terun ζ",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "648": {
+   "name": "Lovestruck Greater Demon",
+   "base": "E",
+   "uf": null,
+   "ut": null,
+   "best": "E"
+  },
+  "649": {
+   "name": "Immortal Hanzo",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "655": {
+   "name": "Blizarena",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "657": {
+   "name": "Iz the Lady of Mourning",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "660": {
+   "name": "God-Emperor Daliasan",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "661": {
+   "name": "Wedding Chronos",
+   "base": "C",
+   "uf": null,
+   "ut": null,
+   "best": "C"
+  },
+  "666": {
+   "name": "Night Beach Lilin, type π",
+   "base": "F+",
+   "uf": null,
+   "ut": null,
+   "best": "F+"
+  },
+  "668": {
+   "name": "Immortal Master Tengu",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "674": {
+   "name": "Extradimensional Envanz",
+   "base": "F",
+   "uf": null,
+   "ut": null,
+   "best": "F"
+  },
+  "682": {
+   "name": "Lady of Deception Vega",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "683": {
+   "name": "Vampiric Yukimura",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "686": {
+   "name": "Goddess of Sunrise Sirius",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "687": {
+   "name": "Reindeer Terun, type ζ",
+   "base": "D-",
+   "uf": null,
+   "ut": null,
+   "best": "D-"
+  },
+  "690": {
+   "name": "King of Destiny Phonoa",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "692": {
+   "name": "Oni Battlepod Kozuchimaru",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "693": {
+   "name": "Black Butler Vigler",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "698": {
+   "name": "Lightning Jack",
+   "base": "S-",
+   "uf": null,
+   "ut": null,
+   "best": "S-"
+  },
+  "699": {
+   "name": "Rabbit Champion Satoru",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "705": {
+   "name": "King of Extinction Phono",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "711": {
+   "name": "Betrothed Pasalan",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "712": {
+   "name": "Kaolan Tatalan",
+   "base": "S",
+   "uf": null,
+   "ut": null,
+   "best": "S"
+  },
+  "714": {
+   "name": "Deep-Diver Kanna",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "715": {
+   "name": "Hyper Battalion Convoys",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "719": {
+   "name": "Adamankachi",
+   "base": "D+",
+   "uf": null,
+   "ut": null,
+   "best": "D+"
+  },
+  "723": {
+   "name": "Almighty Aset",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "731": {
+   "name": "Dawnbringer Izanagi",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "733": {
+   "name": "Divine Pegasa ν",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "736": {
+   "name": "Arctic Bloom Cat",
+   "base": "E",
+   "uf": null,
+   "ut": null,
+   "best": "E"
+  },
+  "737": {
+   "name": "Floral Kalisa, type χ",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "738": {
+   "name": "Izanami of Eventide",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "754": {
+   "name": "Immortal Mitsuhide",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "756": {
+   "name": "Wedding Cake Machine",
+   "base": "A-",
+   "uf": null,
+   "ut": null,
+   "best": "A-"
+  },
+  "758": {
+   "name": "Trixi the Revenant",
+   "base": "S-",
+   "uf": null,
+   "ut": null,
+   "best": "S-"
+  },
+  "759": {
+   "name": "Music Fest Thundia, type β",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "760": {
+   "name": "Ballistic Dragon Gunduros",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "763": {
+   "name": "Mecha Dynasaurus Cat",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "769": {
+   "name": "Ravenous Cherry",
+   "base": "D+",
+   "uf": null,
+   "ut": null,
+   "best": "D+"
+  },
+  "772": {
+   "name": "Sodom-o'-Lantern",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "774": {
+   "name": "Steel Sergeant Axel",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "777": {
+   "name": "Winter Commander Kaihime",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "779": {
+   "name": "Salvation's Daughter Lunacia",
+   "base": "SS",
+   "uf": null,
+   "ut": null,
+   "best": "SS"
+  },
+  "781": {
+   "name": "Mamolan Pasalan",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "783": {
+   "name": "Superstar Koneko",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "786": {
+   "name": "Illusionist Catman",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "787": {
+   "name": "Death's Daughter Lunacia",
+   "base": "S+",
+   "uf": null,
+   "ut": null,
+   "best": "S+"
+  },
+  "799": {
+   "name": "Grandiose Gunhauzer",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "810": {
+   "name": "Edgemaster Staal",
+   "base": "S-",
+   "uf": null,
+   "ut": null,
+   "best": "S-"
+  },
+  "811": {
+   "name": "Zeta Skanda",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "817": {
+   "name": "Moririn",
+   "base": "F+",
+   "uf": null,
+   "ut": null,
+   "best": "F+"
+  },
+  "820": {
+   "name": "Seaside Pegasa, type v",
+   "base": "D",
+   "uf": null,
+   "ut": null,
+   "best": "D"
+  },
+  "824": {
+   "name": "Flame Mage Sidmi",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "830": {
+   "name": "Raclesa, type Σ",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "836": {
+   "name": "Giga-Nyan Prime DX",
+   "base": "F-",
+   "uf": null,
+   "ut": null,
+   "best": "F-"
+  },
+  "837": {
+   "name": "Lunos the Luminous",
+   "base": "SSS",
+   "uf": null,
+   "ut": null,
+   "best": "SSS"
+  },
+  "850": {
+   "name": "Wargod Kotaro",
+   "base": "C-",
+   "uf": null,
+   "ut": null,
+   "best": "C-"
+  },
+  "859": {
+   "name": "Lunos the Eclipsed",
+   "base": "SSS",
+   "uf": null,
+   "ut": null,
+   "best": "SSS"
+  },
+  "861": {
+   "name": "Tempest King Vornado",
+   "base": "B",
+   "uf": null,
+   "ut": null,
+   "best": "B"
+  },
+  "862": {
+   "name": "Hanzo the Groom",
+   "base": "B+",
+   "uf": null,
+   "ut": null,
+   "best": "B+"
+  },
+  "872": {
+   "name": "Canopy Queen Tomoe",
+   "base": "C+",
+   "uf": null,
+   "ut": null,
+   "best": "C+"
+  },
+  "873": {
+   "name": "Sonic Siren Koneko",
+   "base": "A",
+   "uf": null,
+   "ut": null,
+   "best": "A"
+  },
+  "877": {
+   "name": "Mega Shark vs. The White Hare",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  },
+  "886": {
+   "name": "Eternis the Truthseeker",
+   "base": "A+",
+   "uf": null,
+   "ut": null,
+   "best": "A+"
+  }
+ }
+}

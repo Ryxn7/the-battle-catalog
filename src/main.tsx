@@ -1,0 +1,37 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { AuthProvider } from './lib/auth'
+import App from './App'
+import './index.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>,
+)
+
+// Production only, in dev a service worker would serve stale modules and fight HMR.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // A failed registration costs nothing but offline support; never block the app.
+    })
+  })
+} else if (import.meta.env.DEV && 'serviceWorker' in navigator) {
+  // Evict any SW left behind by a production build previously served on this
+  // origin/port. Its cached-shell fallback can resurrect an OLD build whenever
+  // the dev server is down, which reads as "my changes disappeared".
+  void navigator.serviceWorker.getRegistrations().then((regs) => {
+    for (const reg of regs) void reg.unregister()
+  })
+  if ('caches' in window) {
+    void caches.keys().then((keys) => {
+      for (const key of keys) void caches.delete(key)
+    })
+  }
+}
