@@ -4,13 +4,13 @@
 
 **Live site:** https://battlecatapi.vercel.app
 
-<!-- Screenshots: drop PNGs into docs/screenshots/ and these will render. -->
-| Dashboard | Collection | Seed tracker |
-| --- | --- | --- |
-| <img width="1919" height="909" alt="image" src="https://github.com/user-attachments/assets/0d458601-016a-448d-8ce1-628ed35479bc" />
-| docs/screenshots/<img width="1919" height="912" alt="image" src="https://github.com/user-attachments/assets/ce0a8582-d37e-40b6-86d8-0a99ca5c92ff" />
-| <img width="1919" height="910" alt="image" src="https://github.com/user-attachments/assets/703be387-4248-4141-8f31-0d7f1022c4e4" />
-|
+**Dashboard**
+
+<img width="100%" alt="Dashboard: collection, talent, stage and combo progress, with what to upgrade, combine and evolve next" src="https://github.com/user-attachments/assets/0d458601-016a-448d-8ce1-628ed35479bc" />
+
+| Collection | Seed tracker |
+| --- | --- |
+| <img width="100%" alt="Collection tracker: every cat grouped by rarity, with owned counts" src="https://github.com/user-attachments/assets/ce0a8582-d37e-40b6-86d8-0a99ca5c92ff" /> | <img width="100%" alt="Seed tracker: enter your seed and pick a banner to see your future rolls" src="https://github.com/user-attachments/assets/703be387-4248-4141-8f31-0d7f1022c4e4" /> |
 
 ## Features
 
