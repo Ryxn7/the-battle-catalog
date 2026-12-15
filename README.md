@@ -94,8 +94,8 @@ To refresh for a new game version:
 
 ## Contributors
 
-- Ryan Chen ([@Ryxn7](https://github.com/Ryxn7)) (creator)
-- Frederick Chen ([@Pancraes](https://github.com/Pancraes)) (pancreas)
+- Ryan Chen ([@Ryxn7](https://github.com/Ryxn7))
+- Frederick Chen ([@Pancraes](https://github.com/Pancraes))
 
 ## Credits
 
