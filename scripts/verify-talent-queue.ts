@@ -3,8 +3,8 @@
 // without clicking through the app.
 //
 // Run:  node scripts/run-ts.mjs scripts/verify-talent-queue.ts
-import { cats, talentPriorityData } from '../src/data/loader'
-import { buildUltraQueue, buildUpgradeQueue } from '../src/lib/optimizer'
+import { cats, talentPriorityData, talentsFor } from '../src/data/loader'
+import { buildUltraQueue, buildUnrankedPlans, buildUpgradeQueue } from '../src/lib/optimizer'
 
 const owned = cats.filter((c) => talentPriorityData.priorities[String(c.id)])
 // Nothing unlocked yet, and every threat checkpoint cleared, so gated resists
@@ -71,3 +71,49 @@ for (const [i, p] of ultra.entries()) {
 }
 const noGain = ultra.filter((p) => p.tierSteps <= 0)
 console.log(`\n${noGain.length} of ${ultra.length} Ultra Talents buy no tier movement.`)
+
+// ---- Unranked cats (talents, but no community score) -----------------------
+const check = (ok: boolean, label: string) => {
+  if (!ok) {
+    console.error(`FAIL: ${label}`)
+    process.exit(1)
+  }
+  console.log(`OK: ${label}`)
+}
+const everyCat = buildUpgradeQueue(cats, () => 0, cleared)
+const unranked = buildUnrankedPlans(cats, () => 0, cleared)
+const withTalents = cats.filter((c) => talentsFor(c.id).length > 0)
+const unscored = withTalents.filter((c) => !talentPriorityData.priorities[String(c.id)])
+console.log(`\n--- Unranked cats (${unranked.length} of ${withTalents.length} with talents) ---`)
+check(
+  unranked.length === unscored.length &&
+    unscored.every((c) => unranked.some((p) => p.cat.id === c.id)),
+  'every cat with talents but no score is listed exactly once',
+)
+check(
+  unranked.every((p) => p.items.every((i) => i.score === null && i.tier === null)),
+  'no unranked talent carries a score or tier',
+)
+check(
+  everyCat.every((q) => !unranked.some((p) => p.cat.id === q.catId)),
+  'no unranked cat is in the main queue',
+)
+check(
+  unranked.every((p) => p.items.length === talentsFor(p.cat.id).length && !p.items.some((i) => i.isUltra)),
+  'unranked cats list all their regular talents and leave Ultra Talents to their own section',
+)
+
+const [first] = unranked
+const maxed = buildUnrankedPlans(
+  cats,
+  (cid, tid) =>
+    cid === first.cat.id ? talentsFor(cid).find((t) => t.id === tid)!.maxLevel : 0,
+  cleared,
+)
+check(
+  maxed.length === unranked.length &&
+    maxed.at(-1)!.cat.id === first.cat.id &&
+    maxed.at(-1)!.npRemaining === 0,
+  'a fully maxed cat stays listed, last, with 0 NP left',
+)
+check(buildUnrankedPlans([], () => 0, cleared).length === 0, 'no owned cats, no unranked plans')

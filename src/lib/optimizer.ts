@@ -7,7 +7,8 @@
 //  - Threat-gated resist talents (Curse/Freeze/Slow/Toxic/Surge/Relic) are
 //    HELD until the Stages feature can confirm you actually face them.
 //  - Queue order is by NP EFFICIENCY, see `efficiency()` below.
-//  - Talents with no community score are "unrated": shown, never auto-queued.
+//  - Talents with no community score are "unrated": shown in their own
+//    section (see `buildUnrankedPlans`), never auto-queued.
 //
 // WHY THE QUEUE NO LONGER SORTS BY TIER
 //
@@ -20,6 +21,7 @@
 // and what it costs to get, and keep the tier only as a label.
 import type { CatData, PriorityTier, RarityCode, TalentData, TierRank } from '../data/types'
 import {
+  catHasPriority,
   talentsFor,
   ultraTalentsFor,
   talentTier,
@@ -344,6 +346,48 @@ export function buildUpgradeQueue(
     if (ar !== br) return ar - br
     return (a.bundleNp ?? a.npToNext) - (b.bundleNp ?? b.npToNext)
   })
+}
+
+/* ── Unranked cats ────────────────────────────────────────────────────────── */
+
+/** An owned cat the score list predates: what its talents cost, no verdict. */
+export interface UnrankedPlan {
+  cat: CatData
+  catName: string
+  /** Every regular talent. Ultra Talents have their own section. */
+  items: PlanItem[]
+  /** NP to max every regular talent; there is no recommended build to aim for. */
+  npRemaining: number
+}
+
+/**
+ * Owned cats with talents but no community score. Nothing here says which
+ * talent is better, so the order is alphabetical rather than a ranking, with
+ * fully maxed cats last because they need no decision.
+ */
+export function buildUnrankedPlans(
+  ownedCats: CatData[],
+  getLevel: (catId: number, talentId: number) => number,
+  clearedStages: Set<string>,
+): UnrankedPlan[] {
+  return ownedCats
+    .filter((cat) => talentsFor(cat.id).length > 0 && !catHasPriority(cat.id))
+    .map((cat) => {
+      const items = talentsFor(cat.id).map((t) =>
+        planItem(cat, t, false, getLevel(cat.id, t.id), clearedStages),
+      )
+      return {
+        cat,
+        catName: items[0].catName,
+        items,
+        npRemaining: items.reduce((sum, i) => sum + i.npToTarget, 0),
+      }
+    })
+    .sort(
+      (a, b) =>
+        Number(a.npRemaining === 0) - Number(b.npRemaining === 0) ||
+        a.catName.localeCompare(b.catName),
+    )
 }
 
 /* ── Ultra Talents ────────────────────────────────────────────────────────── */
