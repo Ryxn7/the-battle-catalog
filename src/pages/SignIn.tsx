@@ -33,6 +33,12 @@ export default function SignIn() {
         >
           Continue with Google
         </button>
+        <button
+          onClick={() => void signInWithProvider('discord')}
+          className="mt-3 w-full rounded-xl bg-white/[0.06] px-4 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-inset ring-white/10 transition hover:bg-white/10"
+        >
+          Continue with Discord
+        </button>
 
         <p className="mt-8 border-t border-white/5 pt-6 text-xs leading-relaxed text-zinc-500">
           Your data is private to your account. Unofficial fan project, not affiliated with or

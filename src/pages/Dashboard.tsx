@@ -23,6 +23,7 @@ import { useUserTalents } from '../hooks/useUserTalents'
 import { useUserStages } from '../hooks/useUserStages'
 import { useUserMaterials } from '../hooks/useUserMaterials'
 import { useAuth } from '../lib/auth'
+import { getIdentity } from '../lib/identity'
 import type { CatData } from '../data/types'
 import { ArrowRight } from '../components/icons'
 import PatchNotes from '../components/PatchNotes'
@@ -83,11 +84,7 @@ export default function Dashboard() {
   const { cleared, loading: stagesLoading } = useUserStages()
   const { getQuantity, loading: matsLoading } = useUserMaterials()
 
-  const firstName = (
-    (session?.user.user_metadata.full_name as string | undefined) ??
-    (session?.user.user_metadata.name as string | undefined) ??
-    'Commander'
-  ).split(' ')[0]
+  const { shortName } = getIdentity(session?.user)
 
   const ownedCats = useMemo(() => cats.filter((c) => rows.get(c.id)?.owned), [rows])
 
@@ -186,7 +183,7 @@ export default function Dashboard() {
   return (
     <PageStack>
       <PageHeader
-        title={`Welcome back, ${firstName}.`}
+        title={`Welcome back, ${shortName}.`}
         lead={
           ownedCats.length === 0
             ? 'Start by marking the cats you own in the Collection tab. Every recommendation here builds on that.'

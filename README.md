@@ -14,7 +14,7 @@
 
 ## Features
 
-- **Sign in with Google** (Discord sign-in is planned). Your data is private to your account,
+- **Sign in with Google or Discord.** Your data is private to your account,
   enforced by Postgres Row Level Security.
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
@@ -49,7 +49,9 @@ npm run dev                  # http://localhost:5173
 
 1. Apply the SQL files in `supabase/migrations/` to your Supabase project, in order
    (SQL Editor, or `supabase db push`).
-2. Enable the Google provider under Authentication → Sign In / Providers.
+2. Enable the Google and Discord providers under Authentication → Sign In / Providers. Each
+   needs a client ID and secret from an OAuth app you create with that provider, with
+   `https://<project-ref>.supabase.co/auth/v1/callback` as its redirect URL.
 3. Under Authentication → URL Configuration, add `http://localhost:5173` to the Redirect URLs.
 
 Only the publishable key (`sb_publishable_...`) goes in `.env.local`. Never put the secret
@@ -64,7 +66,7 @@ key in a `VITE_`-prefixed variable: anything with that prefix ships in the brows
 2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under Settings → Environment
    Variables, then deploy.
 3. In Supabase, Authentication → URL Configuration: set the Site URL to your Vercel domain
-   and add it (plus `https://<domain>/**`) to the Redirect URLs, or Google sign-in bounces.
+   and add it (plus `https://<domain>/**`) to the Redirect URLs, or sign-in bounces.
 
 ## Game data
 
@@ -91,6 +93,7 @@ To refresh for a new game version:
    - `node scripts/run-ts.mjs scripts/verify-seed-tracker.ts`
    - `node scripts/run-ts.mjs scripts/verify-roll-path.ts`
    - `node scripts/run-ts.mjs scripts/verify-talent-queue.ts`
+   - `node scripts/run-ts.mjs scripts/verify-identity.ts`
 
 ## Contributors
 

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
 import { signOut, useAuth } from '../lib/auth'
+import { getIdentity } from '../lib/identity'
 import { ArrowRight, Close, Menu, Paw } from './icons'
+import Avatar from './Avatar'
 import NightSides from './NightSides'
 
 /**
@@ -93,11 +95,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [sheetOpen, setSheetOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
 
-  const displayName =
-    (session?.user.user_metadata.full_name as string | undefined) ??
-    (session?.user.user_metadata.name as string | undefined) ??
-    session?.user.email ??
-    'Commander'
+  const { name, avatarUrl } = getIdentity(session?.user)
 
   // On a phone the strip scrolls, so the tab you are on can sit off-screen,
   // which makes the nav actively misleading about where you are. Pull it back
@@ -130,8 +128,9 @@ export default function Layout({ children }: { children: ReactNode }) {
           </a>
           <div className="flex shrink-0 items-center gap-3">
             <span className="hidden max-w-[12rem] truncate text-[13px] text-zinc-500 md:inline">
-              {displayName}
+              {name}
             </span>
+            <Avatar name={name} url={avatarUrl} />
             <button
               onClick={() => void signOut()}
               className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:-my-1 touch:py-2.5"
