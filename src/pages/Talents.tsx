@@ -22,6 +22,7 @@ import {
   Explainer,
   FilterBar,
   Footnote,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -29,7 +30,6 @@ import {
   Segmented,
   ShowMoreButton,
   SubHeading,
-  SyncError,
 } from '../components/ui'
 
 // Cats that have any talent data, in in-game guide order (rarity, then id).
@@ -54,8 +54,8 @@ const SCOPE_OPTIONS = [
 const SECTION_PREVIEW = 12
 
 export default function Talents() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getLevel, setLevel, loading: talentsLoading, syncError } = useUserTalents()
+  const { rows, ...collection } = useUserCats()
+  const { getLevel, setLevel, ...talents } = useUserTalents()
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<'owned' | 'all'>('owned')
   const [traits, setTraits] = useState<Set<string>>(new Set())
@@ -101,8 +101,11 @@ export default function Talents() {
   // An active filter is a specific question, show everything that matches.
   const filtersActive = query.trim() !== '' || rarityFilter.size > 0 || traits.size > 0
 
-  if (catsLoading || talentsLoading) {
+  if (collection.loading || talents.loading) {
     return <LoadingState>Loading talents&hellip;</LoadingState>
+  }
+  if (talents.loadError || collection.loadError) {
+    return <LoadFailed title="Talents & Abilities" sources={[talents, collection]} />
   }
 
   const cardGrid = 'grid grid-cols-1 items-start gap-2.5 lg:grid-cols-2 2xl:grid-cols-3'
@@ -124,8 +127,6 @@ export default function Talents() {
         <span className="text-fuchsia-300">Ultra Talents</span> are a separate, later system:
         certain Uber Rares unlock 1 to 3 extra talents and a second Talent Orb slot at Level 60.
       </Explainer>
-
-      {syncError && <SyncError message={syncError} />}
 
       <FilterBar
         facetCount={rarityFilter.size + traits.size}

@@ -4,6 +4,7 @@ import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
 import { signOut, useAuth } from '../lib/auth'
 import { ArrowRight, Close, Menu, Paw } from './icons'
 import NightSides from './NightSides'
+import UnsavedNotice from './UnsavedNotice'
 
 /**
  * The full tab list as a sheet.
@@ -184,6 +185,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Menu size={16} />
           </button>
         </div>
+        <UnsavedNotice />
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 sm:px-6 sm:py-14">{children}</main>

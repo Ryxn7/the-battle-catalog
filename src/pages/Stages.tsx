@@ -18,6 +18,7 @@ import {
   Badge,
   Explainer,
   Footnote,
+  LoadFailed,
   LoadingState,
   Meter,
   PageHeader,
@@ -25,11 +26,10 @@ import {
   Panel,
   SectionHeading,
   SubHeading,
-  SyncError,
 } from '../components/ui'
 
 export default function Stages() {
-  const { cleared, getStars, isCleared, setStars, setMany, loading, syncError } = useUserStages()
+  const { cleared, getStars, isCleared, setStars, setMany, ...progress } = useUserStages()
   const { rows } = useUserCats()
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [detail, setDetail] = useState<{ sub: StageSubChapter; categoryName: string } | null>(null)
@@ -71,8 +71,11 @@ export default function Stages() {
     return [...seen.values()]
   }, [cleared])
 
-  if (loading) {
+  if (progress.loading) {
     return <LoadingState>Loading stage progress&hellip;</LoadingState>
+  }
+  if (progress.loadError) {
+    return <LoadFailed title="Stages" sources={[progress]} />
   }
 
   const toggleOpen = (key: string) =>
@@ -106,8 +109,6 @@ export default function Stages() {
         removed from the game stay listed but <span className="text-zinc-200">crossed out</span>,
         so an old clear keeps its context; they no longer count toward any total.
       </Explainer>
-
-      {syncError && <SyncError message={syncError} />}
 
       {/* Threat-gating status, the reason this page matters to the rest of the app. */}
       <Panel>

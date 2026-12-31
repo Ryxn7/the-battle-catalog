@@ -20,6 +20,7 @@ import {
   EmptyState,
   Explainer,
   Footnote,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -27,7 +28,6 @@ import {
   Row,
   SectionHeading,
   SubHeading,
-  SyncError,
 } from '../components/ui'
 
 /** Real wiki item icon, falling back to a colored dot (e.g. catseyes have no clean icon). */
@@ -131,8 +131,8 @@ function MaterialRow({
 }
 
 export default function Materials() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getQuantity, setQuantity, loading: matsLoading, syncError } = useUserMaterials()
+  const { rows, ...collection } = useUserCats()
+  const { getQuantity, setQuantity, ...stock } = useUserMaterials()
   const [showEvolutions, setShowEvolutions] = useState(true)
 
   // Owned cats whose next material evolution (True or Ultra Form) has a known
@@ -153,8 +153,11 @@ export default function Materials() {
     return list
   }, [rows])
 
-  if (catsLoading || matsLoading) {
+  if (collection.loading || stock.loading) {
     return <LoadingState>Loading materials&hellip;</LoadingState>
+  }
+  if (stock.loadError || collection.loadError) {
+    return <LoadFailed title="Materials" sources={[stock, collection]} />
   }
 
   // Resolve a recipe against current inventory: owned count + shortfall per item.
@@ -186,8 +189,6 @@ export default function Materials() {
         Ultra Talents on Behemoth units. Recipes come from the game&rsquo;s own{' '}
         <span className="text-zinc-200">unitbuy.csv</span>, so the counts are the real ones.
       </Explainer>
-
-      {syncError && <SyncError message={syncError} />}
 
       {/* Pending evolutions lead: this is the answer, the catalog below is the
           input. The old page put six groups of counters first and buried the
