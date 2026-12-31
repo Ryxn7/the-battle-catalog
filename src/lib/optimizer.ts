@@ -33,6 +33,9 @@ import {
   tierValue,
   tierStepsGained,
 } from '../data/loader'
+import { THREAT_CHECKPOINTS } from './threats'
+
+export { THREAT_CHECKPOINTS }
 
 export type PlanStatus = 'queued' | 'held' | 'avoid' | 'done' | 'unrated'
 
@@ -159,20 +162,6 @@ export function threatKeyword(name: string): string | null {
   if (!/(resist|immun)/i.test(name)) return null
   const m = name.toLowerCase().match(/curse|freeze|slow|toxic|surge|relic/)
   return m ? m[0] : null
-}
-
-/**
- * Where each threat first becomes something you actually face. A gated resist
- * stays held until the user marks the matching sub-chapter cleared (Stages
- * tab). Checkpoints are conservative "you've reached this content" markers.
- */
-export const THREAT_CHECKPOINTS: Record<string, { stageId: string; label: string }> = {
-  freeze: { stageId: 'main_3000', label: 'Empire of Cats Ch. 1' },
-  slow: { stageId: 'main_3000', label: 'Empire of Cats Ch. 1' },
-  toxic: { stageId: 'main_3003', label: 'Into the Future Ch. 1' },
-  relic: { stageId: 'main_3006', label: 'Cats of the Cosmos Ch. 1' },
-  curse: { stageId: 'main_3006', label: 'Cats of the Cosmos Ch. 1' },
-  surge: { stageId: 'ul_13000', label: 'Uncanny Legends' },
 }
 
 function planItem(
