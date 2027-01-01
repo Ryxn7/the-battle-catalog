@@ -3,7 +3,7 @@
 //
 // Run:  node scripts/fetch-wiki-data.mjs
 // Rerun whenever the game updates (new units land roughly monthly), then bump
-// GAME_VERSION in scripts/lib/bcdata.mjs and the paths in src/data/loader.ts.
+// GAME_VERSION in scripts/lib/bcdata.mjs and the paths under src/data/parts/.
 //
 // Source: the wiki's Bucket API (action=bucket), the same structured store
 // that powers the wiki's own cat tooling. Icon filenames follow the wiki's

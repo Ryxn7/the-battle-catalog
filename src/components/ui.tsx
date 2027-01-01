@@ -672,7 +672,9 @@ export function EmptyState({ children, compact = false }: { children: ReactNode;
 }
 
 export function LoadingState({ children }: { children: ReactNode }) {
-  return <div className="py-24 text-center text-sm text-zinc-500">{children}</div>
+  // A screen tall, so the footer starts below the fold and doesn't visibly jump
+  // when the real page replaces this.
+  return <div className="min-h-dvh py-24 text-center text-sm text-zinc-500">{children}</div>
 }
 
 /**

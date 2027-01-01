@@ -78,7 +78,7 @@ and item images are loaded from the wiki's CDN; none are stored in this repo.
 To refresh for a new game version:
 
 1. Bump `GAME_VERSION` / `BCDATA_VERSION` in `scripts/lib/bcdata.mjs` and the import paths
-   in `src/data/loader.ts`, then `git mv src/data/<old> src/data/<new>`.
+   under `src/data/parts/`, then `git mv src/data/<old> src/data/<new>`.
 2. Run the fetchers in this order (each validates its joins and aborts rather than write
    data it can't verify; read every report): `fetch-wiki-data`, `check-materials`,
    `fetch-talent-data`, `fetch-evolution-data`, `fetch-abilities-data`, `fetch-combo-data`,

@@ -72,7 +72,8 @@ self.addEventListener('fetch', (event) => {
         (hit) =>
           hit ??
           fetch(request).then((res) => {
-            if (res.ok) {
+            // Never store the HTML a missing file can be answered with.
+            if (res.ok && !/html/.test(res.headers.get('content-type') ?? '')) {
               const copy = res.clone()
               caches.open(ASSETS).then((c) => c.put(request, copy))
             }
