@@ -1,4 +1,5 @@
 // Chapters and sub-chapters, and how clears are counted.
+import stageEnemyIdsJson from '../16.0.0/stageEnemyIds.json'
 import stagesJson from '../16.0.0/stages.json'
 import type { StageCategory, StageSubChapter, StagesFile } from '../types'
 
@@ -34,3 +35,12 @@ export function countTrackedClears(cleared: ReadonlySet<string>): number {
   for (const id of cleared) if (subChapterIds.has(id)) n++
   return n
 }
+
+const withDetails: ReadonlySet<string> = new Set(stageEnemyIdsJson)
+
+/**
+ * Whether `stageEnemyInfo` has an entry for this sub-chapter. Ones newer than
+ * that data have none, so their Stages button is hidden. Lives here, apart
+ * from that data, so the Stages tab can ask without downloading it.
+ */
+export const hasStageDetails = (id: string): boolean => withDetails.has(id)

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import PageLoadFailed from '../components/PageLoadFailed'
+import { loadStagePanel } from '../components/StageDetails'
 import { LoadingState } from '../components/ui'
 
 /**
@@ -100,6 +101,8 @@ export function prefetchPages(): () => void {
       if (stopped) return
       await load(path).catch(() => {})
     }
+    await idle()
+    if (!stopped) await loadStagePanel().catch(() => {})
   })()
   return () => {
     stopped = true

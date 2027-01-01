@@ -122,13 +122,13 @@ const showStage = async () => {
 }
 
 it('offers a retry when a stage strategy fails to download, not "no strategy"', async () => {
-  vi.doMock('../data/16.0.0/strategy/growing_14046.json', () => {
+  vi.doMock('virtual:strategy/growing_14046/0', () => {
     throw new Error('offline')
   })
   await showStage()
   const retry = await screen.findByText('Try again')
   expect(screen.queryByText(/No wiki strategy/)).toBeNull()
-  vi.doUnmock('../data/16.0.0/strategy/growing_14046.json')
+  vi.doUnmock('virtual:strategy/growing_14046/0')
   fireEvent.click(retry)
   expect(await screen.findByText(/The fewer Waves the Berserkory releases/)).toBeTruthy()
 })

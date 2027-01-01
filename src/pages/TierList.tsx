@@ -10,6 +10,7 @@ import {
   TIER_LIST_ORDER,
 } from '../data/loader'
 import type { TierPlacement, TierRank } from '../data/types'
+import Growing from '../components/Growing'
 import { useUserCats } from '../hooks/useUserCats'
 import {
   Explainer,
@@ -214,7 +215,8 @@ export default function TierList() {
 
       {/* Tiers */}
       <div className="space-y-1.5" data-tour="tiers">
-        {TIER_LIST_ORDER.map((tier) => {
+        <Growing items={TIER_LIST_ORDER} first={3} itemKey={(tier) => tier}>
+          {(tier) => {
           const list = byTier.get(tier)
           if (!list || list.length === 0) return null
           return (
@@ -236,7 +238,8 @@ export default function TierList() {
               </div>
             </section>
           )
-        })}
+        }}
+        </Growing>
       </div>
 
       {/* Attribution */}

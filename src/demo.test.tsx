@@ -61,13 +61,14 @@ afterEach(() => {
 it('shows the sample account and never contacts the database, even for edits', async () => {
   open('/collection')
   await tryIt()
-  const before = (await screen.findAllByTitle('Mark owned', {}, { timeout: 10_000 })).length
-  fireEvent.click(screen.getAllByTitle('Mark owned')[0])
-  expect(screen.getAllByTitle('Mark owned')).toHaveLength(before - 1)
+  // This one button, not how many there are: the list is still drawing itself.
+  const [button] = await screen.findAllByTitle('Mark owned', {}, { timeout: 10_000 })
+  fireEvent.click(button)
+  expect(button.getAttribute('aria-pressed')).toBe('true')
   // Coming back to the browser tab must not undo the edit.
   act(() => void window.dispatchEvent(new Event('focus')))
   await pastSaveDelay()
-  expect(screen.getAllByTitle('Mark owned')).toHaveLength(before - 1)
+  expect(button.isConnected && button.getAttribute('aria-pressed')).toBe('true')
   expect(server.requests).toEqual([])
   expect(screen.getByText('Sign in')).toBeTruthy()
   expect(screen.queryByText('Sign out')).toBeNull()

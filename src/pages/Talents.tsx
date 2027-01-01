@@ -15,6 +15,7 @@ import { useUserCats } from '../hooks/useUserCats'
 import { useUserTalents } from '../hooks/useUserTalents'
 import TalentCard from '../components/TalentCard'
 import TraitFilter from '../components/TraitFilter'
+import Growing from '../components/Growing'
 import { previewPools } from '../components/ShowMore'
 import {
   Chip,
@@ -185,7 +186,8 @@ export default function Talents() {
       ) : (
         // Sectioned by rarity, like the in-game Cat Guide.
         <div className="space-y-10">
-          {RARITY_ORDER.map((r) => {
+          <Growing items={RARITY_ORDER} first={2} step={1} restartOn={query} itemKey={(r) => r}>
+            {(r) => {
             const section = visible.filter((c) => c.rarity === r)
             if (section.length === 0) return null
             const isPooled = POOLED_RARITIES.includes(r)
@@ -223,16 +225,25 @@ export default function Talents() {
                 {isPooled ? (
                   // Ubers/Legends get a second layer: grouped by gacha pool.
                   <div className="space-y-6">
-                    {(showAll ? groups! : previewGroups!).map((g) => (
-                      <div key={g.pool}>
+                    <Growing items={showAll ? groups! : previewGroups!} first={2} restartOn={query} itemKey={(g) => g.pool}>
+                    {(g) => (
+                      <div>
                         <SubHeading meta={g.cats.length}>{g.pool}</SubHeading>
                         <div className={cardGrid}>{g.cats.map(renderCard)}</div>
                       </div>
-                    ))}
+                    )}
+                    </Growing>
                   </div>
                 ) : (
                   <div className={cardGrid}>
-                    {(showAll ? section : section.slice(0, SECTION_PREVIEW)).map(renderCard)}
+                    <Growing
+                      items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
+                      first={12}
+                      restartOn={query}
+                      itemKey={(cat) => cat.id}
+                    >
+                      {renderCard}
+                    </Growing>
                   </div>
                 )}
                 {!filtersActive && hiddenCount > 0 && (
@@ -244,7 +255,8 @@ export default function Talents() {
                 )}
               </section>
             )
-          })}
+          }}
+          </Growing>
         </div>
       )}
 

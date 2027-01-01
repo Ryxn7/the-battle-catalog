@@ -4,11 +4,9 @@
 //
 // rolldown ships as a Vite 8 dependency, so this needs no extra install.
 //
-// `import.meta.glob` is a Vite compile-time feature, not a real function, so it
-// blows up under any plain-Node runner. loader.ts uses it for the lazy per-
-// sub-chapter strategy chunks, which no verification script needs — so we
-// replace the call with an empty map. Anything that actually depends on lazy
-// strategy data has to be checked in the browser, not here.
+// `virtual:strategy` comes from a Vite plugin (data-plugin.ts) that doesn't run
+// here. No verification script needs the strategy data, so it is empty. Anything
+// that does has to be checked in the browser, not here.
 //
 // Usage: node scripts/run-ts.mjs scripts/verify-talent-queue.ts
 import { rolldown } from 'rolldown'
@@ -31,19 +29,9 @@ const bundle = await rolldown({
   platform: 'node',
   plugins: [
     {
-      name: 'stub-import-meta-glob',
-      transform(code) {
-        if (!code.includes('import.meta.glob')) return null
-        // Keep it a CALL, not a parenthesized expression: the real call spans
-        // lines and ends with a trailing comma, which calls allow and parens
-        // do not.
-        return {
-          code: code.replace(
-            /import\.meta\.glob\s*(<[\s\S]*?>)?\s*\(/g,
-            '/* stubbed by run-ts.mjs */ (() => ({}))(',
-          ),
-        }
-      },
+      name: 'no-strategy',
+      resolveId: (id) => (id === 'virtual:strategy' ? id : null),
+      load: (id) => (id === 'virtual:strategy' ? 'export const PART = 10\nexport const parts = {}' : null),
     },
   ],
 })

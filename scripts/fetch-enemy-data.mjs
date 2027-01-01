@@ -907,6 +907,12 @@ await writeFile(
   path.join(OUT_DIR, 'stageEnemies.json'),
   JSON.stringify({ source: `${BASE}/DataLocal/stage*.csv`, stages: stageEnemies }, null, 1),
 )
+// Just the ids, so the Stages tab can tell which sub-chapters have details
+// without downloading all of them.
+await writeFile(
+  path.join(OUT_DIR, 'stageEnemyIds.json'),
+  JSON.stringify(Object.keys(stageEnemies), null, 1) + '\n',
+)
 
 const wikiScraped = Object.values(stageEnemies).filter((s) => s.source === 'wiki').length
 await updateMeta('enemies', {
