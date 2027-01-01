@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
+import { keepRowsOf } from './tableStore'
 
 interface AuthState {
   session: Session | null
@@ -29,6 +30,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     return () => subscription.unsubscribe()
   }, [])
+
+  // Don't keep one account's rows in memory after it signs out.
+  const userId = session?.user.id
+  useEffect(() => keepRowsOf(userId), [userId])
 
   return <AuthContext.Provider value={{ session, loading }}>{children}</AuthContext.Provider>
 }
