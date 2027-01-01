@@ -12,7 +12,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useUserResources } from '../hooks/useUserResources'
-import { useSeedSession } from '../lib/seedState'
+import { useDeviceState } from '../lib/seedState'
 import RollRoute, { CatIcon, PriorityBadge, costText } from './RollRoute'
 import { Panel, SectionHeading, SubHeading } from './ui'
 import { ArrowRight } from './icons'
@@ -39,7 +39,7 @@ export default function RollPlanner({
   const { resources, hasLegendTickets } = useUserResources()
   // Same session the table reads, so "Simulate guaranteed" applies to the route
   // too, otherwise the panel would contradict the tracks right below it.
-  const { forceGuaranteed } = useSeedSession()
+  const { forceGuaranteed } = useDeviceState()
 
   const plan = useMemo(
     () =>
