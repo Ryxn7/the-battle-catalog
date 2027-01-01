@@ -186,7 +186,7 @@ export default function Talents() {
       ) : (
         // Sectioned by rarity, like the in-game Cat Guide.
         <div className="space-y-10">
-          <Growing items={RARITY_ORDER} first={2} step={1} itemKey={(r) => r}>
+          <Growing items={RARITY_ORDER} first={2} step={1} restartOn={query} itemKey={(r) => r}>
             {(r) => {
             const section = visible.filter((c) => c.rarity === r)
             if (section.length === 0) return null
@@ -225,7 +225,7 @@ export default function Talents() {
                 {isPooled ? (
                   // Ubers/Legends get a second layer: grouped by gacha pool.
                   <div className="space-y-6">
-                    <Growing items={showAll ? groups! : previewGroups!} first={2} itemKey={(g) => g.pool}>
+                    <Growing items={showAll ? groups! : previewGroups!} first={2} restartOn={query} itemKey={(g) => g.pool}>
                     {(g) => (
                       <div>
                         <SubHeading meta={g.cats.length}>{g.pool}</SubHeading>
@@ -239,6 +239,7 @@ export default function Talents() {
                     <Growing
                       items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
                       first={12}
+                      restartOn={query}
                       itemKey={(cat) => cat.id}
                     >
                       {renderCard}

@@ -345,7 +345,7 @@ export default function Collection() {
         <EmptyState>No cats match these filters.</EmptyState>
       ) : (
         <div className="space-y-10">
-          <Growing items={RARITY_ORDER} first={2} step={1} itemKey={(r) => r}>
+          <Growing items={RARITY_ORDER} first={2} step={1} restartOn={query} itemKey={(r) => r}>
             {(r) => {
             const section = visible.filter((cat) => cat.rarity === r)
             if (section.length === 0) return null
@@ -399,7 +399,7 @@ export default function Collection() {
                 {isPooled ? (
                   // Ubers/Legends get a second layer: grouped by gacha pool.
                   <div className="space-y-6">
-                    <Growing items={showAll ? groups! : previewGroups!} first={2} itemKey={(g) => g.pool}>
+                    <Growing items={showAll ? groups! : previewGroups!} first={2} restartOn={query} itemKey={(g) => g.pool}>
                     {(g) => (
                       <div>
                         <SubHeading meta={g.cats.length}>{g.pool}</SubHeading>
@@ -413,6 +413,7 @@ export default function Collection() {
                     <Growing
                       items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
                       first={12}
+                      restartOn={query}
                       itemKey={(cat) => cat.id}
                     >
                       {renderCard}

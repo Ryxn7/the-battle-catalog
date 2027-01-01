@@ -100,7 +100,7 @@ const api = createSecureServer(tls, (req, res) => {
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*, authorization, apikey, x-client-info, accept-profile, content-profile, content-type, prefer, x-supabase-api-version', 'access-control-allow-methods': '*', 'access-control-max-age': '600' }
   if (req.method === 'OPTIONS') return res.writeHead(204, cors).end()
   const path = req.url.split('?')[0]
-  const body = path.startsWith('/auth/') ? user : (TABLES[path.split('/').pop()] ?? [])
+  const body = path === '/auth/v1/token' ? session : path.startsWith('/auth/') ? user : (TABLES[path.split('/').pop()] ?? [])
   res.writeHead(200, { ...cors, 'content-type': 'application/json' }).end(JSON.stringify(body))
 })
 await new Promise((r) => api.listen(API_PORT, r))
@@ -114,6 +114,9 @@ const session = {
   refresh_token: 'bench', token_type: 'bearer', expires_in: 86400, expires_at: exp, user,
 }
 
+// Sign-ins last an hour, so most visits start by renewing one that has run out.
+const expiredSession = { ...session, expires_at: Math.floor(Date.now() / 1000) - 60 }
+
 /* ── Scenarios ─────────────────────────────────────────────────────────── */
 
 // "ready" is the moment real content (not a loading line) is on screen.
@@ -126,6 +129,9 @@ const SCENARIOS = [
   { name: 'tiers', path: '/tiers', signedIn: true, ready: 'main h1' },
   // Second visit: browser and service-worker caches are already filled.
   { name: 'dashboard-repeat', path: '/', signedIn: true, ready: 'main h1', repeat: true },
+  { name: 'stages-repeat', path: '/stages', signedIn: true, ready: 'main h1', repeat: true },
+  // Second visit, more than an hour later.
+  { name: 'dashboard-expired', path: '/', signedIn: true, ready: 'main h1', repeat: true, expired: true },
   // Tab clicks from a settled dashboard. Only the last click is timed.
   { name: 'tab-to-collection', path: '/', signedIn: true, ready: 'main h1', clicks: ['/collection'] },
   { name: 'tab-to-optimizer', path: '/', signedIn: true, ready: 'main h1', clicks: ['/optimizer'] },
@@ -253,7 +259,7 @@ async function once(build, s) {
   })
   const origin = `https://localhost:${build.port}`
   await context.addInitScript(`window.__ready = ${JSON.stringify(s.ready)}; ${
-    s.signedIn ? `localStorage.setItem('sb-localhost-auth-token', ${JSON.stringify(JSON.stringify(session))})` : ''
+    s.signedIn ? `localStorage.setItem('sb-localhost-auth-token', ${JSON.stringify(JSON.stringify(s.expired ? expiredSession : session))})` : ''
   }; ${observe}`)
   let page = await context.newPage()
   if (s.repeat) {

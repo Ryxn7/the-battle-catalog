@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { fetchWithEarlyRows } from './earlyRows'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
@@ -12,5 +13,5 @@ export const isSupabaseConfigured = Boolean(url && publishableKey)
  * Security in Postgres is what actually protects user data.
  */
 export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(url!, publishableKey!)
+  ? createClient(url!, publishableKey!, { global: { fetch: fetchWithEarlyRows } })
   : null

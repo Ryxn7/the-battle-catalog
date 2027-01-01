@@ -31,6 +31,7 @@ export default function Growing<T>({
   first,
   step = first * 2,
   itemKey,
+  restartOn,
   children,
 }: {
   items: readonly T[]
@@ -38,6 +39,8 @@ export default function Growing<T>({
   first: number
   step?: number
   itemKey: (item: T) => Key
+  /** A search: when it changes, this is a new list, so only its first items are drawn at once. */
+  restartOn?: string
   children: (item: T, index: number) => ReactNode
 }) {
   const [count, setCount] = useState(first)
@@ -46,6 +49,12 @@ export default function Growing<T>({
     setLength(items.length)
     // A list that got longer starts from what was already drawn.
     setCount(Math.max(first, Math.min(count, length)))
+  }
+
+  const [list, setList] = useState(restartOn)
+  if (list !== restartOn) {
+    setList(restartOn)
+    setCount(first)
   }
 
   const more = count < items.length

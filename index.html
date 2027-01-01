@@ -37,7 +37,9 @@
       FINISH: unreviewed and undocumented is unfinished; this build ends with the
       finish review, the verdict, and DESIGN.md.
     -->
-    <div id="root"></div>
+    <!-- Shown until the app's code arrives; the same line App.tsx shows first. In a
+         system font, so it doesn't make the site's fonts compete with that code. -->
+    <div id="root"><div class="flex min-h-screen items-center justify-center text-zinc-500" style="font-family: system-ui">Loading&hellip;</div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

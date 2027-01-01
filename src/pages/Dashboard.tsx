@@ -78,12 +78,42 @@ function ActionCard({
 }
 
 export default function Dashboard() {
+  const collection = useUserCats()
+  const talents = useUserTalents()
+  const stages = useUserStages()
+  const materials = useUserMaterials()
+
+  // The tables arrive one by one. Waiting here means the page is worked out
+  // once, when it has them all, instead of again for each.
+  if (collection.loading || talents.loading || stages.loading || materials.loading) {
+    return <LoadingState>Loading your dashboard&hellip;</LoadingState>
+  }
+  return (
+    <LoadedDashboard
+      rows={collection.rows}
+      catsError={collection.loadError}
+      getLevel={talents.getLevel}
+      cleared={stages.cleared}
+      getQuantity={materials.getQuantity}
+    />
+  )
+}
+
+function LoadedDashboard({
+  rows,
+  catsError,
+  getLevel,
+  cleared,
+  getQuantity,
+}: {
+  rows: ReturnType<typeof useUserCats>['rows']
+  catsError: string | null
+  getLevel: ReturnType<typeof useUserTalents>['getLevel']
+  cleared: ReturnType<typeof useUserStages>['cleared']
+  getQuantity: ReturnType<typeof useUserMaterials>['getQuantity']
+}) {
   const { session, demo } = useAuth()
   const { offerTour } = useTour()
-  const { rows, loading: catsLoading, loadError: catsError } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
-  const { cleared, loading: stagesLoading } = useUserStages()
-  const { getQuantity, loading: matsLoading } = useUserMaterials()
 
   const firstName = (
     (session?.user.user_metadata.full_name as string | undefined) ??
@@ -138,8 +168,8 @@ export default function Dashboard() {
       .sort(
         (a, b) =>
           a.missingCount - b.missingCount ||
-          (COMBO_SIZE_RANK[b.combo.size] ?? 0) - (COMBO_SIZE_RANK[a.combo.size] ?? 0) ||
-          a.combo.name.localeCompare(b.combo.name),
+          // Ties stay in name order, which is how the data comes.
+          (COMBO_SIZE_RANK[b.combo.size] ?? 0) - (COMBO_SIZE_RANK[a.combo.size] ?? 0),
       )
       .slice(0, 3)
     return { formable, total: combos.length, next }
@@ -181,15 +211,10 @@ export default function Dashboard() {
 
   // Once per browser, for people who are new here: demo visitors, and accounts
   // with no cats yet. A failed load also looks empty, so that doesn't count.
-  const loading = catsLoading || talentsLoading || stagesLoading || matsLoading
-  const isNew = !loading && !catsError && (demo || ownedCats.length === 0)
+  const isNew = !catsError && (demo || ownedCats.length === 0)
   useEffect(() => {
     if (isNew) offerTour('welcome')
   }, [isNew, offerTour])
-
-  if (loading) {
-    return <LoadingState>Loading your dashboard&hellip;</LoadingState>
-  }
 
   const bestIcon = (cat: CatData) => cat.forms[cat.forms.length - 1].icon
 

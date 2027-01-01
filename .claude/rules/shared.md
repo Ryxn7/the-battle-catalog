@@ -65,6 +65,8 @@ Tests use `FakeServer`, an in-memory stand-in for Supabase, so they never reach 
 - Each tab is its own download. A new tab needs an entry in both `src/lib/pages.tsx` and `src/lib/tabs.ts`.
 - `src/data/loader.ts` only re-exports. Anything defined there lands in every page's download, so put it in `src/data/parts/`.
 - Don't switch tabs to `React.lazy` with `Suspense`. It was measured and made loading slower (see `PageSlot`).
+- `index.html` asks for the page's code and the player's rows before the app has arrived. When a page starts or stops using a table, update `src/lib/firstRequests.ts`.
+- Live updates, file storage and edge functions are left out of the Supabase client. To use one, see `src/lib/noSupabaseExtras.ts`.
 - Measure speed changes before and after with `scripts/bench-load.mjs`, and report the real numbers.
 
 ## Shipping something players will notice

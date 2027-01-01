@@ -40,13 +40,13 @@ const FILTER_OPTIONS = [
 const TIER_ORDER: ComboTier[] = [1, 2, 3, 4]
 
 /**
- * Every combo, most useful first, then by name. The order never changes, so it is
+ * Every combo, most useful first, then by name (the data's own order). That never changes, so it is
  * worked out once. The sorts below are stable: they only need to compare what
  * differs between players.
  */
 const combosByUse = combos
   .map((combo) => ({ combo, rank: comboRank(combo), tier: comboTier(combo) }))
-  .sort((a, b) => b.rank - a.rank || a.combo.name.localeCompare(b.combo.name))
+  .sort((a, b) => b.rank - a.rank)
 
 // ~5 rows at the 3-column layout, so each tier reads as a preview.
 const SECTION_PREVIEW = 15
@@ -209,7 +209,7 @@ export default function Combos() {
         <EmptyState>No combos match these filters.</EmptyState>
       ) : (
         <div className="space-y-10">
-          <Growing items={TIER_ORDER} first={1} itemKey={(tier) => tier}>
+          <Growing items={TIER_ORDER} first={1} restartOn={query} itemKey={(tier) => tier}>
             {(tier) => {
             const section = visible.filter((s) => s.tier === tier)
             if (section.length === 0) return null
@@ -231,6 +231,7 @@ export default function Combos() {
                   <Growing
                     items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
                     first={6}
+                    restartOn={query}
                     itemKey={(s) => s.combo.name}
                   >
                     {(s) => <ComboCard status={s} />}

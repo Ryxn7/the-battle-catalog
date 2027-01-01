@@ -37,6 +37,8 @@ const combos = raw
       cats: c.cats.map((pair) => [Number(pair[0]), Number(pair[1])]),
     }
   })
+  // By name, so the pages can break ties on order instead of comparing names.
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 
 await mkdir(OUT_DIR, { recursive: true })
 await writeFile(

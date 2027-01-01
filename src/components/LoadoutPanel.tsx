@@ -5,15 +5,17 @@ import {
   cats,
   enemyById,
   enemyIconUrl,
+  loadRestOfStrategy,
   loadStrategy,
   stageEnemyInfo,
+  strategyNow,
   traitColor,
   traitLabel,
 } from '../data/loader'
 import { wikiCdnUrl } from '../lib/wikiCdn'
 import { recommendForLevel } from '../lib/loadout'
 import type { UserCat } from '../hooks/useUserCats'
-import type { CatData, StageSubChapter, StrategyFile, StrategyUnit } from '../data/types'
+import type { CatData, StageSubChapter, StrategyStage, StrategyUnit } from '../data/types'
 import { Badge, Disclosure, Row, SectionHeading } from './ui'
 import { Close, ExternalLink } from './icons'
 
@@ -185,7 +187,7 @@ function UnitRow({ unit, owned, rank }: { unit: StrategyUnit; owned: boolean; ra
 }
 
 /** Starts the download that opening this sub-chapter will need. */
-export const prepareStrategy = (subChapterId: string) => void loadStrategy(subChapterId)
+export const prepareStrategy = (subChapterId: string) => void loadStrategy(subChapterId, 0)
 
 export default function LoadoutPanel({
   sub,
@@ -200,22 +202,27 @@ export default function LoadoutPanel({
 }) {
   const levels = useMemo(() => stageEnemyInfo(sub.id)?.levels ?? [], [sub.id])
   const [selected, setSelected] = useState(0)
-  const [strategy, setStrategy] = useState<StrategyFile | null>(null)
-  const [loading, setLoading] = useState(true)
+  // What is here already shows at once; the rest answers under its own key.
+  const [fetched, setFetched] = useState<{ of: string; stage: StrategyStage | null } | null>(null)
+  const key = `${sub.id}/${selected}`
+  const known = strategyNow(sub.id, selected)
+  const loading = known === undefined && fetched?.of !== key
+  const stage = known ?? (fetched?.of === key ? fetched.stage : null)
 
   const ownedCats = useMemo(() => cats.filter((c) => rows.get(c.id)?.owned), [rows])
   const ownedIds = useMemo(() => new Set(ownedCats.map((c) => c.id)), [ownedCats])
 
   useEffect(() => {
     let live = true
-    setLoading(true)
-    loadStrategy(sub.id)
-      .then((f) => live && setStrategy(f))
-      .finally(() => live && setLoading(false))
+    void loadStrategy(sub.id, selected).then((s) => {
+      if (!live) return
+      setFetched({ of: `${sub.id}/${selected}`, stage: s })
+      void loadRestOfStrategy(sub.id)
+    })
     return () => {
       live = false
     }
-  }, [sub.id])
+  }, [sub.id, selected])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -224,7 +231,6 @@ export default function LoadoutPanel({
   }, [onClose])
 
   const level = levels[selected]
-  const stage = strategy?.stages.find((s) => s.index === selected)
 
   // Our own enemy ids are the verified BCData join; the wiki supplies strength
   // multipliers. Match them up by id so we get reliable art AND the magnification.
@@ -330,7 +336,7 @@ export default function LoadoutPanel({
                   <StageTile
                     key={`${lvl.name}-${i}`}
                     index={i}
-                    name={strategy?.stages.find((s) => s.index === i)?.name ?? lvl.name}
+                    name={lvl.name}
                     selected={i === selected}
                     onSelect={() => setSelected(i)}
                   />

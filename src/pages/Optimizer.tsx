@@ -377,9 +377,28 @@ function CatPlanCard({
 const QUEUE_PREVIEW = 5
 
 export default function Optimizer() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
-  const { cleared, loading: stagesLoading } = useUserStages()
+  const collection = useUserCats()
+  const talents = useUserTalents()
+  const stages = useUserStages()
+
+  // Waits for all three, so the queues are worked out once (see Dashboard.tsx).
+  if (collection.loading || talents.loading || stages.loading) {
+    return <LoadingState>Loading optimizer&hellip;</LoadingState>
+  }
+  return (
+    <LoadedOptimizer rows={collection.rows} getLevel={talents.getLevel} cleared={stages.cleared} />
+  )
+}
+
+function LoadedOptimizer({
+  rows,
+  getLevel,
+  cleared,
+}: {
+  rows: ReturnType<typeof useUserCats>['rows']
+  getLevel: ReturnType<typeof useUserTalents>['getLevel']
+  cleared: ReturnType<typeof useUserStages>['cleared']
+}) {
   const [showAllQueue, setShowAllQueue] = useState(false)
   const [showAllUltra, setShowAllUltra] = useState(false)
   const [showAllUnranked, setShowAllUnranked] = useState(false)
@@ -399,10 +418,6 @@ export default function Optimizer() {
     [ownedCats, getLevel, cleared],
   )
   const planCats = useMemo(() => ownedCats.filter((c) => catHasPriority(c.id)), [ownedCats])
-
-  if (catsLoading || talentsLoading || stagesLoading) {
-    return <LoadingState>Loading optimizer&hellip;</LoadingState>
-  }
 
   return (
     <PageStack>
