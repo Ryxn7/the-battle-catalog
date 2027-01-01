@@ -116,7 +116,7 @@ it('does not mistake a failed load for a new player', async () => {
   ownsACat()
   server.fail = (_m, table) => (table === 'user_cats' ? SERVER_ERROR : null)
   open('/')
-  await dashboard()
+  await screen.findByText(/Failed to load collection/, {}, slow)
   expect(screen.queryByRole('dialog')).toBeNull()
 }, 30_000)
 

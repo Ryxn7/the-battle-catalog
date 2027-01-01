@@ -145,7 +145,7 @@ function TalentCard({ cat, catLevel, getLevel, setLevel }: Props) {
         <div className="shrink-0 text-right">
           <p className="text-lg font-semibold tabular-nums leading-none text-zinc-100">{pct}%</p>
           <p className="mt-1 text-[11px] tabular-nums text-zinc-500">
-            {cur}/{max} NP
+            {cur}/{max} levels
           </p>
         </div>
         <ChevronDown

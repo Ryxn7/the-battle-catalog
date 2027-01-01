@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { cats, hasTalents, talentsFor, ultraTalentsFor } from '../data/loader'
 import { npForRange } from '../lib/optimizer'
+import NumberInput from './NumberInput'
 import { Panel, SectionHeading } from './ui'
 
 const calcCats = cats
@@ -74,23 +75,21 @@ export default function NpCalculator() {
         </label>
         <label className="text-xs font-medium text-zinc-500">
           Current level
-          <input
-            type="number"
-            min={0}
+          <NumberInput
             max={max}
             value={safeFrom}
-            onChange={(e) => setFrom(clamp(parseInt(e.target.value, 10) || 0, 0, max))}
+            emptyAs={0}
+            onChange={setFrom}
             className={`${fieldCls} tabular-nums`}
           />
         </label>
         <label className="text-xs font-medium text-zinc-500">
           Target level
-          <input
-            type="number"
+          <NumberInput
             min={safeFrom}
             max={max}
             value={safeTo}
-            onChange={(e) => setTo(clamp(parseInt(e.target.value, 10) || 0, 0, max))}
+            onChange={setTo}
             className={`${fieldCls} tabular-nums`}
           />
         </label>

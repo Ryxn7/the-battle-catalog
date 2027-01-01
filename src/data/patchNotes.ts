@@ -56,6 +56,11 @@ export const PATCH_NOTES: PatchNote[] = [
           'Cats that have talents but no community score used to be missing from the Optimizer. They’re listed there now.',
         tour: 'unranked-cats',
       },
+      {
+        title: 'Fixes across the site',
+        detail:
+          'Tabs open at the top again, number boxes keep what you type, and a page says so when your saved data didn’t load. In 118 stages, an enemy that comes at several strengths now shows them all.',
+      },
     ],
   },
   {

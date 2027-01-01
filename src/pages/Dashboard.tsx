@@ -31,6 +31,7 @@ import {
   Badge,
   CatThumb,
   EmptyState,
+  LoadFailed,
   LoadingState,
   Meter,
   PageHeader,
@@ -80,10 +81,10 @@ function ActionCard({
 export default function Dashboard() {
   const { session, demo } = useAuth()
   const { offerTour } = useTour()
-  const { rows, loading: catsLoading, loadError: catsError } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
-  const { cleared, loading: stagesLoading } = useUserStages()
-  const { getQuantity, loading: matsLoading } = useUserMaterials()
+  const { rows, ...savedCats } = useUserCats()
+  const { getLevel, ...savedTalents } = useUserTalents()
+  const { cleared, ...savedStages } = useUserStages()
+  const { getQuantity, ...savedMaterials } = useUserMaterials()
 
   const firstName = (
     (session?.user.user_metadata.full_name as string | undefined) ??
@@ -181,8 +182,10 @@ export default function Dashboard() {
 
   // Once per browser, for people who are new here: demo visitors, and accounts
   // with no cats yet. A failed load also looks empty, so that doesn't count.
-  const loading = catsLoading || talentsLoading || stagesLoading || matsLoading
-  const isNew = !loading && !catsError && (demo || ownedCats.length === 0)
+  const sources = [savedCats, savedTalents, savedStages, savedMaterials]
+  const loading = sources.some((s) => s.loading)
+  const failed = sources.some((s) => s.loadError)
+  const isNew = !loading && !failed && (demo || ownedCats.length === 0)
   useEffect(() => {
     if (isNew) offerTour('welcome')
   }, [isNew, offerTour])
@@ -190,6 +193,7 @@ export default function Dashboard() {
   if (loading) {
     return <LoadingState>Loading your dashboard&hellip;</LoadingState>
   }
+  if (failed) return <LoadFailed title="Dashboard" sources={sources} />
 
   const bestIcon = (cat: CatData) => cat.forms[cat.forms.length - 1].icon
 
