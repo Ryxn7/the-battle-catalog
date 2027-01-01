@@ -675,8 +675,19 @@ export function LoadingState({ children }: { children: ReactNode }) {
   return <div className="py-24 text-center text-sm text-zinc-500">{children}</div>
 }
 
-/** Sync failures: same shape on every page that writes to Supabase. */
-export function SyncError({ message, tone = 'danger' }: { message: string; tone?: Tone }) {
+/**
+ * Load failures and warnings: same shape on every page. `onRetry` adds a "Try
+ * again" button.
+ */
+export function SyncError({
+  message,
+  tone = 'danger',
+  onRetry,
+}: {
+  message: string
+  tone?: Tone
+  onRetry?: () => void
+}) {
   return (
     <div
       role="alert"
@@ -685,8 +696,40 @@ export function SyncError({ message, tone = 'danger' }: { message: string; tone?
       }`}
     >
       <Warning size={15} className="mt-[3px] shrink-0" />
-      <span className="min-w-0">{message}</span>
+      <span className="min-w-0 flex-1">{message}</span>
+      {onRetry && (
+        <button
+          onClick={onRetry}
+          className="shrink-0 font-semibold underline underline-offset-2 transition hover:text-zinc-100 touch:-my-2 touch:py-2"
+        >
+          Try again
+        </button>
+      )}
     </div>
+  )
+}
+
+/**
+ * Stands in for a whole page whose saved data did not load. Showing the page
+ * anyway would present an empty collection as if it were the real one. Give it
+ * everything the page loads, so one tap retries whatever failed.
+ */
+export function LoadFailed({
+  title,
+  sources,
+}: {
+  title: string
+  sources: { loadError: string | null; retryLoad: () => void }[]
+}) {
+  const failed = sources.filter((s) => s.loadError)
+  return (
+    <PageStack>
+      <PageHeader title={title} />
+      <SyncError
+        message={`${failed[0]?.loadError}. Nothing you saved has changed. Editing is off until it loads.`}
+        onRetry={() => failed.forEach((s) => s.retryLoad())}
+      />
+    </PageStack>
   )
 }
 

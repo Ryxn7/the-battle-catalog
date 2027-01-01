@@ -20,6 +20,7 @@ import {
   Chip,
   EmptyState,
   FilterBar,
+  LoadFailed,
   LoadingState,
   Meter,
   PageHeader,
@@ -139,8 +140,8 @@ function ResetCollection({ ownedCount, onConfirm }: { ownedCount: number; onConf
 }
 
 export default function Collection() {
-  const { rows, loading, update, markManyOwned, syncError } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
+  const { rows, update, markManyOwned, ...collection } = useUserCats()
+  const { getLevel, ...talents } = useUserTalents()
   const [query, setQuery] = useState('')
   const [rarityFilter, setRarityFilter] = useState<Set<RarityCode>>(new Set())
   const [ownedFilter, setOwnedFilter] = useState<OwnedFilter>('all')
@@ -200,12 +201,15 @@ export default function Collection() {
       return next
     })
 
-  if (loading || talentsLoading) {
+  if (collection.loading || talents.loading) {
     return <LoadingState>Loading your collection&hellip;</LoadingState>
+  }
+  if (collection.loadError) {
+    return <LoadFailed title="Collection" sources={[collection, talents]} />
   }
 
   const talentPctFor = (catId: number, owned: boolean): number | null => {
-    if (!owned) return null
+    if (!owned || talents.loadError) return null
     const c = talentCompletion(catId, (tid) => getLevel(catId, tid))
     return c ? c.pct : null
   }
@@ -228,7 +232,9 @@ export default function Collection() {
         lead="Every cat in the game. Mark what you own, then set its form, level and plus level. Everything else in the app reads from this."
       />
 
-      {syncError && <SyncError message={syncError} />}
+      {talents.loadError && (
+        <SyncError message={talents.loadError} onRetry={talents.retryLoad} />
+      )}
 
       {/* Where you stand. One panel: the headline number leads, the per-rarity
           detail supports it, and nothing else competes. */}

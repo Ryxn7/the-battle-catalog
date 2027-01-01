@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useUserCats } from '../hooks/useUserCats'
-import { useUserResources } from '../hooks/useUserResources'
+import { MIGRATION_HINT, useUserResources } from '../hooks/useUserResources'
 import { parseSeed, useSeedSession } from '../lib/seedState'
 import {
   bannerNotice,
@@ -77,7 +77,9 @@ export default function RollPlan() {
     return s
   }, [ownedRows])
 
-  const { resources, update, syncError, hasLegendTickets } = useUserResources()
+  const { resources, update, hasLegendTickets, ...saved } = useUserResources()
+  // Until the stored counts are here, the fields would show zeros.
+  const locked = saved.loading || saved.loadError !== null
   const { seedInput, lastId, forceGuaranteed } = useSeedSession()
   const seed = useMemo(() => parseSeed(seedInput), [seedInput])
 
@@ -185,6 +187,7 @@ export default function RollPlan() {
             hint="Cat food only. Rare Tickets are counted in their own field."
             value={resources.cat_food}
             step={150}
+            disabled={locked}
             onChange={(n) => update({ cat_food: n })}
           />
           <ResourceField
@@ -192,6 +195,7 @@ export default function RollPlan() {
             hint="Each is worth one single pull on a Rare Cat Capsule banner."
             value={resources.rare_tickets}
             step={1}
+            disabled={locked}
             onChange={(n) => update({ rare_tickets: n })}
           />
           <ResourceField
@@ -199,6 +203,7 @@ export default function RollPlan() {
             hint="One guaranteed Uber from the Platinum Capsule pool."
             value={resources.platinum_tickets}
             step={1}
+            disabled={locked}
             onChange={(n) => update({ platinum_tickets: n })}
           />
           <ResourceField
@@ -210,13 +215,18 @@ export default function RollPlan() {
             }
             value={resources.legend_tickets}
             step={1}
-            disabled={!hasLegendTickets}
+            disabled={locked || !hasLegendTickets}
             onChange={(n) => update({ legend_tickets: n })}
           />
         </div>
-        {syncError && (
+        {saved.loadError && (
           <div className="mt-3">
-            <SyncError message={syncError} tone={hasLegendTickets ? 'danger' : 'caution'} />
+            <SyncError message={saved.loadError} onRetry={saved.retryLoad} />
+          </div>
+        )}
+        {!hasLegendTickets && (
+          <div className="mt-3">
+            <SyncError message={MIGRATION_HINT} tone="caution" />
           </div>
         )}
       </Panel>

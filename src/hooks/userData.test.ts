@@ -1,0 +1,299 @@
+// @vitest-environment jsdom
+import { act, cleanup, renderHook } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
+import { FakeServer, SERVER_ERROR, USER_ID } from '../test/fakeServer'
+
+const ctx = vi.hoisted(() => ({ server: null as unknown, session: null as unknown }))
+vi.mock('../lib/supabase', () => ({
+  get supabase() {
+    return (ctx.server as { client: unknown }).client
+  },
+}))
+vi.mock('../lib/auth', () => ({ useAuth: () => ({ session: ctx.session, loading: false }) }))
+
+let server: FakeServer
+let listen: MockInstance<typeof window.addEventListener>
+const later = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
+const failWrites = (method: string) => (method === 'GET' ? null : SERVER_ERROR)
+const failLoads = (method: string) => (method === 'GET' ? SERVER_ERROR : null)
+
+// Each test gets its own copy of the app modules, as if the page was reloaded.
+const hooks = async () => ({
+  ...(await import('./useUserCats')),
+  ...(await import('./useUserTalents')),
+  ...(await import('./useUserMaterials')),
+  ...(await import('./useUserStages')),
+  ...(await import('./useUserResources')),
+})
+
+const TAMA = { user_id: USER_ID, cat_id: 7, owned: true, form: 2, level: 50, plus_level: 30 }
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.resetModules()
+  server = new FakeServer()
+  ctx.server = server
+  ctx.session = { user: { id: USER_ID } }
+  listen = vi.spyOn(window, 'addEventListener')
+})
+afterEach(() => {
+  cleanup()
+  // Drop the listeners of this test's copy of the app.
+  for (const [type, fn] of listen.mock.calls) window.removeEventListener(type, fn)
+  listen.mockRestore()
+  vi.useRealTimers()
+})
+
+/** One edit per hook, starting from data that the edit must not damage. */
+const cases = [
+  {
+    name: 'cats',
+    table: 'user_cats',
+    seed: [TAMA],
+    edit: (h: any) => h.update(7, { plus_level: 31 }),
+    use: async () => (await hooks()).useUserCats,
+    saved: { ...TAMA, plus_level: 31 },
+  },
+  {
+    name: 'talents',
+    table: 'user_talents',
+    seed: [{ user_id: USER_ID, cat_id: 7, talent_id: 1, level: 9 }],
+    edit: (h: any) => h.setLevel(7, 1, h.getLevel(7, 1) + 1),
+    use: async () => (await hooks()).useUserTalents,
+    saved: { user_id: USER_ID, cat_id: 7, talent_id: 1, level: 10 },
+  },
+  {
+    name: 'materials',
+    table: 'user_materials',
+    seed: [{ user_id: USER_ID, material_id: 'red', quantity: 40 }],
+    edit: (h: any) => h.setQuantity('red', h.getQuantity('red') + 1),
+    use: async () => (await hooks()).useUserMaterials,
+    saved: { user_id: USER_ID, material_id: 'red', quantity: 41 },
+  },
+  {
+    name: 'stages',
+    table: 'user_stage_progress',
+    seed: [{ user_id: USER_ID, stage_id: 's1', cleared: true, stars: 3 }],
+    edit: (h: any) => h.setStars('s1', h.getStars('s1') + 1),
+    use: async () => (await hooks()).useUserStages,
+    saved: { user_id: USER_ID, stage_id: 's1', cleared: true, stars: 4 },
+  },
+  {
+    name: 'resources',
+    table: 'user_resources',
+    seed: [{ user_id: USER_ID, cat_food: 900, rare_tickets: 5, platinum_tickets: 2, legend_tickets: 1 }],
+    edit: (h: any) => h.update({ cat_food: 1050 }),
+    use: async () => (await hooks()).useUserResources,
+    saved: { user_id: USER_ID, cat_food: 1050, rare_tickets: 5, platinum_tickets: 2, legend_tickets: 1 },
+  },
+]
+
+describe.each(cases)('$name', ({ table, seed, edit, use, saved }) => {
+  beforeEach(() => {
+    server.tables[table] = seed.map((r) => ({ ...r }))
+  })
+
+  it('refuses edits after a failed load, so stored data survives', async () => {
+    server.fail = failLoads
+    const { result } = renderHook((await use()) as () => any)
+    await later(20_000)
+    act(() => edit(result.current))
+    await later(5_000)
+    expect(server.tables[table]).toEqual(seed)
+  })
+
+  it('refuses edits while still loading', async () => {
+    let open = () => {}
+    server.gate = (m) => (m === 'GET' ? new Promise<void>((r) => (open = r)) : Promise.resolve())
+    const { result } = renderHook((await use()) as () => any)
+    act(() => edit(result.current))
+    await later(5_000)
+    open()
+    await later(5_000)
+    expect(server.tables[table]).toEqual(seed)
+  })
+
+  it('retries a failed save until the server has it', async () => {
+    const { result } = renderHook((await use()) as () => any)
+    await later(100)
+    server.fail = failWrites
+    act(() => edit(result.current))
+    await later(1_000)
+    expect(server.writes(table).length).toBeGreaterThan(0)
+    server.fail = () => null
+    await later(120_000)
+    expect(server.tables[table]).toEqual([saved])
+  })
+
+  it('keeps an unsaved edit when the session object is refreshed', async () => {
+    const { result, rerender } = renderHook((await use()) as () => any)
+    await later(100)
+    server.fail = failWrites
+    act(() => edit(result.current))
+    await later(1_000)
+    // Supabase hands out a new session object on every token refresh.
+    ctx.session = { user: { id: USER_ID } }
+    rerender()
+    await later(1_000)
+    server.fail = () => null
+    await later(120_000)
+    expect(server.tables[table]).toEqual([saved])
+  })
+})
+
+describe('saving', () => {
+  const cats = async () => (await hooks()).useUserCats
+  const cat = (id: number) => server.row('user_cats', { cat_id: id })
+
+  beforeEach(() => {
+    server.tables.user_cats = [{ ...TAMA }]
+  })
+
+  it('keeps retrying after the page that made the edit is left', async () => {
+    const { result, unmount } = renderHook(await cats())
+    await later(100)
+    server.fail = failWrites
+    act(() => result.current.update(7, { level: 51 }))
+    await later(1_000)
+    unmount()
+    server.fail = () => null
+    await later(120_000)
+    expect(cat(7)).toMatchObject({ level: 51, form: 2 })
+  })
+
+  it('shows and builds on an unsaved edit when the page is reopened', async () => {
+    const useCats = await cats()
+    const first = renderHook(useCats)
+    await later(100)
+    server.fail = failWrites
+    act(() => first.result.current.update(7, { level: 51 }))
+    await later(1_000)
+    first.unmount()
+    const second = renderHook(useCats)
+    await later(100)
+    expect(second.result.current.rows.get(7)?.level).toBe(51)
+    act(() => second.result.current.update(7, { form: 3 }))
+    server.fail = () => null
+    await later(120_000)
+    expect(cat(7)).toMatchObject({ level: 51, form: 3 })
+  })
+
+  it('never lets a slow older save land on top of a newer one', async () => {
+    const { result } = renderHook(await cats())
+    await later(100)
+    let first = true
+    server.gate = (m) => {
+      if (m === 'GET' || !first) return Promise.resolve()
+      first = false
+      return new Promise((r) => setTimeout(r, 3_000))
+    }
+    act(() => result.current.update(7, { level: 51 }))
+    await later(1_000)
+    act(() => result.current.update(7, { level: 52 }))
+    await later(10_000)
+    expect(cat(7)?.level).toBe(52)
+  })
+
+  it('still saves the other edits when the server rejects one of them', async () => {
+    const { result } = renderHook(await cats())
+    await later(100)
+    server.fail = (m, _t, body) =>
+      m !== 'GET' && body.some((r) => r.cat_id === 8)
+        ? { status: 400, body: { code: '23514', message: 'check constraint' } }
+        : null
+    act(() => result.current.markManyOwned([7, 8, 9, 10]))
+    await later(1_000)
+    expect([cat(8), cat(9)?.owned, cat(10)?.owned]).toEqual([undefined, true, true])
+  })
+
+  it('does not send edits once another account is signed in', async () => {
+    const { result } = renderHook(await cats())
+    await later(100)
+    act(() => result.current.update(7, { level: 51 }))
+    server.signedInAs = 'user-b'
+    await later(5_000)
+    expect(server.writes('user_cats')).toEqual([])
+  })
+
+  it('warns before the tab closes only while something is unsaved', async () => {
+    const { result } = renderHook(await cats())
+    await later(100)
+    const close = () => {
+      const e = new Event('beforeunload', { cancelable: true })
+      window.dispatchEvent(e)
+      return e.defaultPrevented
+    }
+    expect(close()).toBe(false)
+    act(() => result.current.update(7, { level: 51 }))
+    expect(close()).toBe(true)
+    await later(5_000)
+    expect(close()).toBe(false)
+  })
+})
+
+describe('loading', () => {
+  it('works after trying again', async () => {
+    server.tables.user_cats = [{ ...TAMA }]
+    server.fail = failLoads
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(20_000)
+    expect(result.current.loadError).toContain('server down')
+    server.fail = () => null
+    act(() => result.current.retryLoad())
+    await later(100)
+    expect(result.current.loadError).toBeNull()
+    act(() => result.current.update(7, { level: 51 }))
+    await later(1_000)
+    expect(server.tables.user_cats).toEqual([{ ...TAMA, level: 51 }])
+  })
+
+  it('reads past the 1000 rows Supabase returns at a time', async () => {
+    server.tables.user_talents = Array.from({ length: 1060 }, (_, i) => ({
+      user_id: USER_ID,
+      cat_id: i,
+      talent_id: 1,
+      level: 5,
+    }))
+    const { result } = renderHook((await hooks()).useUserTalents)
+    await later(100)
+    expect(result.current.getLevel(1059, 1)).toBe(5)
+  })
+
+  it('clears stages and keeps the rest', async () => {
+    server.tables.user_stage_progress = ['s1', 's2', 's3'].map((stage_id) => ({
+      user_id: USER_ID,
+      stage_id,
+      cleared: true,
+      stars: 1,
+    }))
+    const { result } = renderHook((await hooks()).useUserStages)
+    await later(100)
+    act(() => result.current.setMany(['s1', 's2'], 0))
+    act(() => result.current.setStars('s4', 2))
+    expect([...result.current.cleared].sort()).toEqual(['s3', 's4'])
+    await later(1_000)
+    expect(server.tables.user_stage_progress.map((r) => [r.stage_id, r.stars])).toEqual([
+      ['s3', 1],
+      ['s4', 2],
+    ])
+  })
+
+  it('still saves resources on a database without legend tickets', async () => {
+    server.tables.user_resources = [
+      { user_id: USER_ID, cat_food: 900, rare_tickets: 5, platinum_tickets: 2 },
+    ]
+    let gets = 0
+    server.fail = (m) =>
+      m === 'GET' && gets++ === 0
+        ? { status: 400, body: { code: '42703', message: 'column legend_tickets does not exist' } }
+        : null
+    const { result } = renderHook((await hooks()).useUserResources)
+    await later(100)
+    expect(result.current.hasLegendTickets).toBe(false)
+    act(() => result.current.update({ cat_food: 1050 }))
+    await later(1_000)
+    expect(server.writes('user_resources')[0].body).toEqual([
+      { user_id: USER_ID, cat_food: 1050, rare_tickets: 5, platinum_tickets: 2 },
+    ])
+  })
+})
