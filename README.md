@@ -19,7 +19,8 @@
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
 - **Seed tracker** that shows what your upcoming rare-gacha rolls will give, on both tracks,
-  with rerolls and guaranteed sets. A faithful port of
+  with rerolls and guaranteed sets. Your seed and roll history follow your account
+  between devices. A faithful port of
   [battle-cats-rolls](https://gitlab.com/godfat/battle-cats-rolls), plus a Roll Plan that
   picks which banner to roll on and when.
 - **Talents and Ultra Talents** tracker, with an NP upgrade optimizer ranked on the community

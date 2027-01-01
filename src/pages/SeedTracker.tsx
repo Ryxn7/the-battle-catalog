@@ -2,17 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { wikiCdnUrl } from '../lib/wikiCdn'
 import { useUserCats } from '../hooks/useUserCats'
 import RollPlanner from '../components/RollPlanner'
-import {
-  parseSeed,
-  resetRolls,
-  rollTo,
-  setCount,
-  setEventKey,
-  setForceGuaranteed,
-  setSeedInput,
-  undoRoll,
-  useSeedSession,
-} from '../lib/seedState'
+import { useSeedSession } from '../hooks/useSeedSession'
+import { parseSeed, setDeviceState } from '../lib/seedState'
 import {
   bannerNotice,
   buildPool,
@@ -42,6 +33,7 @@ import {
   Explainer,
   Footnote,
   GhostButton,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -255,7 +247,8 @@ export default function SeedTracker() {
 
   // The seed session is shared with the Roll Plan tab, both have to agree on
   // where the stream currently sits, since rolling here moves it there too.
-  const { seedInput, lastId, eventKey, count, forceGuaranteed, history } = useSeedSession()
+  const { seedInput, lastId, eventKey, count, forceGuaranteed, history, deviceSeed, ...session } =
+    useSeedSession()
 
   useEffect(() => {
     loadGodfatData()
@@ -339,6 +332,9 @@ export default function SeedTracker() {
       <LoadingState>Loading live banner data from godfat&rsquo;s battle-cats-rolls&hellip;</LoadingState>
     )
   }
+
+  if (session.loading) return <LoadingState>Loading your seed&hellip;</LoadingState>
+  if (session.loadError) return <LoadFailed title="Seed Tracker" sources={[session]} />
 
   const hasGuaranteed = (pool?.guaranteedRolls ?? 0) > 0
   const notice = bannerNotice(data.kinds)
@@ -440,7 +436,7 @@ export default function SeedTracker() {
               placeholder="Seed (or paste a godfat URL)…"
               value={seedInput}
               onChange={(e) =>
-                setSeedInput(e.target.value, (key) => data.events.some((ev) => ev.key === key))
+                session.setSeedInput(e.target.value, (key) => data.events.some((ev) => ev.key === key))
               }
               className={`${selectCls} tabular-nums placeholder:text-zinc-600`}
             />
@@ -451,7 +447,7 @@ export default function SeedTracker() {
             </span>
             <select
               value={event?.key ?? ''}
-              onChange={(e) => setEventKey(e.target.value)}
+              onChange={(e) => setDeviceState({ eventKey: e.target.value })}
               className={selectCls}
               aria-label="Gacha banner"
             >
@@ -466,7 +462,7 @@ export default function SeedTracker() {
             <Segmented
               options={COUNT_OPTIONS}
               value={String(count) as '50' | '100' | '200'}
-              onChange={(v) => setCount(Number(v))}
+              onChange={(v) => setDeviceState({ count: Number(v) })}
               ariaLabel="How many rolls to show"
             />
           </div>
@@ -483,7 +479,7 @@ export default function SeedTracker() {
             </span>
             <select
               value={forceGuaranteed}
-              onChange={(e) => setForceGuaranteed(Number(e.target.value))}
+              onChange={(e) => setDeviceState({ forceGuaranteed: Number(e.target.value) })}
               className="rounded-lg bg-zinc-800 px-2.5 py-1.5 text-xs tabular-nums text-zinc-200 transition hover:ring-zinc-700 focus:ring-zinc-600"
               aria-label="Simulate a guaranteed set of this many rolls"
             >
@@ -529,6 +525,23 @@ export default function SeedTracker() {
         )}
       </Panel>
 
+      {deviceSeed && (
+        <section
+          aria-label="Another seed in this browser"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-amber-500/12 px-4 py-3 text-xs text-amber-300"
+        >
+          <span className="min-w-0 flex-1 basis-60 leading-relaxed">
+            This browser also has its own seed from before seeds were synced,{' '}
+            <span className="font-semibold tabular-nums">{deviceSeed.seedInput}</span>
+            {deviceSeed.history.length > 0 &&
+              ` (${deviceSeed.history.length} roll${deviceSeed.history.length === 1 ? '' : 's'} in)`}
+            . The one above is saved to your account.
+          </span>
+          <GhostButton onClick={session.keepDeviceSeed}>Use that one</GhostButton>
+          <GhostButton onClick={session.dropDeviceSeed}>Forget it</GhostButton>
+        </section>
+      )}
+
       {/* Rolls clicked this session. The seed really moved, so there has to be
           a way back, godfat relies on the browser's back button for this. */}
       {history.length > 0 && (
@@ -540,11 +553,11 @@ export default function SeedTracker() {
           <span className="min-w-0 flex-1 truncate text-zinc-500">
             {history.map((h) => `${h.from} ${h.name}`).join(' → ')}
           </span>
-          <GhostButton onClick={undoRoll}>
+          <GhostButton onClick={session.undoRoll}>
             <Undo size={13} />
             Undo
           </GhostButton>
-          <GhostButton onClick={resetRolls}>
+          <GhostButton onClick={session.resetRolls}>
             <Reset size={13} />
             Back to start
           </GhostButton>
@@ -624,7 +637,7 @@ export default function SeedTracker() {
                           data={data}
                           label={pickLabels?.get(row.a)}
                           onPick={setPick}
-                          onRoll={rollTo}
+                          onRoll={session.rollTo}
                         />
                       </td>
                       {hasGuaranteed && (
@@ -634,7 +647,7 @@ export default function SeedTracker() {
                             data={data}
                             label={row.a.guaranteed ? pickLabels?.get(row.a.guaranteed) : undefined}
                             onPick={setPick}
-                            onRoll={rollTo}
+                            onRoll={session.rollTo}
                           />
                         </td>
                       )}
@@ -644,7 +657,7 @@ export default function SeedTracker() {
                           data={data}
                           label={pickLabels?.get(row.b)}
                           onPick={setPick}
-                          onRoll={rollTo}
+                          onRoll={session.rollTo}
                         />
                       </td>
                       {hasGuaranteed && (
@@ -654,7 +667,7 @@ export default function SeedTracker() {
                             data={data}
                             label={row.b.guaranteed ? pickLabels?.get(row.b.guaranteed) : undefined}
                             onPick={setPick}
-                            onRoll={rollTo}
+                            onRoll={session.rollTo}
                           />
                         </td>
                       )}
@@ -696,7 +709,7 @@ export default function SeedTracker() {
                         data={data}
                         label={pickLabels?.get(row.a)}
                         onPick={setPick}
-                        onRoll={rollTo}
+                        onRoll={session.rollTo}
                       />
                       {hasGuaranteed && (
                         <div className="mt-1 pl-3">
@@ -706,7 +719,7 @@ export default function SeedTracker() {
                             data={data}
                             label={row.a.guaranteed ? pickLabels?.get(row.a.guaranteed) : undefined}
                             onPick={setPick}
-                            onRoll={rollTo}
+                            onRoll={session.rollTo}
                           />
                         </div>
                       )}
@@ -720,7 +733,7 @@ export default function SeedTracker() {
                         data={data}
                         label={pickLabels?.get(row.b)}
                         onPick={setPick}
-                        onRoll={rollTo}
+                        onRoll={session.rollTo}
                       />
                       {hasGuaranteed && (
                         <div className="mt-1 pl-3">
@@ -730,7 +743,7 @@ export default function SeedTracker() {
                             data={data}
                             label={row.b.guaranteed ? pickLabels?.get(row.b.guaranteed) : undefined}
                             onPick={setPick}
-                            onRoll={rollTo}
+                            onRoll={session.rollTo}
                           />
                         </div>
                       )}

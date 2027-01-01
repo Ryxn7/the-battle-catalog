@@ -16,12 +16,14 @@ const KEYS: Record<string, string[]> = {
   user_materials: ['material_id'],
   user_stage_progress: ['stage_id'],
   user_resources: [],
+  user_seed_state: [],
 }
 
 /** What the real columns default to when an insert leaves them out. */
 const DEFAULTS: Record<string, Row> = {
   user_cats: { owned: true, form: 0, level: 1, plus_level: 0 },
   user_resources: { cat_food: 0, rare_tickets: 0, platinum_tickets: 0, legend_tickets: 0 },
+  user_seed_state: { seed: null, last_id: 0, history: [] },
 }
 
 /**

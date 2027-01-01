@@ -2,7 +2,8 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useUserCats } from '../hooks/useUserCats'
 import { MIGRATION_HINT, useUserResources } from '../hooks/useUserResources'
-import { parseSeed, useSeedSession } from '../lib/seedState'
+import { useSeedSession } from '../hooks/useSeedSession'
+import { parseSeed } from '../lib/seedState'
 import {
   bannerNotice,
   groupEvents,
@@ -80,7 +81,9 @@ export default function RollPlan() {
   const { resources, update, hasLegendTickets, ...saved } = useUserResources()
   // Until the stored counts are here, the fields would show zeros.
   const locked = saved.loading || saved.loadError !== null
-  const { seedInput, lastId, forceGuaranteed } = useSeedSession()
+  const { seedInput, lastId, forceGuaranteed, ...session } = useSeedSession()
+  // One message for both, and one tap to retry whichever failed.
+  const failed = [saved, session].filter((s) => s.loadError)
   const seed = useMemo(() => parseSeed(seedInput), [seedInput])
 
   useEffect(() => {
@@ -219,9 +222,12 @@ export default function RollPlan() {
             onChange={(n) => update({ legend_tickets: n })}
           />
         </div>
-        {saved.loadError && (
+        {failed.length > 0 && (
           <div className="mt-3">
-            <SyncError message={saved.loadError} onRetry={saved.retryLoad} />
+            <SyncError
+              message={failed[0].loadError!}
+              onRetry={() => failed.forEach((s) => s.retryLoad())}
+            />
           </div>
         )}
         {!hasLegendTickets && (
@@ -248,7 +254,7 @@ export default function RollPlan() {
       )}
 
       {/* No seed yet */}
-      {seed === null ? (
+      {session.loading || session.loadError ? null : seed === null ? (
         <div className="rounded-xl bg-zinc-900 p-10 text-center">
           <p className="text-sm text-zinc-400">
             The plan needs your seed. It is what says which cat each pull lands on.

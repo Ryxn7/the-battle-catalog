@@ -9,6 +9,7 @@ import Layout from '../components/Layout'
 import Collection from './Collection'
 import Materials from './Materials'
 import RollPlan from './RollPlan'
+import SeedTracker from './SeedTracker'
 import Stages from './Stages'
 import Talents from './Talents'
 
@@ -23,7 +24,7 @@ vi.mock('../components/NightSides', () => ({ default: () => null }))
 vi.mock('../lib/godfat', async (original) => ({
   ...(await original<typeof import('../lib/godfat')>()),
   loadGodfatData: async () => ({ events: [], kinds: {}, cats: {}, gacha: {} }),
-  groupEvents: () => ({ ongoing: [], upcoming: [], past: [] }),
+  groupEvents: () => ({ ongoing: [], upcoming: [], past: [], platinum: [], legend: [], otherCapsules: [] }),
   bannerNotice: () => null,
 }))
 
@@ -54,6 +55,7 @@ it.each([
   ['Talents', <Talents />],
   ['Materials', <Materials />],
   ['Stages', <Stages />],
+  ['Seed Tracker', <SeedTracker />],
 ])('%s offers a retry instead of an editable page when loading fails', async (_name, page) => {
   server.fail = (m) => (m === 'GET' ? SERVER_ERROR : null)
   show(page)
@@ -79,6 +81,15 @@ it('locks the Roll Plan budget until it has loaded', async () => {
   fireEvent.click(screen.getByText('Try again'))
   await later(1_000)
   expect(fields().map((f) => f.disabled)).toEqual([false, false, false, false])
+})
+
+it('does not ask for a seed on the Roll Plan when the saved one failed to load', async () => {
+  server.tables.user_seed_state = [{ user_id: USER_ID, seed: 222, last_id: 0, history: [] }]
+  server.fail = (m, table) => (m === 'GET' && table === 'user_seed_state' ? SERVER_ERROR : null)
+  show(<RollPlan />)
+  await later(20_000)
+  expect(screen.queryByText(/Enter your seed/)).toBeNull()
+  expect(screen.getByRole('alert').textContent).toContain('Failed to load your seed')
 })
 
 it('keeps an unsaved change in view across pages until it is saved', async () => {

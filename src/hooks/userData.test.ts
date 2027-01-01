@@ -24,12 +24,21 @@ const hooks = async () => ({
   ...(await import('./useUserMaterials')),
   ...(await import('./useUserStages')),
   ...(await import('./useUserResources')),
+  ...(await import('./useSeedSession')),
 })
 
 const TAMA = { user_id: USER_ID, cat_id: 7, owned: true, form: 2, level: 50, plus_level: 30 }
 
+const SEED_ROW = {
+  user_id: USER_ID,
+  seed: 222,
+  last_id: 30,
+  history: [{ seed: '111', lastId: 0, from: '1A', name: 'Tin Cat' }],
+}
+
 beforeEach(() => {
   vi.useFakeTimers()
+  localStorage.clear()
   vi.resetModules()
   server = new FakeServer()
   ctx.server = server
@@ -85,6 +94,14 @@ const cases = [
     edit: (h: any) => h.update({ cat_food: 1050 }),
     use: async () => (await hooks()).useUserResources,
     saved: { user_id: USER_ID, cat_food: 1050, rare_tickets: 5, platinum_tickets: 2, legend_tickets: 1 },
+  },
+  {
+    name: 'seed',
+    table: 'user_seed_state',
+    seed: [SEED_ROW],
+    edit: (h: any) => h.undoRoll(),
+    use: async () => (await hooks()).useSeedSession,
+    saved: { user_id: USER_ID, seed: 111, last_id: 0, history: [] },
   },
 ]
 
@@ -502,5 +519,125 @@ describe('switching accounts', () => {
     await later(120_000)
     expect(result.current.rows.get(7)?.level).toBe(51)
     expect(server.row('user_cats', { cat_id: 7 })).toMatchObject({ level: 51, form: 2 })
+  })
+})
+
+describe('seed', () => {
+  const KEY = 'seed-tracker-state-v2'
+  const seedRow = () => server.tables.user_seed_state?.[0]
+  const open = async () => renderHook((await hooks()).useSeedSession)
+  const onThisDevice = (state: object) => localStorage.setItem(KEY, JSON.stringify(state))
+  const inStorage = () => JSON.parse(localStorage.getItem(KEY) ?? '{}')
+  const roll = (slotSeed: number, id: number) => ({ slotSeed, id, sequence: 1, track: 0, extraLabel: '' }) as any
+  const missingTable = {
+    status: 404,
+    body: { code: 'PGRST205', message: "Could not find the table 'public.user_seed_state' in the schema cache" },
+  }
+
+  it('saves each roll with its history, and can go back to the start', async () => {
+    const { result } = await open()
+    await later(100)
+    act(() => result.current.setSeedInput('111'))
+    act(() => result.current.rollTo(roll(222, 30), 'Tin Cat'))
+    act(() => result.current.rollTo(roll(333, 31), 'Rover Cat'))
+    await later(1_000)
+    expect(seedRow()).toMatchObject({ seed: 333, last_id: 31 })
+    expect(seedRow()!.history).toHaveLength(2)
+    act(() => result.current.resetRolls())
+    await later(1_000)
+    expect(seedRow()).toMatchObject({ seed: 111, last_id: 0, history: [] })
+  })
+
+  it('shows a roll made on another device after coming back', async () => {
+    server.tables.user_seed_state = [{ ...SEED_ROW }]
+    const { result } = await open()
+    await later(60_000)
+    expect(result.current).toMatchObject({ seedInput: '222', lastId: 30 })
+    server.tables.user_seed_state = [{ ...SEED_ROW, seed: 444, last_id: 40 }]
+    act(() => void window.dispatchEvent(new Event('focus')))
+    await later(100)
+    expect(result.current).toMatchObject({ seedInput: '444', lastId: 40 })
+  })
+
+  it('takes the seed, last cat and a known banner from a godfat link', async () => {
+    const { result } = await open()
+    await later(100)
+    act(() => result.current.setSeedInput('https://bc.godfat.org/?seed=987&last=12&event=2027-01-01_5', () => true))
+    expect(result.current).toMatchObject({ seedInput: '987', lastId: 12, eventKey: '2027-01-01_5' })
+    await later(1_000)
+    expect(seedRow()).toMatchObject({ seed: 987, last_id: 12 })
+  })
+
+  it('saves a cleared seed, and one too long to be real does not block saving', async () => {
+    server.tables.user_seed_state = [{ ...SEED_ROW }]
+    const { result } = await open()
+    await later(100)
+    act(() => result.current.setSeedInput('9'.repeat(40)))
+    await later(1_000)
+    expect(Number.isSafeInteger(seedRow()!.seed)).toBe(true)
+    act(() => result.current.setSeedInput(''))
+    await later(1_000)
+    expect(seedRow()).toMatchObject({ seed: null, last_id: 0, history: [] })
+  })
+
+  it('uploads the seed this browser kept from before syncing', async () => {
+    onThisDevice({ seedInput: '222', lastId: 30, history: SEED_ROW.history, eventKey: 'e1', count: 50 })
+    const { result } = await open()
+    await later(1_000)
+    expect(result.current).toMatchObject({ seedInput: '222', eventKey: 'e1', count: 50, deviceSeed: null })
+    expect(seedRow()).toMatchObject({ seed: 222, last_id: 30, history: SEED_ROW.history })
+    expect(inStorage()).toMatchObject({ seedInput: '', history: [], eventKey: 'e1' })
+  })
+
+  it('asks before replacing a synced seed with a different one kept here', async () => {
+    server.tables.user_seed_state = [{ ...SEED_ROW }]
+    onThisDevice({ seedInput: '999', lastId: 5, history: [] })
+    const { result } = await open()
+    await later(1_000)
+    expect(seedRow()).toEqual(SEED_ROW)
+    expect(result.current).toMatchObject({ seedInput: '222', deviceSeed: { seedInput: '999' } })
+    act(() => result.current.keepDeviceSeed())
+    await later(1_000)
+    expect(result.current).toMatchObject({ seedInput: '999', deviceSeed: null })
+    expect(seedRow()).toMatchObject({ seed: 999, last_id: 5, history: [] })
+  })
+
+  it('can drop the one kept here instead', async () => {
+    server.tables.user_seed_state = [{ ...SEED_ROW }]
+    onThisDevice({ seedInput: '999', lastId: 5, history: [] })
+    const { result } = await open()
+    await later(1_000)
+    act(() => result.current.dropDeviceSeed())
+    await later(1_000)
+    expect(result.current).toMatchObject({ seedInput: '222', deviceSeed: null })
+    expect(server.writes('user_seed_state')).toEqual([])
+    expect(inStorage().seedInput).toBe('')
+  })
+
+  it('does not touch the kept seed when loading fails', async () => {
+    onThisDevice({ seedInput: '999', lastId: 5, history: [] })
+    server.fail = failLoads
+    const { result } = await open()
+    await later(20_000)
+    expect(result.current.loadError).toContain('server down')
+    expect(inStorage().seedInput).toBe('999')
+  })
+
+  it('works in this browser only until the database has the table, then syncs', async () => {
+    onThisDevice({ seedInput: '111', lastId: 0, history: [] })
+    server.fail = (_m, table) => (table === 'user_seed_state' ? missingTable : null)
+    const { result } = await open()
+    await later(1_000)
+    expect(result.current).toMatchObject({ seedInput: '111', loadError: null, deviceSeed: null })
+    act(() => result.current.rollTo(roll(222, 30), 'Tin Cat'))
+    await later(1_000)
+    expect(result.current.seedInput).toBe('222')
+    expect(inStorage()).toMatchObject({ seedInput: '222', lastId: 30 })
+    expect(server.writes('user_seed_state')).toEqual([])
+    server.fail = () => null
+    await later(60_000)
+    act(() => void window.dispatchEvent(new Event('focus')))
+    await later(1_000)
+    expect(seedRow()).toMatchObject({ seed: 222, last_id: 30 })
   })
 })
