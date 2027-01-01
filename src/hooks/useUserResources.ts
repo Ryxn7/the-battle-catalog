@@ -63,6 +63,7 @@ const table: SyncedTable<typeof ROW, StoredResources, Partial<StoredResources>> 
     const { legend_tickets: _, ...empty } = EMPTY_RESOURCES
     return { data: new Map([[ROW, { ...empty, ...legacy.data }]]), error: null }
   },
+  sample: ({ resources }) => new Map([[ROW, resources]]),
   apply: (row, patch) => ({ ...row!, ...patch }),
   // Only the edited counts are sent, so the others keep what another device set.
   queueFor: saveQueues(

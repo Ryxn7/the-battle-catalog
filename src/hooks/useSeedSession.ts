@@ -12,6 +12,7 @@ import {
   type SeedPosition,
 } from '../lib/seedState'
 import type { TrackCat } from '../lib/seedTracker'
+import { useAuth } from '../lib/auth'
 import { replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 /** There is only one row, so it is a map with one key. */
@@ -44,6 +45,7 @@ const table: SyncedTable<typeof ROW, SeedPosition | null> = {
     }
     return { data: new Map([[ROW, position]]), error: null }
   },
+  sample: ({ seed }) => new Map([[ROW, seed]]),
   apply: replace,
   queueFor: saveQueues((userId, entries, signal) =>
     supabase!
@@ -71,6 +73,7 @@ const table: SyncedTable<typeof ROW, SeedPosition | null> = {
  */
 export function useSeedSession() {
   const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { demo } = useAuth()
   const device = useDeviceState()
   const stored = values.get(ROW)
   const ready = !loading && !loadError
@@ -96,8 +99,8 @@ export function useSeedSession() {
 
   // A browser used before seeds were synced still has its own. Move it over
   // when the account has none. When it has another, only the player knows which
-  // one is current.
-  const kept = ready && !deviceOnly && device.seedInput !== ''
+  // one is current. The demo must leave it alone: it belongs to a real player.
+  const kept = !demo && ready && !deviceOnly && device.seedInput !== ''
   const redundant =
     kept && stored?.seedInput === device.seedInput && stored.lastId === device.lastId
   const movable = kept && !stored?.seedInput

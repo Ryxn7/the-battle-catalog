@@ -12,12 +12,12 @@ import { TABS } from './lib/tabs'
 const built = new Set(PAGE_PATHS)
 
 export default function App() {
-  const { session, loading } = useAuth()
-  const signedIn = Boolean(session)
+  const { session, loading, demo } = useAuth()
+  const inside = Boolean(session) || demo
 
   useEffect(() => {
-    if (signedIn) return prefetchPages()
-  }, [signedIn])
+    if (inside) return prefetchPages()
+  }, [inside])
 
   if (!isSupabaseConfigured) return <SetupNotice />
   if (loading) {
@@ -27,7 +27,7 @@ export default function App() {
       </div>
     )
   }
-  if (!session) return <SignIn />
+  if (!inside) return <SignIn />
 
   return (
     <Layout>

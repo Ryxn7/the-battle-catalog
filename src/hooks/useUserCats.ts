@@ -38,6 +38,13 @@ const table: SyncedTable<number, UserCat, UserCatPatch> = {
     )
     return res.error ? res : { data: new Map(res.data.map((r) => [r.cat_id, r])), error: null }
   },
+  sample: ({ cats }) =>
+    new Map(
+      cats.map(([cat_id, form, level, plus_level]) => [
+        cat_id,
+        { cat_id, owned: true, form, level, plus_level },
+      ]),
+    ),
   apply: (row, patch, catId) => ({ ...(row ?? defaultRow(catId)), ...patch }),
   queueFor: saveQueues(async (userId, entries, signal) => {
     const rows = entries.map(([cat_id, patch]) => ({ user_id: userId, cat_id, ...patch }))

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
-import { signOut, useAuth } from '../lib/auth'
+import { signInWithProvider, signOut, useAuth } from '../lib/auth'
 import { ArrowRight, Close, Menu, Paw } from './icons'
+import DemoNotice from './DemoNotice'
 import NightSides from './NightSides'
 import UnsavedNotice from './UnsavedNotice'
 
@@ -89,7 +90,7 @@ function TabSheet({ onClose }: { onClose: () => void }) {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { session } = useAuth()
+  const { session, demo } = useAuth()
   const { pathname } = useLocation()
   const [sheetOpen, setSheetOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
@@ -98,7 +99,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     (session?.user.user_metadata.full_name as string | undefined) ??
     (session?.user.user_metadata.name as string | undefined) ??
     session?.user.email ??
-    'Commander'
+    (demo ? 'Sample account' : 'Commander')
 
   // On a phone the strip scrolls, so the tab you are on can sit off-screen,
   // which makes the nav actively misleading about where you are. Pull it back
@@ -116,8 +117,9 @@ export default function Layout({ children }: { children: ReactNode }) {
       <NightSides />
       <header className="pad-safe-top sticky top-0 z-40 border-b border-white/[0.055] bg-zinc-950/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a
-            href="/"
+          <Link
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
             className="flex min-w-0 items-center gap-2.5 rounded-lg text-[15px] font-semibold text-zinc-100"
           >
             {/* The one place the brand mark is allowed to be a filled shape. */}
@@ -128,17 +130,26 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Paw size={14} />
             </span>
             <span className="truncate font-display">The Battle Catalog</span>
-          </a>
+          </Link>
           <div className="flex shrink-0 items-center gap-3">
             <span className="hidden max-w-[12rem] truncate text-[13px] text-zinc-500 md:inline">
               {displayName}
             </span>
-            <button
-              onClick={() => void signOut()}
-              className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:-my-1 touch:py-2.5"
-            >
-              Sign out
-            </button>
+            {demo ? (
+              <button
+                onClick={() => void signInWithProvider('google')}
+                className="rounded-lg bg-zinc-100 px-3 py-1.5 text-[13px] font-semibold text-zinc-900 transition hover:bg-white touch:-my-1 touch:py-2.5"
+              >
+                Sign in
+              </button>
+            ) : (
+              <button
+                onClick={() => void signOut()}
+                className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:-my-1 touch:py-2.5"
+              >
+                Sign out
+              </button>
+            )}
           </div>
         </div>
 
@@ -188,7 +199,10 @@ export default function Layout({ children }: { children: ReactNode }) {
         <UnsavedNotice />
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 sm:px-6 sm:py-14">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 sm:px-6 sm:py-14">
+        <DemoNotice />
+        {children}
+      </main>
 
       <footer className="pad-safe-bottom border-t border-white/[0.055] px-4 py-7 sm:px-6">
         {/* zinc-500, not 600: this carries the required "not affiliated with
