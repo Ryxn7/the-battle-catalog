@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
 import { saveQueues } from '../lib/saveQueue'
-import { loadAll, useSyncedMap, type SyncedTable } from './useSyncedMap'
+import { loadAll, replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 const table: SyncedTable<string, number> = {
   label: 'stage progress',
@@ -19,6 +19,7 @@ const table: SyncedTable<string, number> = {
       error: null,
     }
   },
+  apply: replace,
   // 0 stars means no row, so a batch can hold both upserts and deletes.
   queueFor: saveQueues(async (userId, entries, signal) => {
     const set = entries.filter(([, stars]) => stars > 0)

@@ -18,6 +18,12 @@ const KEYS: Record<string, string[]> = {
   user_resources: [],
 }
 
+/** What the real columns default to when an insert leaves them out. */
+const DEFAULTS: Record<string, Row> = {
+  user_cats: { owned: true, form: 0, level: 1, plus_level: 0 },
+  user_resources: { cat_food: 0, rare_tickets: 0, platinum_tickets: 0, legend_tickets: 0 },
+}
+
 /**
  * An in-memory stand-in for the Supabase REST API. Tests drive the real
  * supabase-js client against it, so what they check is what the server would
@@ -79,7 +85,7 @@ export class FakeServer {
       for (const incoming of body) {
         const i = rows.findIndex((r) => KEYS[table].every((k) => r[k] === incoming[k]))
         if (i >= 0) rows[i] = { ...rows[i], ...incoming }
-        else rows.push({ ...incoming })
+        else rows.push({ ...DEFAULTS[table], ...incoming })
       }
       return reply(201, null)
     }
