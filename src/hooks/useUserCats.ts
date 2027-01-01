@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { supabase } from '../lib/supabase'
-import { saveQueues } from '../lib/saveQueue'
+import { groupByColumns, mergePatch, saveQueues } from '../lib/saveQueue'
 import { loadAll, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 export interface UserCat {
@@ -21,7 +21,12 @@ const defaultRow = (catId: number): UserCat => ({
   plus_level: 0,
 })
 
-const table: SyncedTable<number, UserCat> = {
+/**
+ * Saves only the columns that were edited, so a device with an old copy of a cat
+ * cannot undo what another device changed on it. Columns left out of a new row
+ * get the database defaults, which match defaultRow except for `owned`.
+ */
+const table: SyncedTable<number, UserCat, UserCatPatch> = {
   label: 'collection',
   load: async () => {
     const res = await loadAll<UserCat>((from, to) =>
@@ -33,12 +38,15 @@ const table: SyncedTable<number, UserCat> = {
     )
     return res.error ? res : { data: new Map(res.data.map((r) => [r.cat_id, r])), error: null }
   },
-  queueFor: saveQueues((userId, entries, signal) =>
-    supabase!
-      .from('user_cats')
-      .upsert(entries.map(([, row]) => ({ user_id: userId, ...row })))
-      .abortSignal(signal),
-  ),
+  apply: (row, patch, catId) => ({ ...(row ?? defaultRow(catId)), ...patch }),
+  queueFor: saveQueues(async (userId, entries, signal) => {
+    const rows = entries.map(([cat_id, patch]) => ({ user_id: userId, cat_id, ...patch }))
+    for (const group of groupByColumns(rows)) {
+      const res = await supabase!.from('user_cats').upsert(group).abortSignal(signal)
+      if (res.error) return res
+    }
+    return { error: null }
+  }, mergePatch),
 }
 
 /**
@@ -50,14 +58,14 @@ export function useUserCats() {
 
   const update = useCallback(
     (catId: number, patch: UserCatPatch) =>
-      edit((cur) => [[catId, { ...(cur.get(catId) ?? defaultRow(catId)), ...patch }]]),
+      edit((cur) => [[catId, cur.has(catId) ? patch : { owned: false, ...patch }]]),
     [edit],
   )
 
   /** Bulk-set the owned flag. Preserves each cat's existing form/level. */
   const markManyOwned = useCallback(
     (catIds: number[], owned = true) =>
-      edit((cur) => catIds.map((id) => [id, { ...(cur.get(id) ?? defaultRow(id)), owned }])),
+      edit(() => catIds.map((id) => [id, { owned }])),
     [edit],
   )
 

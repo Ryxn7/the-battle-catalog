@@ -19,6 +19,9 @@ const RETRY_MAX = 60_000
 /** A request that never answers would otherwise block every later save. */
 const WRITE_TIMEOUT = 20_000
 
+/** Combines an unsaved edit with a newer one to the same key. */
+type Merge<V> = (older: V, newer: V) => V
+
 /** SQLSTATE classes 22 and 23: the server rejected a value, not the request. */
 const isBadValue = (error: WriteError) => /^2[23]/.test(error.code ?? '')
 
@@ -39,6 +42,7 @@ class SaveQueue<K, V> {
   constructor(
     private userId: string,
     private write: Write<K, V>,
+    private merge: Merge<V>,
   ) {}
 
   get size() {
@@ -50,7 +54,10 @@ class SaveQueue<K, V> {
   }
 
   put(changes: Iterable<[K, V]>) {
-    for (const [k, value] of changes) this.entries.set(k, { value })
+    for (const [k, value] of changes) {
+      const older = this.entries.get(k)
+      this.entries.set(k, { value: older ? this.merge(older.value, value) : value })
+    }
     // A waiting save picks this edit up. A waiting retry is brought forward.
     if (!this.timer || this.failures > 0) this.schedule(SAVE_DELAY)
     notify()
@@ -122,18 +129,39 @@ const queues: { userId: string; queue: SaveQueue<any, any> }[] = []
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((l) => l())
 
-/** One queue per user for a table, created on first use. */
-export function saveQueues<K, V>(write: Write<K, V>) {
+/**
+ * One queue per user for a table, created on first use. By default a newer
+ * edit replaces an older one; a table that saves partial rows merges them.
+ */
+export function saveQueues<K, V>(write: Write<K, V>, merge: Merge<V> = (_, newer) => newer) {
   const byUser = new Map<string, SaveQueue<K, V>>()
   return (userId: string): SaveQueue<K, V> => {
     let queue = byUser.get(userId)
     if (!queue) {
-      queue = new SaveQueue(userId, write)
+      queue = new SaveQueue(userId, write, merge)
       byUser.set(userId, queue)
       queues.push({ userId, queue })
     }
     return queue
   }
+}
+
+/** Merge for tables that save only the columns that changed. */
+export const mergePatch = <P extends object>(older: P, newer: P): P => ({ ...older, ...newer })
+
+/**
+ * Splits partial rows into groups with the same columns. One upsert writes the
+ * same columns for all its rows, so mixing them would blank the missing ones.
+ */
+export function groupByColumns<R extends object>(rows: R[]): R[][] {
+  const groups = new Map<string, R[]>()
+  for (const row of rows) {
+    const columns = Object.keys(row).sort().join()
+    const group = groups.get(columns)
+    if (group) group.push(row)
+    else groups.set(columns, [row])
+  }
+  return [...groups.values()]
 }
 
 export function subscribeSaves(listener: () => void) {

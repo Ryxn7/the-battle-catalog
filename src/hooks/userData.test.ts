@@ -293,7 +293,98 @@ describe('loading', () => {
     act(() => result.current.update({ cat_food: 1050 }))
     await later(1_000)
     expect(server.writes('user_resources')[0].body).toEqual([
-      { user_id: USER_ID, cat_food: 1050, rare_tickets: 5, platinum_tickets: 2 },
+      { user_id: USER_ID, cat_food: 1050 },
     ])
+  })
+})
+
+describe('changes made on another device', () => {
+  const comeBack = async () => {
+    act(() => void window.dispatchEvent(new Event('focus')))
+    await later(100)
+  }
+
+  beforeEach(() => {
+    server.tables.user_cats = [{ ...TAMA }]
+  })
+
+  it('survive an edit to another field of the same cat', async () => {
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(100)
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    act(() => result.current.update(7, { form: 3 }))
+    await later(1_000)
+    expect(server.tables.user_cats).toEqual([{ ...TAMA, level: 60, form: 3 }])
+  })
+
+  it('survive marking a cat owned that the other device already added', async () => {
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(100)
+    server.tables.user_cats.push({ ...TAMA, cat_id: 8 })
+    act(() => result.current.markManyOwned([8, 9]))
+    await later(1_000)
+    expect(server.row('user_cats', { cat_id: 8 })).toEqual({ ...TAMA, cat_id: 8 })
+    expect(server.row('user_cats', { cat_id: 9 })).toMatchObject({ owned: true, form: 0, level: 1 })
+  })
+
+  it('survive an edit to another roll currency', async () => {
+    const row = { user_id: USER_ID, cat_food: 900, rare_tickets: 5, platinum_tickets: 2, legend_tickets: 1 }
+    server.tables.user_resources = [{ ...row }]
+    const { result } = renderHook((await hooks()).useUserResources)
+    await later(100)
+    server.tables.user_resources[0].rare_tickets = 9
+    act(() => result.current.update({ cat_food: 1050 }))
+    await later(1_000)
+    expect(server.tables.user_resources).toEqual([{ ...row, rare_tickets: 9, cat_food: 1050 }])
+  })
+
+  it('show up when you come back to the tab', async () => {
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(60_000)
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    await comeBack()
+    expect(result.current.rows.get(7)?.level).toBe(60)
+  })
+
+  it('do not replace edits still waiting to be saved here', async () => {
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(60_000)
+    server.fail = failWrites
+    act(() => result.current.update(7, { form: 3 }))
+    await later(1_000)
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    await comeBack()
+    expect(result.current.rows.get(7)).toMatchObject({ form: 3, level: 60 })
+  })
+
+  it('do not replace an edit made and saved while the refresh was running', async () => {
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(60_000)
+    // The refresh reads the old row at once but is slow to answer.
+    const stale = [{ ...TAMA }]
+    let open = () => {}
+    server.gate = (m) => (m === 'GET' ? new Promise<void>((r) => (open = r)) : Promise.resolve())
+    act(() => void window.dispatchEvent(new Event('focus')))
+    await later(10)
+    act(() => result.current.update(7, { form: 3 }))
+    await later(1_000)
+    expect(server.tables.user_cats).toEqual([{ ...TAMA, form: 3 }])
+    server.tables.user_cats = stale
+    open()
+    await later(100)
+    expect(result.current.rows.get(7)?.form).toBe(3)
+  })
+
+  it('keeps the page usable when a refresh fails', async () => {
+    const { result } = renderHook((await hooks()).useUserCats)
+    await later(60_000)
+    server.fail = failLoads
+    await comeBack()
+    await later(20_000)
+    expect(result.current.loading).toBe(false)
+    expect(result.current.loadError).toBeNull()
+    act(() => result.current.update(7, { form: 3 }))
+    await later(1_000)
+    expect(server.tables.user_cats).toEqual([{ ...TAMA, form: 3 }])
   })
 })

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
-import { saveQueues } from '../lib/saveQueue'
+import { mergePatch, saveQueues } from '../lib/saveQueue'
 import { useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 /**
@@ -49,7 +49,7 @@ const ROW = 'row'
  * tickets down with it. So we retry without that column and carry on in a
  * degraded mode instead, since the plan is still useful without Legend Tickets.
  */
-const table: SyncedTable<typeof ROW, StoredResources> = {
+const table: SyncedTable<typeof ROW, StoredResources, Partial<StoredResources>> = {
   label: 'resources',
   load: async () => {
     const full = await supabase!.from('user_resources').select(COLUMNS).maybeSingle()
@@ -63,11 +63,15 @@ const table: SyncedTable<typeof ROW, StoredResources> = {
     const { legend_tickets: _, ...empty } = EMPTY_RESOURCES
     return { data: new Map([[ROW, { ...empty, ...legacy.data }]]), error: null }
   },
-  queueFor: saveQueues((userId, entries, signal) =>
-    supabase!
-      .from('user_resources')
-      .upsert(entries.map(([, row]) => ({ user_id: userId, ...row })))
-      .abortSignal(signal),
+  apply: (row, patch) => ({ ...row!, ...patch }),
+  // Only the edited counts are sent, so the others keep what another device set.
+  queueFor: saveQueues(
+    (userId, entries, signal) =>
+      supabase!
+        .from('user_resources')
+        .upsert(entries.map(([, patch]) => ({ user_id: userId, ...patch })))
+        .abortSignal(signal),
+    mergePatch,
   ),
 }
 
@@ -80,7 +84,7 @@ export function useUserResources() {
   const resources = useMemo<UserResources>(() => ({ ...EMPTY_RESOURCES, ...stored }), [stored])
 
   const update = useCallback(
-    (patch: Partial<UserResources>) => edit((cur) => [[ROW, { ...cur.get(ROW)!, ...patch }]]),
+    (patch: Partial<UserResources>) => edit(() => [[ROW, patch]]),
     [edit],
   )
 

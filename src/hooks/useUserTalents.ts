@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { supabase } from '../lib/supabase'
 import { saveQueues } from '../lib/saveQueue'
-import { loadAll, useSyncedMap, type SyncedTable } from './useSyncedMap'
+import { loadAll, replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 export interface UserTalent {
   cat_id: number
@@ -27,6 +27,7 @@ const table: SyncedTable<string, UserTalent> = {
       ? res
       : { data: new Map(res.data.map((r) => [key(r.cat_id, r.talent_id), r])), error: null }
   },
+  apply: replace,
   queueFor: saveQueues((userId, entries, signal) =>
     supabase!
       .from('user_talents')
