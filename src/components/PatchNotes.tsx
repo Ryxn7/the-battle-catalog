@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { catById, catIconUrl, RARITY_CSS_VAR } from '../data/loader'
 import { PATCH_NOTES } from '../data/patchNotes'
 import { useAuth } from '../lib/auth'
+import { useTour } from '../lib/tour'
 import { ArrowRight, ChevronDown } from './icons'
 import { Badge, CatThumb, Panel, ShowMoreButton } from './ui'
 
@@ -62,6 +63,7 @@ export default function PatchNotes() {
   const noteKey = note ? `${note.version}@${note.date}` : ''
   // A visitor trying the demo came for the site, not for what changed on it.
   const { demo } = useAuth()
+  const { startTour } = useTour()
   const [dismissed, setDismissed] = useState(() => readHidden() === noteKey)
   const [open, setOpen] = useState(!dismissed && !demo)
   const [all, setAll] = useState(false)
@@ -132,6 +134,15 @@ export default function PatchNotes() {
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-[15px] font-semibold text-zinc-100">{item.title}</h3>
+                    {item.tour && (
+                      <button
+                        onClick={() => startTour(item.tour!)}
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-400 transition hover:text-accent touch:-my-2 touch:py-2"
+                      >
+                        Show me
+                        <ArrowRight size={12} />
+                      </button>
+                    )}
                     {item.to && (
                       <Link
                         to={item.to}

@@ -427,7 +427,7 @@ export default function Optimizer() {
       </Explainer>
 
       {/* Upgrade-next queue */}
-      <section aria-labelledby="upgrade-next">
+      <section aria-labelledby="upgrade-next" data-tour="upgrade-next">
         <SectionHeading id="upgrade-next" meta={queue.length > 0 ? `${queue.length} queued` : undefined}>
           Upgrade next
         </SectionHeading>
@@ -495,7 +495,7 @@ export default function Optimizer() {
       {/* Owned cats the score list predates. Listed so they don't silently
           vanish, but never ranked: there is no score to rank them by. */}
       {unranked.length > 0 && (
-        <section aria-labelledby="unranked-cats">
+        <section aria-labelledby="unranked-cats" data-tour="unranked-cats">
           <SectionHeading
             id="unranked-cats"
             meta={`${unranked.length} cat${unranked.length === 1 ? '' : 's'}`}

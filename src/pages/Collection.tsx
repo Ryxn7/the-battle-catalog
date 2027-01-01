@@ -221,6 +221,9 @@ export default function Collection() {
   const filtersActive =
     query.trim() !== '' || rarityFilter.size > 0 || ownedFilter !== 'all' || traits.size > 0
 
+  // The first card on the page, which the welcome tour points at.
+  const firstId = RARITY_ORDER.map((r) => visible.find((c) => c.rarity === r)).find(Boolean)?.id
+
   // `items-start` matters: without it grid rows stretch every card to match the
   // tallest one, so expanding a card would visually inflate its whole row.
   const grid = 'grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
@@ -364,6 +367,7 @@ export default function Collection() {
                 talentPct={talentPctFor(cat.id, rows.get(cat.id)?.owned ?? false)}
                 expanded={expandedId === cat.id}
                 onToggle={toggleExpanded}
+                tour={cat.id === firstId ? 'first-cat' : undefined}
               />
             )
             return (

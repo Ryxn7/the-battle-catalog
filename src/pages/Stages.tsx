@@ -136,7 +136,7 @@ export default function Stages() {
       </Panel>
 
       {/* Collapsible category sections */}
-      <div className="space-y-2.5">
+      <div className="space-y-2.5" data-tour="stage-list">
         {sections.map((cat) => (
           <CategorySection
             key={cat.key}

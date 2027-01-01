@@ -124,17 +124,21 @@ export function Panel({
   className = '',
   padded = true,
   style,
+  tour,
 }: {
   children: ReactNode
   className?: string
   padded?: boolean
   /** e.g. a rarity wash as backgroundImage; the zinc-900 fill still shows beneath. */
   style?: CSSProperties
+  /** Lets a guided tour point here (data/tours.ts). */
+  tour?: string
 }) {
   return (
     <section
       className={`raised rounded-xl bg-zinc-900 ${padded ? 'p-4 sm:p-5' : ''} ${className}`}
       style={style}
+      data-tour={tour}
     >
       {children}
     </section>

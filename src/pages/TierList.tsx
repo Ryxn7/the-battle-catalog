@@ -208,7 +208,7 @@ export default function TierList() {
       />
 
       {/* Tiers */}
-      <div className="space-y-1.5">
+      <div className="space-y-1.5" data-tour="tiers">
         {TIER_LIST_ORDER.map((tier) => {
           const list = byTier.get(tier)
           if (!list || list.length === 0) return null

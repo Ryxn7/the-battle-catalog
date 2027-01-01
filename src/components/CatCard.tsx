@@ -15,6 +15,8 @@ interface Props {
   /** Whether this card's details are open (one card at a time, owned by the page). */
   expanded: boolean
   onToggle: (catId: number) => void
+  /** Lets a guided tour point here (data/tours.ts). */
+  tour?: string
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
@@ -68,7 +70,7 @@ function NumberField({
   )
 }
 
-function CatCard({ cat, row, update, talentPct, expanded, onToggle }: Props) {
+function CatCard({ cat, row, update, talentPct, expanded, onToggle, tour }: Props) {
   const owned = row?.owned ?? false
   const form = clamp(row?.form ?? 0, 0, cat.forms.length - 1)
   const displayForm = owned ? form : 0
@@ -76,6 +78,7 @@ function CatCard({ cat, row, update, talentPct, expanded, onToggle }: Props) {
 
   return (
     <div
+      data-tour={tour}
       className={`cv-auto rounded-xl p-3.5 ring-1 transition-colors ${
         owned ? 'bg-zinc-900 ring-white/10' : 'bg-zinc-900 ring-white/5 hover:bg-zinc-900'
       }`}

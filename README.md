@@ -18,6 +18,8 @@
   enforced by Postgres Row Level Security.
 - **Try it without signing in**: a sample account to click around in. It never touches the
   database, and nothing changed there is saved.
+- **Guided tour** for new players, and short walkthroughs for new features, started from the
+  patch notes (`src/data/tours.ts`).
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
 - **Seed tracker** that shows what your upcoming rare-gacha rolls will give, on both tracks,
