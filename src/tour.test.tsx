@@ -3,13 +3,13 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import App from './App'
-import { TOURS } from './data/tours'
+import { TOURS, type TourStep } from './data/tours'
 import { AuthProvider } from './lib/auth'
 import { rememberDemo } from './lib/demo'
 import { keepRowsOf } from './lib/tableStore'
 import { FakeServer, SERVER_ERROR, USER_ID } from './test/fakeServer'
 
-const ctx = vi.hoisted(() => ({ server: null as unknown }))
+const ctx = vi.hoisted(() => ({ server: null as unknown, rollsDown: false }))
 vi.mock('./lib/supabase', () => ({
   isSupabaseConfigured: true,
   get supabase() {
@@ -19,7 +19,10 @@ vi.mock('./lib/supabase', () => ({
 vi.mock('./components/NightSides', () => ({ default: () => null }))
 vi.mock('./lib/godfat', async (original) => ({
   ...(await original<typeof import('./lib/godfat')>()),
-  loadGodfatData: async () => ({ events: [], kinds: {}, cats: {}, gacha: {} }),
+  loadGodfatData: async () => {
+    if (ctx.rollsDown) throw new Error('GitLab responded 429')
+    return { events: [], kinds: {}, cats: {}, gacha: {} }
+  },
   groupEvents: () => ({ ongoing: [], upcoming: [], past: [], platinum: [], legend: [], otherCapsules: [] }),
   bannerNotice: () => null,
 }))
@@ -51,6 +54,7 @@ beforeEach(() => {
   localStorage.clear()
   server = new FakeServer()
   ctx.server = server
+  ctx.rollsDown = false
   server.client.auth.getSession = (async () => ({
     data: {
       session: server.signedInAs ? { user: { id: server.signedInAs, user_metadata: {} } } : null,
@@ -77,9 +81,10 @@ it.each(Object.entries(TOURS))('%s finds something to light up at every step', a
     const title = { 'seed-sync': 'Your seed follows you', 'unranked-cats': 'Unranked cats in the Optimizer' }[id]!
     fireEvent.click(screen.getByText(title).parentElement!.querySelector('button')!)
   }
-  for (const [i, { title, path }] of steps.entries()) {
+  for (const [i, { title, path, target }] of (steps as TourStep[]).entries()) {
     await step(title)
-    await lit()
+    if (target) await lit()
+    else expect(document.querySelector('[data-tour-light]')).toBeNull()
     expect(router.state.location.pathname).toBe(path)
     fireEvent.click(screen.getByText(i < steps.length - 1 ? 'Next' : /Let’s go|Got it/))
   }
@@ -120,8 +125,24 @@ it('ends when the reader leaves with the browser’s Back button', async () => {
   await step(TOURS.welcome[0].title)
   fireEvent.click(screen.getByText('Next'))
   await step(TOURS.welcome[1].title)
+  fireEvent.click(screen.getByText('Next'))
+  await step(TOURS.welcome[2].title)
   await lit()
   await router.navigate(-1)
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(router.state.location.pathname).toBe('/materials')
+}, 20_000)
+
+it('says so and carries on when the roll data does not load', async () => {
+  ctx.rollsDown = true
+  open('/')
+  const seed = TOURS.welcome.findIndex((s) => s.path === '/seed')
+  for (const { title } of TOURS.welcome.slice(0, seed)) {
+    await step(title)
+    fireEvent.click(screen.getByText('Next'))
+  }
+  await screen.findByText(/hasn’t loaded yet/, {}, slow)
+  fireEvent.click(screen.getByText('Next'))
+  await step(TOURS.welcome[seed + 1].title)
+  await lit()
 }, 20_000)

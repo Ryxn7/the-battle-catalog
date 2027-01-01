@@ -79,7 +79,7 @@ export default function TourOverlay({ steps, onEnd }: { steps: TourStep[]; onEnd
     let shown = ''
     let frame = 0
     const follow = () => {
-      const el = document.querySelector(`[data-tour="${step.target}"]`)
+      const el = step.target ? document.querySelector(`[data-tour="${step.target}"]`) : null
       if (el && el !== found) {
         const header = document.querySelector('[data-site-header]')
         if (!header?.contains(el)) {
