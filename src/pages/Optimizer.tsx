@@ -31,6 +31,7 @@ import {
   Explainer,
   Footnote,
   GhostButton,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -376,9 +377,9 @@ function CatPlanCard({
 const QUEUE_PREVIEW = 5
 
 export default function Optimizer() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
-  const { cleared, loading: stagesLoading } = useUserStages()
+  const { rows, ...collection } = useUserCats()
+  const { getLevel, ...talents } = useUserTalents()
+  const { cleared, ...stages } = useUserStages()
   const [showAllQueue, setShowAllQueue] = useState(false)
   const [showAllUltra, setShowAllUltra] = useState(false)
   const [showAllUnranked, setShowAllUnranked] = useState(false)
@@ -399,8 +400,12 @@ export default function Optimizer() {
   )
   const planCats = useMemo(() => ownedCats.filter((c) => catHasPriority(c.id)), [ownedCats])
 
-  if (catsLoading || talentsLoading || stagesLoading) {
+  const sources = [collection, talents, stages]
+  if (sources.some((s) => s.loading)) {
     return <LoadingState>Loading optimizer&hellip;</LoadingState>
+  }
+  if (sources.some((s) => s.loadError)) {
+    return <LoadFailed title="Optimizer" sources={sources} />
   }
 
   return (

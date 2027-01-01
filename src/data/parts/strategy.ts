@@ -13,8 +13,13 @@ const strategyFiles = import.meta.glob<{ default: StrategyFile }>(
 
 const strategyCache = new Map<string, StrategyFile | null>()
 
-/** Loads one sub-chapter's per-stage strategy, or null if we have none for it. */
-export async function loadStrategy(subChapterId: string): Promise<StrategyFile | null> {
+/**
+ * Loads one sub-chapter's per-stage strategy, or null if we have none for it.
+ * 'failed' means the download did: never remembered, so the next try can work.
+ */
+export async function loadStrategy(
+  subChapterId: string,
+): Promise<StrategyFile | null | 'failed'> {
   const cached = strategyCache.get(subChapterId)
   if (cached !== undefined) return cached
 
@@ -28,7 +33,6 @@ export async function loadStrategy(subChapterId: string): Promise<StrategyFile |
     strategyCache.set(subChapterId, file)
     return file
   } catch {
-    strategyCache.set(subChapterId, null)
-    return null
+    return 'failed'
   }
 }

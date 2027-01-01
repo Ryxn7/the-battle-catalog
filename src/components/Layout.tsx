@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
 import { signInWithProvider, signOut, useAuth } from '../lib/auth'
 import { useTour } from '../lib/tour'
@@ -103,6 +103,7 @@ function TabSheet({ onClose }: { onClose: () => void }) {
 export default function Layout({ children }: { children: ReactNode }) {
   const { session, demo } = useAuth()
   const { pathname } = useLocation()
+  const navigation = useNavigationType()
   const [sheetOpen, setSheetOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
 
@@ -111,6 +112,12 @@ export default function Layout({ children }: { children: ReactNode }) {
     (session?.user.user_metadata.name as string | undefined) ??
     session?.user.email ??
     (demo ? 'Sample account' : 'Commander')
+
+  // A tab opens at its top, not as far down as the last one was scrolled. On
+  // Back, Forward and reload ('POP') the browser restores the place itself.
+  useLayoutEffect(() => {
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, navigation])
 
   // On a phone the strip scrolls, so the tab you are on can sit off-screen,
   // which makes the nav actively misleading about where you are. Pull it back

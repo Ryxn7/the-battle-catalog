@@ -7,11 +7,15 @@ import { FakeServer, SERVER_ERROR, USER_ID } from '../test/fakeServer'
 import { keepRowsOf } from '../lib/tableStore'
 import Layout from '../components/Layout'
 import Collection from './Collection'
+import Combos from './Combos'
+import Dashboard from './Dashboard'
 import Materials from './Materials'
+import Optimizer from './Optimizer'
 import RollPlan from './RollPlan'
 import SeedTracker from './SeedTracker'
 import Stages from './Stages'
 import Talents from './Talents'
+import TierList from './TierList'
 
 const ctx = vi.hoisted(() => ({ server: null as unknown, session: null as unknown }))
 vi.mock('../lib/supabase', () => ({
@@ -69,6 +73,40 @@ it.each([
   await later(1_000)
   expect(main.textContent).not.toContain('Failed to load')
   expect(main.querySelectorAll('button').length).toBeGreaterThan(1)
+})
+
+// These read the collection without editing it. An empty one looks real, so they
+// have to say that it did not load rather than advise a player who owns nothing.
+it.each([
+  ['Dashboard', <Dashboard />],
+  ['Optimizer', <Optimizer />],
+  ['Combos', <Combos />],
+  ['Stages', <Stages />],
+  ['Tier List', <TierList />],
+  ['Seed Tracker', <SeedTracker />],
+  ['Roll Plan', <RollPlan />],
+])('%s says so when the collection fails to load', async (_name, page) => {
+  server.tables.user_cats = [{ user_id: USER_ID, cat_id: 0, owned: true, form: 0, level: 1, plus_level: 0 }]
+  server.tables.user_seed_state = [{ user_id: USER_ID, seed: 222, last_id: 0, history: [] }]
+  server.fail = (m, table) => (m === 'GET' && table === 'user_cats' ? SERVER_ERROR : null)
+  show(page)
+  await later(20_000)
+  const main = document.querySelector('main')!
+  expect(main.textContent).toContain('Failed to load collection')
+  expect(main.textContent).not.toMatch(/Mark (some )?cats owned|Start by marking|Your roll plan|Plan gets you/)
+  server.fail = () => null
+  fireEvent.click(screen.getByText('Try again'))
+  await later(1_000)
+  expect(main.textContent).not.toContain('Failed to load')
+})
+
+it('does not plan rolls around a budget that failed to load', async () => {
+  server.tables.user_seed_state = [{ user_id: USER_ID, seed: 222, last_id: 0, history: [] }]
+  server.fail = (m, table) => (m === 'GET' && table === 'user_resources' ? SERVER_ERROR : null)
+  show(<SeedTracker />)
+  await later(20_000)
+  expect(screen.getByRole('alert').textContent).toContain('Failed to load resources')
+  expect(screen.queryByText(/Set your cat food/)).toBeNull()
 })
 
 it('locks the Roll Plan budget until it has loaded', async () => {
