@@ -123,8 +123,11 @@ const SCENARIOS = [
   { name: 'tiers', path: '/tiers', signedIn: true, ready: 'main h1' },
   // Second visit: browser and service-worker caches are already filled.
   { name: 'dashboard-repeat', path: '/', signedIn: true, ready: 'main h1', repeat: true },
-  // Clicks from a settled dashboard to a tab not opened yet.
-  { name: 'tab-to-collection', path: '/', signedIn: true, ready: 'main h1', click: '/collection' },
+  // Tab clicks from a settled dashboard. Only the last click is timed.
+  { name: 'tab-to-collection', path: '/', signedIn: true, ready: 'main h1', clicks: ['/collection'] },
+  { name: 'tab-to-optimizer', path: '/', signedIn: true, ready: 'main h1', clicks: ['/optimizer'] },
+  { name: 'tab-to-stages', path: '/', signedIn: true, ready: 'main h1', clicks: ['/stages'] },
+  { name: 'tab-back-to-dashboard', path: '/', signedIn: true, ready: 'main h1', clicks: ['/tiers', '/'] },
 ].filter((s) => !ONLY || ONLY.split(',').includes(s.name))
 
 const observe = `(() => {
@@ -191,7 +194,7 @@ async function once(build, s) {
   await page.waitForLoadState('networkidle')
   await page.waitForTimeout(500)
   let click
-  if (s.click) {
+  for (const to of s.clicks ?? []) {
     click = await page.evaluate(async (to) => {
       const start = performance.now()
       const before = document.querySelector('main h1').textContent
@@ -201,12 +204,13 @@ async function once(build, s) {
         const h1 = document.querySelector('main h1')
         if (h1 && h1.textContent !== before) return performance.now() - start
       }
-    }, s.click)
+    }, to)
+    await page.waitForTimeout(500)
   }
   const m = await page.evaluate(() => window.__m)
   await context.close()
   if (errors.length) throw new Error(`${build.name}/${s.name}: ${errors.join('; ')}`)
-  return { ready: m.ready, fcp: m.fcp, lcp: m.lcp, blocking: m.blocking, cls: m.cls, ...atReady, ...(s.click && { click }) }
+  return { ready: m.ready, fcp: m.fcp, lcp: m.lcp, blocking: m.blocking, cls: m.cls, ...atReady, ...(s.clicks && { click }) }
 }
 
 const median = (xs) => {
@@ -230,6 +234,10 @@ for (const s of SCENARIOS) {
     for (const k of Object.keys(runs[b.name][0])) row[k] = +median(runs[b.name].map((r) => r[k])).toFixed(k === 'cls' ? 3 : 0)
     const r = runs[b.name].map((x) => x.ready)
     row.readyRange = `${Math.round(Math.min(...r))}-${Math.round(Math.max(...r))}`
+    if (s.clicks) {
+      const c = runs[b.name].map((x) => x.click)
+      row.clickRange = `${Math.round(Math.min(...c))}-${Math.round(Math.max(...c))}`
+    }
     report.push({ ...row, runs: runs[b.name] })
   }
 }

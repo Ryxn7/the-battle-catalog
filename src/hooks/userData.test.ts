@@ -388,3 +388,119 @@ describe('changes made on another device', () => {
     expect(server.tables.user_cats).toEqual([{ ...TAMA, form: 3 }])
   })
 })
+
+describe('moving between pages', () => {
+  const loads = () => server.requests.filter((r) => r.method === 'GET').length
+  const open = async () => renderHook((await hooks()).useUserCats)
+
+  beforeEach(() => {
+    server.tables.user_cats = [{ ...TAMA }]
+  })
+
+  it('shows what is already loaded at once', async () => {
+    const first = await open()
+    await later(60_000)
+    first.unmount()
+    const { result } = await open()
+    expect(result.current.loading).toBe(false)
+    expect(result.current.rows.get(7)?.level).toBe(50)
+  })
+
+  it('still picks up a change from another device', async () => {
+    const first = await open()
+    await later(60_000)
+    first.unmount()
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    const { result } = await open()
+    await later(100)
+    expect(result.current.rows.get(7)?.level).toBe(60)
+  })
+
+  it('keeps the same rows when a reload finds nothing new', async () => {
+    const { result } = await open()
+    await later(60_000)
+    const before = result.current.rows
+    const count = loads()
+    act(() => void window.dispatchEvent(new Event('focus')))
+    await later(100)
+    expect(loads()).toBe(count + 1)
+    expect(result.current.rows).toBe(before)
+  })
+
+  it('does not reload on every quick switch', async () => {
+    const first = await open()
+    await later(100)
+    first.unmount()
+    await open()
+    await later(100)
+    expect(loads()).toBe(1)
+  })
+
+  it('tries again when the earlier page could not load', async () => {
+    server.fail = failLoads
+    const first = await open()
+    await later(20_000)
+    expect(first.result.current.loadError).toContain('server down')
+    first.unmount()
+    server.fail = () => null
+    const { result } = await open()
+    await later(100)
+    expect(result.current.loadError).toBeNull()
+    expect(result.current.rows.get(7)?.level).toBe(50)
+  })
+})
+
+describe('switching accounts', () => {
+  const userB = { user: { id: 'user-b' } }
+
+  beforeEach(() => {
+    server.tables.user_cats = [{ ...TAMA }]
+  })
+
+  it('never shows the next account the last one\'s rows', async () => {
+    const { result, rerender } = renderHook((await hooks()).useUserCats)
+    await later(60_000)
+    server.tables.user_cats = []
+    ctx.session = userB
+    rerender()
+    expect(result.current.rows.size).toBe(0)
+    expect(result.current.loading).toBe(true)
+    await later(100)
+    expect(result.current.rows.size).toBe(0)
+  })
+
+  it('throws away a load that answers after the switch', async () => {
+    const answers: (() => void)[] = []
+    server.gate = () => new Promise<void>((r) => answers.push(r))
+    const { result, rerender } = renderHook((await hooks()).useUserCats)
+    await later(10)
+    ctx.session = userB
+    rerender()
+    await later(10)
+    expect(answers).toHaveLength(2)
+    answers[0]() // the first account's rows arrive now
+    await later(100)
+    expect(result.current.loading).toBe(true)
+    expect(result.current.rows.size).toBe(0)
+  })
+
+  it('forgets rows on sign-out but keeps unsaved edits for that account', async () => {
+    const { useUserCats } = await hooks()
+    const { keepRowsOf } = await import('../lib/tableStore')
+    const first = renderHook(useUserCats)
+    await later(60_000)
+    server.fail = failWrites
+    act(() => first.result.current.update(7, { level: 51 }))
+    first.unmount()
+    server.signedInAs = null
+    keepRowsOf(undefined)
+    await later(5_000)
+    server.signedInAs = USER_ID
+    server.fail = () => null
+    const { result } = renderHook(useUserCats)
+    expect(result.current.loading).toBe(true)
+    await later(120_000)
+    expect(result.current.rows.get(7)?.level).toBe(51)
+    expect(server.row('user_cats', { cat_id: 7 })).toMatchObject({ level: 51, form: 2 })
+  })
+})

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { FakeServer, SERVER_ERROR, USER_ID } from '../test/fakeServer'
+import { keepRowsOf } from '../lib/tableStore'
 import Layout from '../components/Layout'
 import Collection from './Collection'
 import Materials from './Materials'
@@ -44,6 +45,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   cleanup()
+  keepRowsOf(undefined) // so the next test starts with nothing loaded
   vi.useRealTimers()
 })
 
