@@ -17,6 +17,7 @@ const table: SyncedTable<string, number> = {
       ? res
       : { data: new Map(res.data.map((r) => [r.material_id, r.quantity])), error: null }
   },
+  sample: ({ materials }) => new Map(Object.entries(materials)),
   apply: replace,
   queueFor: saveQueues((userId, entries, signal) =>
     supabase!

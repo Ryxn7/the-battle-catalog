@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { useAuth } from '../lib/auth'
+import { DEMO_USER } from '../lib/demo'
 import { storeFor, type SyncedTable, type TableState } from '../lib/tableStore'
 
 export type { SyncedTable }
@@ -38,7 +39,8 @@ const noSubscription = () => () => {}
 export function useSyncedMap<K, V, E>(table: SyncedTable<K, V, E>) {
   // The id, not the session: Supabase issues a new session object on every
   // token refresh, which is no reason to load anything again.
-  const userId = useAuth().session?.user.id
+  const { session, demo } = useAuth()
+  const userId = session?.user.id ?? (demo ? DEMO_USER : undefined)
   const store = useMemo(() => (userId ? storeFor(table, userId) : null), [table, userId])
   const state = useSyncExternalStore<TableState<K, V>>(
     store?.subscribe ?? noSubscription,

@@ -1,3 +1,4 @@
+import { DEMO_USER, loadSample, type SampleAccount } from './demo'
 import type { saveQueues } from './saveQueue'
 
 /** `E` is what an edit holds: the whole value, or only the columns it changes. */
@@ -5,6 +6,8 @@ export interface SyncedTable<K, V, E = V> {
   /** Used in "Failed to load ...". */
   label: string
   load: () => Promise<{ data: Map<K, V>; error: null } | { data: null; error: { message: string } }>
+  /** This table's rows in the demo's made-up account. */
+  sample: (account: SampleAccount) => Map<K, V>
   queueFor: ReturnType<typeof saveQueues<K, E>>
   /** The value after an edit. `current` is undefined when nothing is stored. */
   apply: (current: V | undefined, edit: E, key: K) => V
@@ -72,6 +75,8 @@ class TableStore<K, V, E> {
 
   /** Another device may have changed the rows, so read them again. */
   refresh = () => {
+    // The demo's edits exist only here, and a second load would undo them.
+    if (this.userId === DEMO_USER) return
     if (!this.loaded || this.running || document.visibilityState === 'hidden') return
     if (Date.now() - this.startedAt >= REFRESH_GAP) void this.load()
   }
@@ -81,7 +86,7 @@ class TableStore<K, V, E> {
     const changes = change(this.state.values)
     this.sinceLoadBegan?.push(...changes)
     this.set({ values: this.withEdits(this.state.values, changes) })
-    this.table.queueFor(this.userId).put(changes)
+    if (this.userId !== DEMO_USER) this.table.queueFor(this.userId).put(changes)
   }
 
   private async load() {
@@ -91,7 +96,7 @@ class TableStore<K, V, E> {
     // the load answers with the older row. So put all of them back on top.
     const edits = this.table.queueFor(this.userId).unsaved()
     this.sinceLoadBegan = edits
-    const { data, error } = await this.table.load().catch((e: unknown) => ({
+    const { data, error } = await this.read().catch((e: unknown) => ({
       data: null,
       error: { message: e instanceof Error ? e.message : String(e) },
     }))
@@ -108,6 +113,11 @@ class TableStore<K, V, E> {
       this.set({ loading: false, loadError: `Failed to load ${this.table.label}: ${error.message}` })
     }
     // A failed refresh keeps what is on screen. The next one may work.
+  }
+
+  private async read(): ReturnType<SyncedTable<K, V, E>['load']> {
+    if (this.userId !== DEMO_USER) return this.table.load()
+    return { data: this.table.sample(await loadSample()), error: null }
   }
 
   private withEdits(values: ReadonlyMap<K, V>, edits: [K, E][]): ReadonlyMap<K, V> {

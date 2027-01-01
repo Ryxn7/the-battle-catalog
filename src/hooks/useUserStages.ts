@@ -19,6 +19,7 @@ const table: SyncedTable<string, number> = {
       error: null,
     }
   },
+  sample: ({ stages }) => new Map(Object.entries(stages)),
   apply: replace,
   // 0 stars means no row, so a batch can hold both upserts and deletes.
   queueFor: saveQueues(async (userId, entries, signal) => {

@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { catById, catIconUrl, RARITY_CSS_VAR } from '../data/loader'
 import { PATCH_NOTES } from '../data/patchNotes'
+import { useAuth } from '../lib/auth'
 import { ArrowRight, ChevronDown } from './icons'
 import { Badge, CatThumb, Panel, ShowMoreButton } from './ui'
 
@@ -59,8 +60,10 @@ function formatDate(iso: string): string {
 export default function PatchNotes() {
   const note = PATCH_NOTES[0]
   const noteKey = note ? `${note.version}@${note.date}` : ''
+  // A visitor trying the demo came for the site, not for what changed on it.
+  const { demo } = useAuth()
   const [dismissed, setDismissed] = useState(() => readHidden() === noteKey)
-  const [open, setOpen] = useState(!dismissed)
+  const [open, setOpen] = useState(!dismissed && !demo)
   const [all, setAll] = useState(false)
   const listId = useId()
   const headingId = useId()

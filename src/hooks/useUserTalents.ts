@@ -27,6 +27,13 @@ const table: SyncedTable<string, UserTalent> = {
       ? res
       : { data: new Map(res.data.map((r) => [key(r.cat_id, r.talent_id), r])), error: null }
   },
+  sample: ({ talents }) =>
+    new Map(
+      talents.map(([cat_id, talent_id, level]) => [
+        key(cat_id, talent_id),
+        { cat_id, talent_id, level },
+      ]),
+    ),
   apply: replace,
   queueFor: saveQueues((userId, entries, signal) =>
     supabase!

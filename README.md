@@ -16,6 +16,8 @@
 
 - **Sign in with Google** (Discord sign-in is planned). Your data is private to your account,
   enforced by Postgres Row Level Security.
+- **Try it without signing in**: a sample account to click around in. It never touches the
+  database, and nothing changed there is saved.
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
 - **Seed tracker** that shows what your upcoming rare-gacha rolls will give, on both tracks,
