@@ -12,8 +12,12 @@ dist/
 # Internal project notes, kept locally (still tracked in the private backup repo)
 CLAUDE.md
 
-# Local tool state (Claude Code settings + skills, impeccable design-tool cache)
-.claude/
+# Local tool state (Claude Code settings + skills, impeccable design-tool cache).
+# Only the rules shared by everyone's Claude are tracked.
+.claude/*
+!.claude/rules/
+.claude/rules/*
+!.claude/rules/shared.md
 .impeccable/
 
 # Editor/OS noise
