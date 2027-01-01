@@ -16,7 +16,7 @@ import { wikiCdnUrl } from '../lib/wikiCdn'
 import { recommendForLevel } from '../lib/loadout'
 import type { UserCat } from '../hooks/useUserCats'
 import type { CatData, StageSubChapter, StrategyStage, StrategyUnit } from '../data/types'
-import { Badge, Disclosure, Row, SectionHeading } from './ui'
+import { Badge, Disclosure, Row, SectionHeading, SyncError } from './ui'
 import { Close, ExternalLink } from './icons'
 
 /** Highest released form, matches the form catAbilities.json describes. */
@@ -203,11 +203,14 @@ export default function LoadoutPanel({
   const levels = useMemo(() => stageEnemyInfo(sub.id)?.levels ?? [], [sub.id])
   const [selected, setSelected] = useState(0)
   // What is here already shows at once; the rest answers under its own key.
-  const [fetched, setFetched] = useState<{ of: string; stage: StrategyStage | null } | null>(null)
+  const [fetched, setFetched] = useState<{ of: string; stage: StrategyStage | null | 'failed' } | null>(null)
   const key = `${sub.id}/${selected}`
   const known = strategyNow(sub.id, selected)
-  const loading = known === undefined && fetched?.of !== key
-  const stage = known ?? (fetched?.of === key ? fetched.stage : null)
+  const answer = known === undefined && fetched?.of === key ? fetched.stage : known
+  const loading = answer === undefined
+  const failed = answer === 'failed'
+  const stage = failed ? null : answer
+  const [attempt, setAttempt] = useState(0)
 
   const ownedCats = useMemo(() => cats.filter((c) => rows.get(c.id)?.owned), [rows])
   const ownedIds = useMemo(() => new Set(ownedCats.map((c) => c.id)), [ownedCats])
@@ -217,12 +220,12 @@ export default function LoadoutPanel({
     void loadStrategy(sub.id, selected).then((s) => {
       if (!live) return
       setFetched({ of: `${sub.id}/${selected}`, stage: s })
-      void loadRestOfStrategy(sub.id)
+      if (s !== 'failed') void loadRestOfStrategy(sub.id)
     })
     return () => {
       live = false
     }
-  }, [sub.id, selected])
+  }, [sub.id, selected, attempt])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -236,7 +239,12 @@ export default function LoadoutPanel({
   // multipliers. Match them up by id so we get reliable art AND the magnification.
   const magById = useMemo(() => {
     const m = new Map<number, string>()
-    for (const e of stage?.enemies ?? []) if (e.id != null && e.mag) m.set(e.id, e.mag)
+    for (const e of stage?.enemies ?? []) {
+      if (e.id == null || !e.mag) continue
+      // One enemy can come at several strengths, e.g. as the boss and again later.
+      const others = m.get(e.id)?.split(' / ') ?? []
+      if (!others.includes(e.mag)) m.set(e.id, [...others, e.mag].join(' / '))
+    }
     return m
   }, [stage])
 
@@ -386,6 +394,14 @@ export default function LoadoutPanel({
               {/* Wiki strategy, the community's actual answer for this stage. */}
               {loading ? (
                 <p className="py-4 text-center text-sm text-zinc-600">Loading strategy…</p>
+              ) : failed ? (
+                <SyncError
+                  message="The strategy for this stage didn’t load. Check your connection."
+                  onRetry={() => {
+                    setFetched(null)
+                    setAttempt((n) => n + 1)
+                  }}
+                />
               ) : stage?.strategy || wikiUnits.length > 0 ? (
                 <>
                   {stage?.strategy && (

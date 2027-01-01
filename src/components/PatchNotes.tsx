@@ -127,7 +127,7 @@ export default function PatchNotes() {
 
         {open && (
           <div id={listId} className="reveal">
-            <ul className="mt-4 grid gap-x-8 md:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 md:grid-cols-2">
               {note.items.map((item, i) => (
                 <li
                   key={item.title}

@@ -20,6 +20,7 @@ import {
   PageStack,
   SearchInput,
   Segmented,
+  SyncError,
 } from '../components/ui'
 
 type View = 'base' | 'best'
@@ -124,7 +125,7 @@ function CatChip({ placed, owned }: { placed: Placed; owned: boolean }) {
 }
 
 export default function TierList() {
-  const { rows } = useUserCats()
+  const { rows, ...collection } = useUserCats()
   const [view, setView] = useState<View>('best')
   const [owned, setOwned] = useState<Owned>('all')
   const [query, setQuery] = useState('')
@@ -180,6 +181,10 @@ export default function TierList() {
         the <span className="text-zinc-200">base</span> tier only, so it never assumes investment
         you haven&rsquo;t made.
       </Explainer>
+
+      {collection.loadError && (
+        <SyncError message={collection.loadError} onRetry={collection.retryLoad} />
+      )}
 
       {/* Controls */}
       <FilterBar

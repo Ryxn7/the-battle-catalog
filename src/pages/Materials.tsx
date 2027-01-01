@@ -14,6 +14,7 @@ import type { CatData, MaterialData, RecipeItem } from '../data/types'
 import Growing from '../components/Growing'
 import { useUserCats } from '../hooks/useUserCats'
 import { useUserMaterials } from '../hooks/useUserMaterials'
+import NumberInput, { MAX_COUNT } from '../components/NumberInput'
 import { Minus, Plus } from '../components/icons'
 import {
   Badge,
@@ -115,15 +116,18 @@ function MaterialRow({
         >
           <Minus size={14} />
         </Step>
-        <input
-          type="number"
-          min={0}
+        <NumberInput
           value={qty}
-          onChange={(e) => setQuantity(material.id, Math.max(0, parseInt(e.target.value, 10) || 0))}
+          emptyAs={0}
+          onChange={(n) => setQuantity(material.id, n)}
           className="w-14 rounded-lg bg-zinc-800 px-1.5 py-1 text-center text-sm tabular-nums text-zinc-100 transition focus:ring-zinc-600"
           aria-label={material.name}
         />
-        <Step onClick={() => setQuantity(material.id, qty + 1)} label={`Increase ${material.name}`}>
+        <Step
+          onClick={() => setQuantity(material.id, qty + 1)}
+          disabled={qty >= MAX_COUNT}
+          label={`Increase ${material.name}`}
+        >
           <Plus size={14} />
         </Step>
       </div>

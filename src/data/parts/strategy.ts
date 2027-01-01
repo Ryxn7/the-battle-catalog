@@ -21,12 +21,19 @@ async function loadPart(subChapterId: string, part: number): Promise<StrategySta
 }
 
 /**
- * One stage's strategy, or null if there is none or it couldn't be downloaded.
- * A failed download isn't remembered: opening the stage again may work.
+ * One stage's strategy, or null if there is none. 'failed' means the download
+ * did: never remembered, so the next try can work.
  */
-export async function loadStrategy(subChapterId: string, stage: number): Promise<StrategyStage | null> {
-  const stages = await loadPart(subChapterId, Math.floor(stage / PART)).catch(() => [])
-  return stages.find((s) => s.index === stage) ?? null
+export async function loadStrategy(
+  subChapterId: string,
+  stage: number,
+): Promise<StrategyStage | null | 'failed'> {
+  try {
+    const stages = await loadPart(subChapterId, Math.floor(stage / PART))
+    return stages.find((s) => s.index === stage) ?? null
+  } catch {
+    return 'failed'
+  }
 }
 
 /** Downloads the rest of a sub-chapter, so its other stages open at once. */

@@ -31,6 +31,7 @@ import {
   Badge,
   CatThumb,
   EmptyState,
+  LoadFailed,
   LoadingState,
   Meter,
   PageHeader,
@@ -85,13 +86,14 @@ export default function Dashboard() {
 
   // The tables arrive one by one. Waiting here means the page is worked out
   // once, when it has them all, instead of again for each.
-  if (collection.loading || talents.loading || stages.loading || materials.loading) {
+  const sources = [collection, talents, stages, materials]
+  if (sources.some((s) => s.loading)) {
     return <LoadingState>Loading your dashboard&hellip;</LoadingState>
   }
+  if (sources.some((s) => s.loadError)) return <LoadFailed title="Dashboard" sources={sources} />
   return (
     <LoadedDashboard
       rows={collection.rows}
-      catsError={collection.loadError}
       getLevel={talents.getLevel}
       cleared={stages.cleared}
       getQuantity={materials.getQuantity}
@@ -101,13 +103,11 @@ export default function Dashboard() {
 
 function LoadedDashboard({
   rows,
-  catsError,
   getLevel,
   cleared,
   getQuantity,
 }: {
   rows: ReturnType<typeof useUserCats>['rows']
-  catsError: string | null
   getLevel: ReturnType<typeof useUserTalents>['getLevel']
   cleared: ReturnType<typeof useUserStages>['cleared']
   getQuantity: ReturnType<typeof useUserMaterials>['getQuantity']
@@ -210,8 +210,8 @@ function LoadedDashboard({
   }, [ownedCats, rows, getQuantity])
 
   // Once per browser, for people who are new here: demo visitors, and accounts
-  // with no cats yet. A failed load also looks empty, so that doesn't count.
-  const isNew = !catsError && (demo || ownedCats.length === 0)
+  // with no cats yet. A failed load also looks empty, but never gets here.
+  const isNew = demo || ownedCats.length === 0
   useEffect(() => {
     if (isNew) offerTour('welcome')
   }, [isNew, offerTour])

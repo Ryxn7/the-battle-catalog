@@ -52,10 +52,14 @@ export const NO_POSITION: SeedPosition = { seedInput: '', lastId: 0, history: []
 
 /* ── Moving through the stream ───────────────────────────────────────────── */
 
+/** Seeds are 32-bit, so a longer number is a typo and not another way to write one. */
+const MAX_SEED = 0xffffffff
+export const isTooBig = (seedInput: string): boolean => Number(seedInput) > MAX_SEED
+
 /** The seed as a number, or null while the input is empty/invalid. */
 export function parseSeed(seedInput: string): number | null {
   const n = Number(seedInput)
-  return Number.isFinite(n) && n > 0 ? n >>> 0 : null
+  return n > 0 && n <= MAX_SEED ? n : null
 }
 
 /** Longer is never a seed, and would not survive being stored as a number. */

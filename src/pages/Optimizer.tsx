@@ -32,6 +32,7 @@ import {
   Explainer,
   Footnote,
   GhostButton,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -382,9 +383,11 @@ export default function Optimizer() {
   const stages = useUserStages()
 
   // Waits for all three, so the queues are worked out once (see Dashboard.tsx).
-  if (collection.loading || talents.loading || stages.loading) {
+  const sources = [collection, talents, stages]
+  if (sources.some((s) => s.loading)) {
     return <LoadingState>Loading optimizer&hellip;</LoadingState>
   }
+  if (sources.some((s) => s.loadError)) return <LoadFailed title="Optimizer" sources={sources} />
   return (
     <LoadedOptimizer rows={collection.rows} getLevel={talents.getLevel} cleared={stages.cleared} />
   )

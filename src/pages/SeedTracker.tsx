@@ -3,7 +3,7 @@ import { wikiCdnUrl } from '../lib/wikiCdn'
 import { useUserCats } from '../hooks/useUserCats'
 import RollPlanner from '../components/RollPlanner'
 import { useSeedSession } from '../hooks/useSeedSession'
-import { parseSeed, setDeviceState } from '../lib/seedState'
+import { isTooBig, parseSeed, setDeviceState } from '../lib/seedState'
 import {
   bannerNotice,
   buildPool,
@@ -238,7 +238,7 @@ export default function SeedTracker() {
   const [loadError, setLoadError] = useState<string | null>(null)
 
   // Owned cats (our ids) drive the roll planner's "don't own yet" logic.
-  const { rows: ownedRows } = useUserCats()
+  const { rows: ownedRows, ...collection } = useUserCats()
   const ownedOurIds = useMemo(() => {
     const s = new Set<number>()
     for (const [id, row] of ownedRows) if (row.owned) s.add(id)
@@ -262,7 +262,9 @@ export default function SeedTracker() {
 
   const event: GodfatEvent | null = useMemo(() => {
     if (!data || !grouped) return null
-    if (eventKey) return data.events.find((e) => e.key === eventKey) ?? null
+    // The one picked earlier may since have left godfat's data.
+    const picked = data.events.find((e) => e.key === eventKey && e.id in data.gacha)
+    if (picked) return picked
     return grouped.ongoing[0] ?? grouped.upcoming[0] ?? null
   }, [data, grouped, eventKey])
 
@@ -334,13 +336,25 @@ export default function SeedTracker() {
   }
 
   if (session.loading) return <LoadingState>Loading your seed&hellip;</LoadingState>
-  if (session.loadError) return <LoadFailed title="Seed Tracker" sources={[session]} />
+  if (session.loadError) return <LoadFailed title="Seed Tracker" sources={[session, collection]} />
 
   const hasGuaranteed = (pool?.guaranteedRolls ?? 0) > 0
   const notice = bannerNotice(data.kinds)
 
+  const listed = Object.values(grouped).some((events: GodfatEvent[]) =>
+    events.some((e) => e.key === event?.key),
+  )
   const bannerOptions = (
     <>
+      {/* A list without the banner on screen would name another one as picked. */}
+      {event && !listed && (
+        <optgroup label="Picked earlier">
+          <option value={event.key}>
+            {event.startOn} · {event.name}
+            {setLabel(event)}
+          </option>
+        </optgroup>
+      )}
       {grouped.ongoing.length > 0 && (
         <optgroup label="Ongoing">
           {grouped.ongoing.map((e) => (
@@ -425,7 +439,7 @@ export default function SeedTracker() {
           two what-if switches sit under them at label weight rather than
           competing in one undifferentiated row of five controls. */}
       <Panel tour="seed">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-500">
               Your seed
@@ -565,7 +579,9 @@ export default function SeedTracker() {
       )}
 
       {/* The first steps of the route, from the same engine as /plan. */}
-      {seed !== null && grouped && (
+      {collection.loadError ? (
+        <SyncError message={collection.loadError} onRetry={collection.retryLoad} />
+      ) : seed !== null && (
         <RollPlanner
           data={data}
           grouped={grouped}
@@ -577,7 +593,11 @@ export default function SeedTracker() {
 
       {/* Tracks */}
       {seed === null ? (
-        <EmptyState>Enter your seed above to see your future rolls.</EmptyState>
+        <EmptyState>
+          {isTooBig(seedInput)
+            ? 'That number is too big to be a seed. The largest one is 4294967295, so check for an extra digit.'
+            : 'Enter your seed above to see your future rolls.'}
+        </EmptyState>
       ) : !rows ? (
         <EmptyState>This banner has no pool data to simulate.</EmptyState>
       ) : (

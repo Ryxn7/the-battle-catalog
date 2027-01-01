@@ -17,6 +17,7 @@ import {
   Explainer,
   FilterBar,
   Footnote,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -52,7 +53,7 @@ const combosByUse = combos
 const SECTION_PREVIEW = 15
 
 export default function Combos() {
-  const { rows, loading } = useUserCats()
+  const { rows, ...collection } = useUserCats()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
   const [hideSituational, setHideSituational] = useState(false)
@@ -118,8 +119,11 @@ export default function Combos() {
     )
   }, [statuses, filter, query, hideSituational])
 
-  if (loading) {
+  if (collection.loading) {
     return <LoadingState>Loading combos&hellip;</LoadingState>
+  }
+  if (collection.loadError) {
+    return <LoadFailed title="Combos" sources={[collection]} />
   }
 
   return (
