@@ -12,6 +12,9 @@
 //
 // Conditions: 1.6 Mbps down, 150 ms added latency, CPU slowed 4x, 412x823
 // viewport, HTTP/2 + Brotli, empty cache for every "cold" run.
+//
+// The `use-*` scenarios time actions inside tabs that have already downloaded,
+// such as searching or opening a stage: `--only use-stages,use-collection`.
 import { createSecureServer } from 'node:http2'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, existsSync, statSync, writeFileSync } from 'node:fs'
@@ -130,6 +133,76 @@ const SCENARIOS = [
   { name: 'tab-back-to-dashboard', path: '/', signedIn: true, ready: 'main h1', clicks: ['/tiers', '/'] },
 ].filter((s) => !ONLY || ONLY.split(',').includes(s.name))
 
+// Using a tab once it is open: the time from an action to the screen showing its
+// result. `do` and `until` run in the page, where `btn(text)` finds a button and
+// `type(text)` fills the search box. Actions without a name are untimed setup.
+const TAB_TITLES = { '/collection': 'Collection', '/talents': 'Talents', '/optimizer': 'Optimizer', '/materials': 'Materials', '/combos': 'Combos', '/stages': 'Stages', '/tiers': 'Tier List', '/': 'Welcome' }
+const USE = [
+  // Every tab in turn, after all of them have downloaded in the background.
+  { name: 'use-tabs', path: '/', actions: Object.entries(TAB_TITLES).map(([path, title]) => ({
+    name: `switch to ${title}`,
+    do: `document.querySelector('nav a[href="${path}"]').click()`,
+    until: `document.querySelector('main h1')?.textContent.includes('${title}')`,
+  })) },
+  { name: 'use-stages', path: '/stages', actions: [
+    { name: 'open Stories of Legend', do: `btn('Stories of Legend').click()`, until: `btn('The Legend Begins') || [...document.querySelectorAll('main span')].some((e) => e.textContent === 'The Legend Begins')` },
+    { name: 'tick one crown', do: `document.querySelector('[aria-label="The Legend Begins 2 of 4 crowns"]').click()` },
+    { do: `document.querySelectorAll('main section button[aria-expanded="false"]').forEach((b) => b.click())` },
+    { name: 'tick one crown, all chapters open', do: `document.querySelector('[aria-label="The Legend Begins 3 of 4 crowns"]').click()` },
+    { name: 'open stage details', press: `[title="Stage-by-stage enemies and strategy for The Legend Begins"]`, do: `document.querySelector('[title="Stage-by-stage enemies and strategy for The Legend Begins"]').click()`, until: `document.querySelector('[role=dialog] h3') && !document.querySelector('[role=dialog]').textContent.includes('Loading str')` },
+    { name: 'pick another stage', do: `document.querySelectorAll('[role=dialog] button[aria-pressed]')[2].click()` },
+    { do: `document.querySelector('[role=dialog] [aria-label=Close]').click()`, until: `!document.querySelector('[role=dialog]')` },
+    { name: 'open Heavenly Tower details', press: `[title$="strategy for Heavenly Tower"]`, do: `document.querySelector('[title$="strategy for Heavenly Tower"]').click()`, until: `document.querySelector('[role=dialog] h3') && !document.querySelector('[role=dialog]').textContent.includes('Loading str')` },
+    { name: 'close stage details', do: `document.querySelector('[role=dialog] [aria-label=Close]').click()`, until: `!document.querySelector('[role=dialog]')` },
+  ] },
+  { name: 'use-collection', path: '/collection', actions: [
+    { name: 'mark a cat owned', do: `document.querySelector('main [aria-label="Not owned, click to mark owned"]').click()` },
+    { name: 'open a cat', do: `document.querySelector('main [aria-label$="show details"]').click()` },
+    { name: 'search, first letter', do: `type('a')` },
+    { name: 'search, second letter', do: `type('an')` },
+    { name: 'clear search', do: `type('')` },
+  ] },
+  { name: 'use-talents', path: '/talents', actions: [
+    { name: 'show all cats', do: `btn('All with talents').click()` },
+    { name: 'search, first letter', do: `type('a')` },
+  ] },
+  { name: 'use-combos', path: '/combos', actions: [
+    { name: 'search, first letter', do: `type('a')` },
+    { name: 'clear search', do: `type('')` },
+  ] },
+  { name: 'use-optimizer', path: '/optimizer', actions: [
+    { name: 'show the whole queue', do: `btn('more').click()` },
+    { name: 'show every build', do: `btn('Show builds').click()` },
+  ] },
+  { name: 'use-tiers', path: '/tiers', actions: [
+    { name: 'search, first letter', do: `type('a')` },
+    { name: 'clear search', do: `type('')` },
+  ] },
+].filter((s) => !ONLY || ONLY.split(',').includes(s.name))
+
+const act = async ({ action, until, press }) => {
+  window.btn = (text) => [...document.querySelectorAll('main button')].find((b) => b.textContent.includes(text))
+  window.type = (text) => {
+    const input = document.querySelector('main input[type=search], main input[type=text], main input:not([type])')
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, text)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+  // A frame, then a task after it: the browser has painted the result.
+  const painted = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)))
+  await painted()
+  if (press) {
+    // A real tap: the finger is down for a moment before the click counts.
+    document.querySelector(press).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+    await new Promise((r) => setTimeout(r, 80))
+  }
+  const start = performance.now()
+  eval(action)
+  for (;;) {
+    await painted()
+    if (!until || eval(until)) return performance.now() - start
+  }
+}
+
 const observe = `(() => {
   const m = (window.__m = { fcp: 0, lcp: 0, cls: 0, blocking: 0, ready: 0 })
   new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') m.fcp = e.startTime }).observe({ type: 'paint', buffered: true })
@@ -146,6 +219,31 @@ const observe = `(() => {
 const browser = await chromium.launch({
   args: ['--ignore-certificate-errors'],
 })
+
+async function use(build, s) {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 412, height: 823 }, serviceWorkers: 'block' })
+  await context.addInitScript(`localStorage.setItem('sb-localhost-auth-token', ${JSON.stringify(JSON.stringify(session))})`)
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  const cdp = await context.newCDPSession(page)
+  await cdp.send('Network.enable')
+  await cdp.send('Network.setBlockedURLs', { urls: ['*static.wikitide.net*'] })
+  await page.goto(`https://localhost:${build.port}${s.path}`)
+  await page.waitForSelector('main h1')
+  await page.waitForTimeout(4000) // let the other tabs finish downloading
+  await cdp.send('Network.emulateNetworkConditions', NETWORK)
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+  const times = {}
+  for (const a of s.actions) {
+    const ms = await page.evaluate(act, { action: a.do, until: a.until, press: a.press })
+    if (a.name) times[a.name] = ms
+    await page.waitForTimeout(600) // past the save delay
+  }
+  await context.close()
+  if (errors.length) throw new Error(`${build.name}/${s.name}: ${errors.join('; ')}`)
+  return times
+}
 
 async function once(build, s) {
   const context = await browser.newContext({
@@ -241,8 +339,23 @@ for (const s of SCENARIOS) {
     report.push({ ...row, runs: runs[b.name] })
   }
 }
-console.table(report.map(({ runs, ...row }) => row))
-if (OUT) writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), runs: RUNS, chromium: browser.version(), report }, null, 1))
+const usage = []
+for (const s of USE) {
+  const runs = Object.fromEntries(builds.map((b) => [b.name, []]))
+  for (let i = 0; i < RUNS; i++) for (const b of builds) runs[b.name].push(await use(b, s))
+  for (const { name } of s.actions.filter((a) => a.name)) {
+    const row = { tab: s.path, action: name }
+    for (const b of builds) {
+      const t = runs[b.name].map((r) => r[name])
+      row[b.name] = Math.round(median(t))
+      row[`${b.name}Range`] = `${Math.round(Math.min(...t))}-${Math.round(Math.max(...t))}`
+    }
+    usage.push(row)
+  }
+}
+if (usage.length) console.table(usage)
+if (report.length) console.table(report.map(({ runs, ...row }) => row))
+if (OUT) writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), runs: RUNS, chromium: browser.version(), report, usage }, null, 1))
 await browser.close()
 for (const b of builds) b.server.close()
 api.close()

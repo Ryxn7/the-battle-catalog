@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  cats,
   countTrackedClears,
+  hasStageDetails,
   stageCategories,
-  stageEnemyInfo,
   stagesData,
   subChapterById,
   trackedSubChapterTotal,
 } from '../data/loader'
 import type { StageCategory, StageSubChapter } from '../data/types'
-import { THREAT_CHECKPOINTS } from '../lib/optimizer'
+import { THREAT_CHECKPOINTS } from '../lib/threats'
 import { useUserStages } from '../hooks/useUserStages'
 import { useUserCats } from '../hooks/useUserCats'
-import LoadoutPanel from '../components/LoadoutPanel'
+import StageDetails, { loadStagePanel, prepareStage } from '../components/StageDetails'
 import { Biohazard, Check, ChevronDown, Close, Crown } from '../components/icons'
 import {
   Badge,
@@ -34,7 +33,7 @@ export default function Stages() {
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [detail, setDetail] = useState<{ sub: StageSubChapter; categoryName: string } | null>(null)
 
-  const ownedCats = useMemo(() => cats.filter((c) => rows.get(c.id)?.owned), [rows])
+  useEffect(() => void loadStagePanel().catch(() => {}), [])
 
   // Discontinued sub-chapters are still listed (crossed out) but can't be
   // cleared any more, so they sit outside the total.
@@ -160,10 +159,10 @@ export default function Stages() {
       </Footnote>
 
       {detail && (
-        <LoadoutPanel
+        <StageDetails
           sub={detail.sub}
           categoryName={detail.categoryName}
-          ownedCats={ownedCats}
+          rows={rows}
           onClose={() => setDetail(null)}
         />
       )}
@@ -176,24 +175,19 @@ export default function Stages() {
  * decoration; it's the most valuable control on the row, so it now looks like a
  * button and clears the 44px touch target with its padding.
  */
-function LoadoutButton({ onClick, name }: { onClick: () => void; name: string }) {
+function LoadoutButton({ onClick, sub }: { onClick: () => void; sub: StageSubChapter }) {
   return (
     <button
       onClick={onClick}
-      title={`Stage-by-stage enemies and strategy for ${name}`}
+      onPointerEnter={() => prepareStage(sub.id)}
+      onPointerDown={() => prepareStage(sub.id)}
+      title={`Stage-by-stage enemies and strategy for ${sub.name}`}
       className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-accent hover:ring-1 hover:ring-inset hover:ring-accent/40 touch:-my-1.5 touch:px-2.5 touch:py-2.5"
     >
       Stages
     </button>
   )
 }
-
-/**
- * The per-stage panel needs an entry in stageEnemies.json; sub-chapters newer
- * than that data (Zombie Outbreaks, Aku Realms, Filibuster, the freshest Zero
- * Legends) have none, so the button is hidden rather than opening an empty panel.
- */
-const hasStageData = (id: string) => Boolean(stageEnemyInfo(id))
 
 type DisplayGroup = { key: string; name: string; subs: StageSubChapter[] }
 
@@ -304,9 +298,9 @@ function RetiredRow({
         <span className="relative shrink-0 rounded-md bg-zinc-900 px-1.5 py-0.5 text-[11px] font-medium text-zinc-400 ring-1 ring-inset ring-zinc-700">
           Discontinued
         </span>
-        {hasStageData(s.id) && (
+        {hasStageDetails(s.id) && (
           <span className="relative">
-            <LoadoutButton onClick={() => onShowLoadout(s, categoryName)} name={s.name} />
+            <LoadoutButton onClick={() => onShowLoadout(s, categoryName)} sub={s} />
           </span>
         )}
       </div>
@@ -383,8 +377,8 @@ function SubChapterGrid({
                 {s.name}
               </span>
             </button>
-            {hasStageData(s.id) && (
-              <LoadoutButton onClick={() => onShowLoadout(s, categoryName)} name={s.name} />
+            {hasStageDetails(s.id) && (
+              <LoadoutButton onClick={() => onShowLoadout(s, categoryName)} sub={s} />
             )}
           </div>
         )
@@ -598,8 +592,8 @@ function CategorySection({
                     >
                       {s.name}
                     </span>
-                    {hasStageData(s.id) && (
-                      <LoadoutButton onClick={() => onShowLoadout(s, active.name)} name={s.name} />
+                    {hasStageDetails(s.id) && (
+                      <LoadoutButton onClick={() => onShowLoadout(s, active.name)} sub={s} />
                     )}
                     {/* 28px crowns 2px apart are easy to over/undershoot by a
                         finger, so touch gets 32px and a wider gap. */}

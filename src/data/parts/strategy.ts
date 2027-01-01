@@ -28,7 +28,7 @@ export async function loadStrategy(subChapterId: string): Promise<StrategyFile |
     strategyCache.set(subChapterId, file)
     return file
   } catch {
-    strategyCache.set(subChapterId, null)
+    // Not remembered: opening it again may work.
     return null
   }
 }

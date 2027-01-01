@@ -8,6 +8,7 @@ import {
   type ComboStatus,
   type ComboTier,
 } from '../lib/combos'
+import Growing from '../components/Growing'
 import { useUserCats } from '../hooks/useUserCats'
 import ComboCard from '../components/ComboCard'
 import {
@@ -38,6 +39,15 @@ const FILTER_OPTIONS = [
 /** Tier sections, best first. */
 const TIER_ORDER: ComboTier[] = [1, 2, 3, 4]
 
+/**
+ * Every combo, most useful first, then by name. The order never changes, so it is
+ * worked out once. The sorts below are stable: they only need to compare what
+ * differs between players.
+ */
+const combosByUse = combos
+  .map((combo) => ({ combo, rank: comboRank(combo), tier: comboTier(combo) }))
+  .sort((a, b) => b.rank - a.rank || a.combo.name.localeCompare(b.combo.name))
+
 // ~5 rows at the 3-column layout, so each tier reads as a preview.
 const SECTION_PREVIEW = 15
 
@@ -60,7 +70,15 @@ export default function Combos() {
   // so the per-tier preview still applies there.
   const filtersActive = query.trim() !== '' || filter !== 'all'
 
-  const statuses = useMemo(() => combos.map((c) => comboStatus(c, (id) => rows.get(id))), [rows])
+  const statuses = useMemo(
+    () =>
+      combosByUse.map(({ combo, rank, tier }) => ({
+        ...comboStatus(combo, (id) => rows.get(id)),
+        rank,
+        tier,
+      })),
+    [rows],
+  )
 
   const formableCount = useMemo(() => statuses.filter((s) => s.formable).length, [statuses])
   const almostCount = useMemo(
@@ -74,12 +92,7 @@ export default function Combos() {
     () =>
       statuses
         .filter((s) => !s.formable && s.missingCount <= 2)
-        .sort(
-          (a, b) =>
-            comboRank(b.combo) - comboRank(a.combo) ||
-            a.missingCount - b.missingCount ||
-            a.combo.name.localeCompare(b.combo.name),
-        )
+        .sort((a, b) => b.rank - a.rank || a.missingCount - b.missingCount)
         .slice(0, 8),
     [statuses],
   )
@@ -91,7 +104,7 @@ export default function Combos() {
         .filter((s) => {
           if (filter === 'formable' && !s.formable) return false
           if (filter === 'almost' && (s.formable || s.missingCount > 2)) return false
-          if (hideSituational && comboTier(s.combo) > 2) return false
+          if (hideSituational && s.tier > 2) return false
           if (
             q &&
             !s.combo.name.toLowerCase().includes(q) &&
@@ -101,12 +114,7 @@ export default function Combos() {
           return true
         })
         // Lead with the most useful combos; formable ones first within a tier.
-        .sort(
-          (a, b) =>
-            comboRank(b.combo) - comboRank(a.combo) ||
-            Number(b.formable) - Number(a.formable) ||
-            a.combo.name.localeCompare(b.combo.name),
-        )
+        .sort((a, b) => b.rank - a.rank || Number(b.formable) - Number(a.formable))
     )
   }, [statuses, filter, query, hideSituational])
 
@@ -201,8 +209,9 @@ export default function Combos() {
         <EmptyState>No combos match these filters.</EmptyState>
       ) : (
         <div className="space-y-10">
-          {TIER_ORDER.map((tier) => {
-            const section = visible.filter((s) => comboTier(s.combo) === tier)
+          <Growing items={TIER_ORDER} first={1} itemKey={(tier) => tier}>
+            {(tier) => {
+            const section = visible.filter((s) => s.tier === tier)
             if (section.length === 0) return null
             const meta = TIER_META[tier]
             const hiddenCount = Math.max(0, section.length - SECTION_PREVIEW)
@@ -219,9 +228,13 @@ export default function Combos() {
                   <div className="h-px flex-1 bg-white/5" />
                 </div>
                 <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
-                  {(showAll ? section : section.slice(0, SECTION_PREVIEW)).map((s) => (
-                    <ComboCard key={s.combo.name} status={s} />
-                  ))}
+                  <Growing
+                    items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
+                    first={6}
+                    itemKey={(s) => s.combo.name}
+                  >
+                    {(s) => <ComboCard status={s} />}
+                  </Growing>
                 </div>
                 {!filtersActive && hiddenCount > 0 && (
                   <ShowMoreButton
@@ -232,7 +245,8 @@ export default function Combos() {
                 )}
               </section>
             )
-          })}
+          }}
+          </Growing>
         </div>
       )}
 

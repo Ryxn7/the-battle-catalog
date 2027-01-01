@@ -11,6 +11,7 @@ import {
   wikiFileUrl,
 } from '../data/loader'
 import type { CatData, MaterialData, RecipeItem } from '../data/types'
+import Growing from '../components/Growing'
 import { useUserCats } from '../hooks/useUserCats'
 import { useUserMaterials } from '../hooks/useUserMaterials'
 import { Minus, Plus } from '../components/icons'
@@ -224,11 +225,12 @@ export default function Materials() {
                   <div key={label}>
                     <SubHeading meta={group.length}>{label}</SubHeading>
                     <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                      {group.map((p) => {
+                      <Growing items={group} first={4} itemKey={(p) => p.cat.id}>
+                      {(p) => {
                         const items = resolveRecipe(p.recipe)
                         const ready = items.every((it) => it.short === 0)
                         return (
-                          <Panel key={p.cat.id} padded={false} className="p-3">
+                          <Panel padded={false} className="p-3">
                             <div className="mb-2 flex items-center gap-2.5">
                               <CatThumb
                                 src={catIconUrl(p.cat.forms[p.formIdx].icon, 96)}
@@ -266,7 +268,8 @@ export default function Materials() {
                             </div>
                           </Panel>
                         )
-                      })}
+                      }}
+                      </Growing>
                     </div>
                   </div>
                 )
@@ -280,21 +283,23 @@ export default function Materials() {
         <SectionHeading id="inventory" meta={`${materials.length} items`}>
           Your stock
         </SectionHeading>
-        {groups.map(({ group, items }) => (
-          <div key={group}>
-            <SubHeading meta={items.length}>{group}</SubHeading>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((m) => (
-                <MaterialRow
-                  key={m.id}
-                  material={m}
-                  qty={getQuantity(m.id)}
-                  setQuantity={setQuantity}
-                />
-              ))}
+        <Growing items={groups} first={1} itemKey={({ group }) => group}>
+          {({ group, items }) => (
+            <div>
+              <SubHeading meta={items.length}>{group}</SubHeading>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((m) => (
+                  <MaterialRow
+                    key={m.id}
+                    material={m}
+                    qty={getQuantity(m.id)}
+                    setQuantity={setQuantity}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          )}
+        </Growing>
       </section>
 
       <Footnote>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   catById,
   catIconUrl,
+  cats,
   enemyById,
   enemyIconUrl,
   loadStrategy,
@@ -11,6 +12,7 @@ import {
 } from '../data/loader'
 import { wikiCdnUrl } from '../lib/wikiCdn'
 import { recommendForLevel } from '../lib/loadout'
+import type { UserCat } from '../hooks/useUserCats'
 import type { CatData, StageSubChapter, StrategyFile, StrategyUnit } from '../data/types'
 import { Badge, Disclosure, Row, SectionHeading } from './ui'
 import { Close, ExternalLink } from './icons'
@@ -182,15 +184,18 @@ function UnitRow({ unit, owned, rank }: { unit: StrategyUnit; owned: boolean; ra
   )
 }
 
+/** Starts the download that opening this sub-chapter will need. */
+export const prepareStrategy = (subChapterId: string) => void loadStrategy(subChapterId)
+
 export default function LoadoutPanel({
   sub,
   categoryName,
-  ownedCats,
+  rows,
   onClose,
 }: {
   sub: StageSubChapter
   categoryName: string
-  ownedCats: CatData[]
+  rows: ReadonlyMap<number, UserCat>
   onClose: () => void
 }) {
   const levels = useMemo(() => stageEnemyInfo(sub.id)?.levels ?? [], [sub.id])
@@ -198,6 +203,7 @@ export default function LoadoutPanel({
   const [strategy, setStrategy] = useState<StrategyFile | null>(null)
   const [loading, setLoading] = useState(true)
 
+  const ownedCats = useMemo(() => cats.filter((c) => rows.get(c.id)?.owned), [rows])
   const ownedIds = useMemo(() => new Set(ownedCats.map((c) => c.id)), [ownedCats])
 
   useEffect(() => {

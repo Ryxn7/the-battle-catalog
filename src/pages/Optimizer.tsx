@@ -23,6 +23,7 @@ import {
 import { useUserCats } from '../hooks/useUserCats'
 import { useUserTalents } from '../hooks/useUserTalents'
 import { useUserStages } from '../hooks/useUserStages'
+import Growing from '../components/Growing'
 import NpCalculator from '../components/NpCalculator'
 import {
   Badge,
@@ -442,13 +443,13 @@ export default function Optimizer() {
         ) : (
           <>
             <div className="space-y-1.5">
-              {(showAllQueue ? queue : queue.slice(0, QUEUE_PREVIEW)).map((item, i) => (
-                <QueueRow
-                  key={`${item.catId}-${item.isUltra}-${item.talent.id}`}
-                  item={item}
-                  rank={i + 1}
-                />
-              ))}
+              <Growing
+                items={showAllQueue ? queue : queue.slice(0, QUEUE_PREVIEW)}
+                first={QUEUE_PREVIEW}
+                itemKey={(item) => `${item.catId}-${item.isUltra}-${item.talent.id}`}
+              >
+                {(item, i) => <QueueRow item={item} rank={i + 1} />}
+              </Growing>
             </div>
             {queue.length > QUEUE_PREVIEW && (
               <ShowMoreButton
@@ -478,9 +479,14 @@ export default function Optimizer() {
             Ultra Talent, against the NP it costs.
           </p>
           <div className="space-y-1.5">
-            {(showAllUltra ? ultraQueue : ultraQueue.slice(0, QUEUE_PREVIEW)).map((p, i) => (
-              <UltraRow key={p.cat.id} plan={p} rank={i + 1} />
-            ))}
+            <Growing
+              items={showAllUltra ? ultraQueue : ultraQueue.slice(0, QUEUE_PREVIEW)}
+              first={1}
+              step={QUEUE_PREVIEW}
+              itemKey={(p) => p.cat.id}
+            >
+              {(p, i) => <UltraRow plan={p} rank={i + 1} />}
+            </Growing>
           </div>
           {ultraQueue.length > QUEUE_PREVIEW && (
             <ShowMoreButton
@@ -509,9 +515,14 @@ export default function Optimizer() {
             nothing about which is worth the NP.
           </p>
           <div className="space-y-1.5">
-            {(showAllUnranked ? unranked : unranked.slice(0, QUEUE_PREVIEW)).map((p) => (
-              <UnrankedRow key={p.cat.id} plan={p} />
-            ))}
+            <Growing
+              items={showAllUnranked ? unranked : unranked.slice(0, QUEUE_PREVIEW)}
+              first={1}
+              step={QUEUE_PREVIEW}
+              itemKey={(p) => p.cat.id}
+            >
+              {(p) => <UnrankedRow plan={p} />}
+            </Growing>
           </div>
           {unranked.length > QUEUE_PREVIEW && (
             <ShowMoreButton
@@ -547,9 +558,9 @@ export default function Optimizer() {
           </SectionHeading>
           {showBuilds && (
             <div className="reveal grid grid-cols-1 gap-3 md:grid-cols-2">
-              {planCats.map((c) => (
-                <CatPlanCard key={c.id} catId={c.id} getLevel={getLevel} clearedStages={cleared} />
-              ))}
+              <Growing items={planCats} first={6} itemKey={(c) => c.id}>
+                {(c) => <CatPlanCard catId={c.id} getLevel={getLevel} clearedStages={cleared} />}
+              </Growing>
             </div>
           )}
         </section>

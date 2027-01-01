@@ -15,6 +15,7 @@ import { useUserCats } from '../hooks/useUserCats'
 import { useUserTalents } from '../hooks/useUserTalents'
 import CatCard from '../components/CatCard'
 import TraitFilter from '../components/TraitFilter'
+import Growing from '../components/Growing'
 import { previewPools } from '../components/ShowMore'
 import {
   Chip,
@@ -344,7 +345,8 @@ export default function Collection() {
         <EmptyState>No cats match these filters.</EmptyState>
       ) : (
         <div className="space-y-10">
-          {RARITY_ORDER.map((r) => {
+          <Growing items={RARITY_ORDER} first={2} step={1} itemKey={(r) => r}>
+            {(r) => {
             const section = visible.filter((cat) => cat.rarity === r)
             if (section.length === 0) return null
             const ownedHere = section.filter((cat) => rows.get(cat.id)?.owned).length
@@ -397,16 +399,24 @@ export default function Collection() {
                 {isPooled ? (
                   // Ubers/Legends get a second layer: grouped by gacha pool.
                   <div className="space-y-6">
-                    {(showAll ? groups! : previewGroups!).map((g) => (
-                      <div key={g.pool}>
+                    <Growing items={showAll ? groups! : previewGroups!} first={2} itemKey={(g) => g.pool}>
+                    {(g) => (
+                      <div>
                         <SubHeading meta={g.cats.length}>{g.pool}</SubHeading>
                         <div className={grid}>{g.cats.map(renderCard)}</div>
                       </div>
-                    ))}
+                    )}
+                    </Growing>
                   </div>
                 ) : (
                   <div className={grid}>
-                    {(showAll ? section : section.slice(0, SECTION_PREVIEW)).map(renderCard)}
+                    <Growing
+                      items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
+                      first={12}
+                      itemKey={(cat) => cat.id}
+                    >
+                      {renderCard}
+                    </Growing>
                   </div>
                 )}
                 {/* Filtering already narrows the list, so the cap only applies to
@@ -420,7 +430,8 @@ export default function Collection() {
                 )}
               </section>
             )
-          })}
+          }}
+          </Growing>
         </div>
       )}
 
