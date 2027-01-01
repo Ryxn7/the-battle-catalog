@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
 import { signInWithProvider, signOut, useAuth } from '../lib/auth'
+import { useTour } from '../lib/tour'
 import { ArrowRight, Close, Menu, Paw } from './icons'
 import DemoNotice from './DemoNotice'
 import NightSides from './NightSides'
@@ -16,6 +17,7 @@ import UnsavedNotice from './UnsavedNotice'
  * ten tabs and rendered for none of them.
  */
 function TabSheet({ onClose }: { onClose: () => void }) {
+  const { startTour } = useTour()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
@@ -83,6 +85,15 @@ function TabSheet({ onClose }: { onClose: () => void }) {
               </ul>
             </div>
           ))}
+          <button
+            onClick={() => {
+              onClose()
+              startTour('welcome')
+            }}
+            className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-zinc-100 ring-1 ring-inset ring-white/10 transition hover:bg-white/[0.04]"
+          >
+            Take the tour
+          </button>
         </div>
       </div>
     </div>
@@ -115,7 +126,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       {/* Experimental: a night scene and a playful cat in the side gutters of
           wide screens. Decorative only; see NightSides.tsx. */}
       <NightSides />
-      <header className="pad-safe-top sticky top-0 z-40 border-b border-white/[0.055] bg-zinc-950/90 backdrop-blur-md">
+      <header
+        data-site-header
+        className="pad-safe-top sticky top-0 z-40 border-b border-white/[0.055] bg-zinc-950/90 backdrop-blur-md"
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
             to="/"
@@ -189,6 +203,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
           <button
             onClick={() => setSheetOpen(true)}
+            data-tour="all-tabs"
             aria-label="Show all tabs"
             title="All tabs"
             className="my-1 shrink-0 rounded-lg p-1.5 text-zinc-500 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:my-0 touch:p-2.5"

@@ -8,6 +8,7 @@ import SignIn from './pages/SignIn'
 import Placeholder from './pages/Placeholder'
 import { PAGE_PATHS, PageSlot, prefetchPages } from './lib/pages'
 import { TABS } from './lib/tabs'
+import { TourProvider } from './lib/tour'
 
 const built = new Set(PAGE_PATHS)
 
@@ -30,16 +31,18 @@ export default function App() {
   if (!inside) return <SignIn />
 
   return (
-    <Layout>
-      <Routes>
-        {PAGE_PATHS.map((path) => (
-          <Route key={path} path={path} element={<PageSlot key={path} path={path} />} />
-        ))}
-        {TABS.filter((tab) => !built.has(tab.path)).map((tab) => (
-          <Route key={tab.path} path={tab.path} element={<Placeholder tab={tab} />} />
-        ))}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Layout>
+    <TourProvider>
+      <Layout>
+        <Routes>
+          {PAGE_PATHS.map((path) => (
+            <Route key={path} path={path} element={<PageSlot key={path} path={path} />} />
+          ))}
+          {TABS.filter((tab) => !built.has(tab.path)).map((tab) => (
+            <Route key={tab.path} path={tab.path} element={<Placeholder tab={tab} />} />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Layout>
+    </TourProvider>
   )
 }

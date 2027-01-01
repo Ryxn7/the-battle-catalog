@@ -424,7 +424,7 @@ export default function SeedTracker() {
       {/* Controls. The seed and the banner are what you actually change; the
           two what-if switches sit under them at label weight rather than
           competing in one undifferentiated row of five controls. */}
-      <Panel>
+      <Panel tour="seed">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-500">

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
   catById,
@@ -23,6 +23,7 @@ import { useUserTalents } from '../hooks/useUserTalents'
 import { useUserStages } from '../hooks/useUserStages'
 import { useUserMaterials } from '../hooks/useUserMaterials'
 import { useAuth } from '../lib/auth'
+import { useTour } from '../lib/tour'
 import type { CatData } from '../data/types'
 import { ArrowRight } from '../components/icons'
 import PatchNotes from '../components/PatchNotes'
@@ -42,7 +43,7 @@ import {
 
 /**
  * One of the three "what should I do next" cards. These are the page's actual
- * job, the stat tiles above them are context, and the rarity breakdown below is
+ * job, the stat tiles are context, and the rarity breakdown below is
  * reference, so they get the widest measure and the strongest heading.
  */
 function ActionCard({
@@ -77,8 +78,9 @@ function ActionCard({
 }
 
 export default function Dashboard() {
-  const { session } = useAuth()
-  const { rows, loading: catsLoading } = useUserCats()
+  const { session, demo } = useAuth()
+  const { offerTour } = useTour()
+  const { rows, loading: catsLoading, loadError: catsError } = useUserCats()
   const { getLevel, loading: talentsLoading } = useUserTalents()
   const { cleared, loading: stagesLoading } = useUserStages()
   const { getQuantity, loading: matsLoading } = useUserMaterials()
@@ -177,7 +179,15 @@ export default function Dashboard() {
     return { ready, short: short.slice(0, 3) }
   }, [ownedCats, rows, getQuantity])
 
-  if (catsLoading || talentsLoading || stagesLoading || matsLoading) {
+  // Once per browser, for people who are new here: demo visitors, and accounts
+  // with no cats yet. A failed load also looks empty, so that doesn't count.
+  const loading = catsLoading || talentsLoading || stagesLoading || matsLoading
+  const isNew = !loading && !catsError && (demo || ownedCats.length === 0)
+  useEffect(() => {
+    if (isNew) offerTour('welcome')
+  }, [isNew, offerTour])
+
+  if (loading) {
     return <LoadingState>Loading your dashboard&hellip;</LoadingState>
   }
 
@@ -194,52 +204,10 @@ export default function Dashboard() {
         }
       />
 
-      {/* What changed on the site this patch. Opens for a patch you haven't
-          seen, folds to one line once hidden. */}
-      <PatchNotes />
-
-      {/* Context: where you stand, four numbers. */}
-      <section aria-label="Progress at a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat
-          label="Collection"
-          value={`${Math.round((collection.owned / collection.total) * 100)}%`}
-          meta={`${collection.owned} of ${collection.total} cats`}
-          pct={(collection.owned / collection.total) * 100}
-          to="/collection"
-        />
-        <Stat
-          label="Talents"
-          value={`${Math.round(talents.pct)}%`}
-          meta={
-            talents.max > 0
-              ? `${talents.current} of ${talents.max} levels · ${talents.catsWith} cats`
-              : 'No talented cats owned'
-          }
-          pct={talents.pct}
-          color="var(--color-fuchsia-500)"
-          to="/talents"
-        />
-        <Stat
-          label="Stages"
-          value={`${Math.round((stages.done / stages.total) * 100)}%`}
-          meta={`${stages.done} of ${stages.total} sub-chapters`}
-          pct={(stages.done / stages.total) * 100}
-          color="var(--color-emerald-500)"
-          to="/stages"
-        />
-        <Stat
-          label="Combos"
-          value={`${comboInfo.formable}`}
-          meta={`of ${comboInfo.total} formable now`}
-          pct={(comboInfo.formable / comboInfo.total) * 100}
-          color="var(--color-amber-500)"
-          to="/combos"
-        />
-      </section>
-
-      {/* The decisions. Leads the page below the numbers, because this is the
-          only part that answers "so what do I do". */}
-      <section aria-labelledby="do-next">
+      {/* The decisions. Leads the page, because this is the only part that
+          answers "so what do I do". Under the patch notes it sat a screen and a
+          half down. */}
+      <section aria-labelledby="do-next" data-tour="do-next">
         <SectionHeading id="do-next" meta="three decisions your data already answers">
           Do this next
         </SectionHeading>
@@ -388,6 +356,49 @@ export default function Dashboard() {
             )}
           </ActionCard>
         </div>
+      </section>
+
+      {/* What changed on the site this patch. Opens for a patch you haven't
+          seen, folds to one line once hidden. */}
+      <PatchNotes />
+
+      {/* Context: where you stand, four numbers. */}
+      <section aria-label="Progress at a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat
+          label="Collection"
+          value={`${Math.round((collection.owned / collection.total) * 100)}%`}
+          meta={`${collection.owned} of ${collection.total} cats`}
+          pct={(collection.owned / collection.total) * 100}
+          to="/collection"
+        />
+        <Stat
+          label="Talents"
+          value={`${Math.round(talents.pct)}%`}
+          meta={
+            talents.max > 0
+              ? `${talents.current} of ${talents.max} levels · ${talents.catsWith} cats`
+              : 'No talented cats owned'
+          }
+          pct={talents.pct}
+          color="var(--color-fuchsia-500)"
+          to="/talents"
+        />
+        <Stat
+          label="Stages"
+          value={`${Math.round((stages.done / stages.total) * 100)}%`}
+          meta={`${stages.done} of ${stages.total} sub-chapters`}
+          pct={(stages.done / stages.total) * 100}
+          color="var(--color-emerald-500)"
+          to="/stages"
+        />
+        <Stat
+          label="Combos"
+          value={`${comboInfo.formable}`}
+          meta={`of ${comboInfo.total} formable now`}
+          pct={(comboInfo.formable / comboInfo.total) * 100}
+          color="var(--color-amber-500)"
+          to="/combos"
+        />
       </section>
 
       {/* Reference: the shape of the collection, once you want detail. */}
