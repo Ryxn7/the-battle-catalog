@@ -13,6 +13,7 @@ const key = (catId: number, talentId: number) => `${catId}:${talentId}`
 
 const table: SyncedTable<string, UserTalent> = {
   label: 'talents',
+  copyAs: 'talents',
   load: async () => {
     // The game has more talents than fit in one page of results.
     const res = await loadAll<UserTalent>((from, to) =>

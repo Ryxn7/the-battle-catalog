@@ -62,6 +62,11 @@ export const PATCH_NOTES: PatchNote[] = [
           'You can use Discord as well as Google. If both use the same verified email, they open the same account and the same collection.',
       },
       {
+        title: 'Your last visit opens first',
+        detail:
+          'Coming back shows your collection, talents, stages and materials as you last saw them on that device, then updates to anything newer. Signing out deletes that copy.',
+      },
+      {
         title: 'Fixes across the site',
         detail:
           'Tabs open at the top again, number boxes keep what you type, and a page says so when your saved data didn’t load. In 118 stages, an enemy that comes at several strengths now shows them all.',

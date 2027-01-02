@@ -492,6 +492,7 @@ describe('switching accounts', () => {
     const { result, rerender } = renderHook((await hooks()).useUserCats)
     await later(10)
     ctx.session = userB
+    server.signedInAs = 'user-b'
     rerender()
     await later(10)
     expect(answers).toHaveLength(2)
@@ -504,6 +505,7 @@ describe('switching accounts', () => {
   it('forgets rows on sign-out but keeps unsaved edits for that account', async () => {
     const { useUserCats } = await hooks()
     const { keepRowsOf } = await import('../lib/tableStore')
+    const { keepCopiesOf } = await import('../lib/deviceCopy')
     const first = renderHook(useUserCats)
     await later(60_000)
     server.fail = failWrites
@@ -511,6 +513,7 @@ describe('switching accounts', () => {
     first.unmount()
     server.signedInAs = null
     keepRowsOf(undefined)
+    keepCopiesOf(undefined)
     await later(5_000)
     server.signedInAs = USER_ID
     server.fail = () => null
@@ -519,6 +522,219 @@ describe('switching accounts', () => {
     await later(120_000)
     expect(result.current.rows.get(7)?.level).toBe(51)
     expect(server.row('user_cats', { cat_id: 7 })).toMatchObject({ level: 51, form: 2 })
+  })
+})
+
+describe.each(cases.filter((c) => c.name !== 'resources' && c.name !== 'seed'))(
+  '$name on a return visit',
+  ({ table, seed, edit, use, saved }) => {
+    /** Visits once, then opens the site again in the same browser. */
+    const comeBackLater = async () => {
+      server.tables[table] = seed.map((r) => ({ ...r }))
+      renderHook((await use()) as () => any)
+      await later(2_000)
+      cleanup()
+      vi.resetModules()
+      return (await use()) as () => any
+    }
+    const holdLoads = () => {
+      let open = () => {}
+      server.gate = (m) => (m === 'GET' ? new Promise<void>((r) => (open = r)) : Promise.resolve())
+      return () => open()
+    }
+
+    it('shows the last visit at once, then what changed since', async () => {
+      const useTable = await comeBackLater()
+      const answer = holdLoads()
+      const { result } = renderHook(useTable)
+      expect(result.current.loading).toBe(false)
+      server.tables[table] = [saved]
+      answer()
+      await later(1_000)
+      // Showing newer rows is not an edit, so nothing may be sent back.
+      expect(server.writes(table)).toEqual([])
+    })
+
+    it('saves an edit made before the newer rows arrive', async () => {
+      const useTable = await comeBackLater()
+      const answer = holdLoads()
+      const { result } = renderHook(useTable)
+      await later(10)
+      act(() => edit(result.current))
+      await later(5_000)
+      expect(server.writes(table)).toEqual([])
+      answer()
+      await later(1_000)
+      expect(server.tables[table]).toEqual([saved])
+    })
+
+    it('never lets an edit of an old copy replace what another device saved', async () => {
+      const useTable = await comeBackLater()
+      // The same value, changed on the phone since.
+      const column = Object.keys(saved).find((k) => (saved as any)[k] !== (seed[0] as any)[k])!
+      const newer = { ...seed[0], [column]: 2 }
+      server.tables[table] = [{ ...newer }]
+      const answer = holdLoads()
+      const { result } = renderHook(useTable)
+      await later(10)
+      act(() => edit(result.current))
+      answer()
+      await later(5_000)
+      expect(server.tables[table]).toEqual([newer])
+      expect(server.writes(table)).toEqual([])
+    })
+  },
+)
+
+describe('the copy kept in the browser', () => {
+  const copies = () => Object.keys(localStorage).filter((k) => k.startsWith('saved-copy:'))
+  const reopen = () => {
+    cleanup()
+    vi.resetModules()
+  }
+  const openCats = async () => renderHook((await hooks()).useUserCats)
+  const level = (r: Awaited<ReturnType<typeof openCats>>) => r.result.current.rows.get(7)?.level
+
+  beforeEach(() => {
+    server.tables.user_cats = [{ ...TAMA }]
+  })
+
+  it('is there after a visit too short to have written it yet', async () => {
+    await openCats()
+    await later(100)
+    expect(copies()).toEqual([])
+    window.dispatchEvent(new Event('pagehide'))
+    expect(copies()).toHaveLength(1)
+  })
+
+  it('takes up newer rows', async () => {
+    await openCats()
+    await later(2_000)
+    reopen()
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    const second = await openCats()
+    expect(level(second)).toBe(50)
+    await later(2_000)
+    expect(level(second)).toBe(60)
+    reopen()
+    expect(level(await openCats())).toBe(60)
+  })
+
+  it('has an edit once it is saved, and not before', async () => {
+    const first = await openCats()
+    await later(2_000)
+    server.fail = failWrites
+    act(() => first.result.current.update(7, { level: 51 }))
+    await later(2_500)
+    expect(localStorage.getItem(copies()[0])).not.toContain('51')
+    server.fail = () => null
+    await later(120_000)
+    expect(localStorage.getItem(copies()[0])).toContain('51')
+  })
+
+  it('keeps an edit to one field when another device changed a different one', async () => {
+    await openCats()
+    await later(2_000)
+    reopen()
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    const { result } = await openCats()
+    act(() => result.current.update(7, { form: 3 }))
+    await later(2_500)
+    expect(server.tables.user_cats).toEqual([{ ...TAMA, level: 60, form: 3 }])
+  })
+
+  it('can clear a stage again that was unticked and ticked before', async () => {
+    const open = async () => renderHook((await hooks()).useUserStages)
+    server.tables.user_stage_progress = [{ user_id: USER_ID, stage_id: 's1', cleared: true, stars: 1 }]
+    const first = await open()
+    await later(2_000)
+    act(() => first.result.current.setStars('s1', 0))
+    await later(2_500)
+    reopen()
+    const second = await open()
+    act(() => second.result.current.setStars('s1', 2))
+    await later(2_500)
+    expect(server.row('user_stage_progress', { stage_id: 's1' })?.stars).toBe(2)
+  })
+
+  it('stays on screen when the server cannot be reached, takes no edits, and recovers by itself', async () => {
+    await openCats()
+    await later(2_000)
+    reopen()
+    server.fail = failLoads
+    const second = await openCats()
+    const { copyProblem } = await import('../lib/tableStore')
+    expect(copyProblem()).toBeNull()
+    await later(12_000)
+    expect(second.result.current).toMatchObject({ loading: false, loadError: null })
+    expect(level(second)).toBe(50)
+    expect(copyProblem()).toContain('server down')
+    act(() => second.result.current.update(7, { level: 51 }))
+    expect(level(second)).toBe(50)
+    server.fail = () => null
+    server.row('user_cats', { cat_id: 7 })!.level = 60
+    await later(60_000)
+    expect(level(second)).toBe(60)
+    expect(copyProblem()).toBeNull()
+  })
+
+  it('is not replaced by the empty answer a lapsed sign-in gets', async () => {
+    await openCats()
+    await later(2_000)
+    reopen()
+    server.signedInAs = null
+    server.tables.user_cats = []
+    const second = await openCats()
+    await later(5_000)
+    expect(level(second)).toBe(50)
+    reopen()
+    expect(level(await openCats())).toBe(50)
+  })
+
+  it('is never shown to another account', async () => {
+    await openCats()
+    await later(2_000)
+    reopen()
+    ctx.session = { user: { id: 'user-b' } }
+    const { result } = await openCats()
+    expect(result.current.loading).toBe(true)
+    expect(result.current.rows.size).toBe(0)
+  })
+
+  it('is not written by a load that ends after signing out', async () => {
+    let open = () => {}
+    server.gate = () => new Promise<void>((r) => (open = r))
+    await openCats()
+    await later(10)
+    const { keepRowsOf } = await import('../lib/tableStore')
+    keepRowsOf(undefined)
+    open()
+    await later(2_000)
+    expect(copies()).toEqual([])
+  })
+
+  it('is ignored when damaged, and not needed when storage is full', async () => {
+    await openCats()
+    await later(2_000)
+    localStorage.setItem(copies()[0], '{"rows":7')
+    reopen()
+    const full = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('full')
+    })
+    const second = await openCats()
+    expect(second.result.current.loading).toBe(true)
+    await later(2_000)
+    expect(level(second)).toBe(50)
+    full.mockRestore()
+  })
+
+  it('does not take an account without cats for a new one', async () => {
+    server.tables.user_cats = []
+    await openCats()
+    await later(2_000)
+    reopen()
+    // Otherwise the welcome tour would greet someone who added cats elsewhere.
+    expect((await openCats()).result.current.loading).toBe(true)
   })
 })
 
