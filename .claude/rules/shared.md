@@ -58,6 +58,7 @@ A mistake here can wipe what a player has entered by hand.
 - Supabase returns at most 1000 rows without saying it left some out. Use `loadAll` for any table that can grow.
 - The sample account must never contact the database. Its rows come from `src/data/sampleAccount.json`, and its edits stay in memory.
 - Ids for cats, talents, materials and stages are stored in players' rows. An existing id must never change meaning.
+- A player's rows are never readable by others. Sharing and friends go through database functions (`0007`, `0010`) that return only the typed name and the owned cats. Extend those instead of widening a table's policies.
 
 To add a player table:
 

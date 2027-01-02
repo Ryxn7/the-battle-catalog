@@ -9,21 +9,22 @@
  * before initialization". Data that both a parent and its child need belongs to
  * neither of them.
  *
- * Nav groups: ten equal-weight tabs in one strip gave the eye nothing to hold on
- * to, you had to read all ten labels to find one. They fall naturally into
- * three jobs plus the landing view, so the strip is divided by those instead,
+ * Nav groups: equal-weight tabs in one strip gave the eye nothing to hold on
+ * to, you had to read every label to find one. They fall naturally into
+ * a few jobs plus the landing view, so the strip is divided by those instead,
  * and the grouping carries into the mobile tab sheet where it also gets a label.
  */
-export type TabGroup = 'overview' | 'roster' | 'battle' | 'gacha'
+export type TabGroup = 'overview' | 'roster' | 'battle' | 'gacha' | 'others'
 
 export const GROUP_LABEL: Record<TabGroup, string> = {
   overview: 'Overview',
   roster: 'Your roster',
   battle: 'Battle',
   gacha: 'Gacha',
+  others: 'Other players',
 }
 
-export const GROUP_ORDER: TabGroup[] = ['overview', 'roster', 'battle', 'gacha']
+export const GROUP_ORDER: TabGroup[] = ['overview', 'roster', 'battle', 'gacha', 'others']
 
 export interface Tab {
   path: string
@@ -106,6 +107,12 @@ export const TABS: Tab[] = [
     group: 'gacha',
     blurb:
       'The community uber and legend tier list, mapped to your collection, so you can see which top-tier cats you own and which you’re still missing, in base and Ultra-ceiling views.',
+  },
+  {
+    path: '/friends',
+    label: 'Friends',
+    group: 'others',
+    blurb: 'Add other players with a friend code and look through each other’s collections.',
   },
 ]
 

@@ -1,3 +1,4 @@
+import type { Friend } from './friends'
 import type { SeedPosition } from './seedState'
 
 /**
@@ -22,6 +23,7 @@ export interface SampleAccount {
     legend_tickets: number
   }
   seed: SeedPosition
+  friends: (Friend & { id: string })[]
 }
 
 /** Its own download, so nobody pays for it outside the demo. */
