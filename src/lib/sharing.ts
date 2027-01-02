@@ -11,11 +11,13 @@ export const SAMPLE_CODE = 'sample'
 export const shareUrl = (code: string) => `${window.location.origin}/c/${code}`
 
 // 32 letters and digits, without the ones that look alike (0/o, 1/l).
-const LETTERS = 'abcdefghijkmnpqrstuvwxyz23456789'
+export const LETTERS = 'abcdefghijkmnpqrstuvwxyz23456789'
+
+export const randomCode = (length: number) =>
+  [...crypto.getRandomValues(new Uint8Array(length))].map((n) => LETTERS[n % LETTERS.length]).join('')
 
 /** 80 random bits: the code is all that keeps an unlisted collection unlisted. */
-export const newCode = () =>
-  [...crypto.getRandomValues(new Uint8Array(16))].map((n) => LETTERS[n % LETTERS.length]).join('')
+export const newCode = () => randomCode(16)
 
 export interface SharedCollection {
   /** Typed by the player. Empty when they left it out. */

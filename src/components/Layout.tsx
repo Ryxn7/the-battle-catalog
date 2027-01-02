@@ -16,7 +16,7 @@ import UnsavedNotice from './UnsavedNotice'
  * The strip gives one-tap access to whatever is near where you are; this gives
  * the whole map when what you want is further away, and it is the only place
  * with room for each tab's own description, which until now was written for all
- * ten tabs and rendered for none of them.
+ * every tab and rendered for none of them.
  */
 function TabSheet({ onClose }: { onClose: () => void }) {
   const { startTour } = useTour()
@@ -174,7 +174,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Tab strip. Divided by group, so the ten destinations read as four
+        {/* Tab strip. Divided by group, so the destinations read as a few
             clusters rather than one undifferentiated run of labels. The active
             tab is marked by a cyan rule under it: the brand colour earns
             exactly one job on this surface. */}
