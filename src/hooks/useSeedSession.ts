@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react'
+import { isMissingTable } from '../lib/missing'
 import { supabase } from '../lib/supabase'
 import { saveQueues } from '../lib/saveQueue'
 import {
@@ -17,10 +18,6 @@ import { replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 /** There is only one row, so it is a map with one key. */
 const ROW = 'row'
-
-/** PostgREST's and Postgres's codes for a table that does not exist. */
-const isMissingTable = (error: { code?: string }) =>
-  error.code === 'PGRST205' || error.code === '42P01'
 
 /**
  * Saved whole, never column by column: a seed with another roll's history

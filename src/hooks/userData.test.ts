@@ -25,6 +25,7 @@ const hooks = async () => ({
   ...(await import('./useUserStages')),
   ...(await import('./useUserResources')),
   ...(await import('./useSeedSession')),
+  ...(await import('./useUserShare')),
 })
 
 const TAMA = { user_id: USER_ID, cat_id: 7, owned: true, form: 2, level: 50, plus_level: 30 }
@@ -102,6 +103,14 @@ const cases = [
     edit: (h: any) => h.undoRoll(),
     use: async () => (await hooks()).useSeedSession,
     saved: { user_id: USER_ID, seed: 111, last_id: 0, history: [] },
+  },
+  {
+    name: 'sharing',
+    table: 'user_shares',
+    seed: [{ user_id: USER_ID, code: 'abcdefgh23456789', name: 'Tama' }],
+    edit: (h: any) => h.setName('Mina'),
+    use: async () => (await hooks()).useUserShare,
+    saved: { user_id: USER_ID, code: 'abcdefgh23456789', name: 'Mina' },
   },
 ]
 

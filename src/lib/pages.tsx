@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from 'react'
 import PageLoadFailed from '../components/PageLoadFailed'
 import { loadStagePanel } from '../components/StageDetails'
 import { LoadingState } from '../components/ui'
+import { SHARED_PATH } from './sharing'
 
 /**
  * Every tab is its own download, so opening the site costs one page rather than
@@ -26,11 +27,14 @@ const loaders: Record<string, () => Promise<PageModule>> = {
 
 export const PAGE_PATHS = Object.keys(loaders)
 
+/** Not a tab, so it is left out of the routes and the prefetching below. */
+const loadSharedPage = (): Promise<PageModule> => import('../pages/SharedCollection')
+
 /** Pages whose code has arrived, so they can render with no loading state. */
 const ready = new Map<string, ComponentType>()
 
 async function load(path: string): Promise<ComponentType> {
-  const page = (await loaders[path]()).default
+  const page = (await (path === SHARED_PATH ? loadSharedPage : loaders[path])()).default
   ready.set(path, page)
   return page
 }
@@ -79,7 +83,8 @@ export function PageSlot({ path }: { path: string }) {
 
 /** Starts downloading one page's code. Safe to call for an unknown path. */
 export function preloadPage(path: string): void {
-  if (path in loaders) load(path).catch(() => {})
+  if (path.startsWith('/c/')) path = SHARED_PATH
+  if (path in loaders || path === SHARED_PATH) load(path).catch(() => {})
 }
 
 /** Fetches the remaining pages one at a time while the browser is idle. */

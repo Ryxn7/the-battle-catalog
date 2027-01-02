@@ -14,7 +14,7 @@
 
 ## Features
 
-- **Sign in with Google or Discord.** Your data is private to your account,
+- **Sign in with Google or Discord.** Your data is private to your account unless you share it,
   enforced by Postgres Row Level Security.
 - **Try it without signing in**: a sample account to click around in. It never touches the
   database, and nothing changed there is saved.
@@ -22,6 +22,8 @@
   patch notes (`src/data/tours.ts`).
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
+- **Share your collection**: an optional link that shows the cats you own to anyone who opens
+  it. Off until you turn it on, and turning it off kills the link.
 - **Seed tracker** that shows what your upcoming rare-gacha rolls will give, on both tracks,
   with rerolls and guaranteed sets. Your seed and roll history follow your account
   between devices. A faithful port of
