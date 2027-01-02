@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useMatch } from 'react-router-dom'
 import { useAuth } from './lib/auth'
 import { isSupabaseConfigured } from './lib/supabase'
 import Layout from './components/Layout'
@@ -7,6 +7,7 @@ import SetupNotice from './components/SetupNotice'
 import SignIn from './pages/SignIn'
 import Placeholder from './pages/Placeholder'
 import { PAGE_PATHS, PageSlot, prefetchPages } from './lib/pages'
+import { SHARED_PATH } from './lib/sharing'
 import { TABS } from './lib/tabs'
 import { TourProvider } from './lib/tour'
 
@@ -15,12 +16,21 @@ const built = new Set(PAGE_PATHS)
 export default function App() {
   const { session, loading, demo } = useAuth()
   const inside = Boolean(session) || demo
+  const shared = useMatch(SHARED_PATH)
 
   useEffect(() => {
     if (inside) return prefetchPages()
   }, [inside])
 
   if (!isSupabaseConfigured) return <SetupNotice />
+  // Before the sign-in check: visitors don't need an account for this one.
+  if (shared) {
+    return (
+      <Routes>
+        <Route path={SHARED_PATH} element={<PageSlot path={SHARED_PATH} />} />
+      </Routes>
+    )
+  }
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center text-zinc-500">

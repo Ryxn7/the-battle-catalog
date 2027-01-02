@@ -17,6 +17,7 @@ const KEYS: Record<string, string[]> = {
   user_stage_progress: ['stage_id'],
   user_resources: [],
   user_seed_state: [],
+  user_shares: [],
 }
 
 /** What the real columns default to when an insert leaves them out. */
@@ -24,6 +25,7 @@ const DEFAULTS: Record<string, Row> = {
   user_cats: { owned: true, form: 0, level: 1, plus_level: 0 },
   user_resources: { cat_food: 0, rare_tickets: 0, platinum_tickets: 0, legend_tickets: 0 },
   user_seed_state: { seed: null, last_id: 0, history: [] },
+  user_shares: { code: null, name: '' },
 }
 
 /**
@@ -75,6 +77,15 @@ export class FakeServer {
         headers: { 'content-type': 'application/json' },
       })
     if (failure) return reply(failure.status, failure.body)
+
+    if (table === 'shared_collection') {
+      // Migration 0007: answers from two tables, and only for a code in use.
+      const share = this.row('user_shares', { code: body[0].share_code })
+      const cats = (this.tables.user_cats ?? [])
+        .filter((c) => c.user_id === share?.user_id && c.owned)
+        .map((c) => [c.cat_id, c.form, c.level, c.plus_level])
+      return reply(200, share ? { name: share.name, cats } : null)
+    }
 
     const rows = (this.tables[table] ??= [])
     if (method === 'GET') {
