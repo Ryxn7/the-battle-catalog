@@ -11,9 +11,13 @@ import './index.css'
 
 if (import.meta.env.PROD) watchForErrors()
 
+// A shared collection opens the same for everyone, signed in or not.
+if (window.location.pathname.startsWith('/c/')) {
+  preloadPage(window.location.pathname)
+}
 // A returning player will land on this page, so fetch its code alongside the
 // sign-in check instead of after it. Signed-out visitors skip the download.
-if (Object.keys(localStorage).some((key) => /^sb-.*-auth-token$/.test(key))) {
+else if (Object.keys(localStorage).some((key) => /^sb-.*-auth-token$/.test(key))) {
   preloadPage(window.location.pathname)
 } else if (wasInDemo()) {
   preloadPage(window.location.pathname)

@@ -16,6 +16,8 @@ import { useUserTalents } from '../hooks/useUserTalents'
 import CatCard from '../components/CatCard'
 import TraitFilter from '../components/TraitFilter'
 import Growing from '../components/Growing'
+import OwnedSummary, { countOwned } from '../components/OwnedSummary'
+import SharePanel from '../components/SharePanel'
 import { previewPools } from '../components/ShowMore'
 import {
   Chip,
@@ -23,10 +25,8 @@ import {
   FilterBar,
   LoadFailed,
   LoadingState,
-  Meter,
   PageHeader,
   PageStack,
-  Panel,
   SearchInput,
   Segmented,
   ShowMoreButton,
@@ -166,17 +166,7 @@ export default function Collection() {
     [],
   )
 
-  const summary = useMemo(() => {
-    const per = new Map(RARITY_ORDER.map((r) => [r, { owned: 0, total: 0 }]))
-    for (const cat of cats) {
-      const s = per.get(cat.rarity)!
-      s.total++
-      if (rows.get(cat.id)?.owned) s.owned++
-    }
-    let owned = 0
-    for (const s of per.values()) owned += s.owned
-    return { per, owned, total: cats.length }
-  }, [rows])
+  const summary = useMemo(() => countOwned((id) => rows.get(id)?.owned ?? false), [rows])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -215,8 +205,6 @@ export default function Collection() {
     return c ? c.pct : null
   }
 
-  const overallPct = Math.round((summary.owned / summary.total) * 100)
-
   // Any active filter means the user asked a specific question, show every
   // matching cat rather than making them expand each section again.
   const filtersActive =
@@ -240,47 +228,9 @@ export default function Collection() {
         <SyncError message={talents.loadError} onRetry={talents.retryLoad} />
       )}
 
-      {/* Where you stand. One panel: the headline number leads, the per-rarity
-          detail supports it, and nothing else competes. */}
-      <Panel>
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div>
-            <p className="text-xs font-medium text-zinc-500">Cats owned</p>
-            <p className="mt-1 flex items-baseline gap-2.5">
-              <span className="text-4xl font-semibold tabular-nums tracking-tight text-zinc-100">
-                {overallPct}%
-              </span>
-              <span className="text-sm text-zinc-500">
-                {summary.owned} of {summary.total}
-              </span>
-            </p>
-          </div>
-          <Meter pct={overallPct} className="h-1.5 w-full max-w-xs sm:w-56" />
-        </div>
+      <OwnedSummary summary={summary} />
 
-        <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-3.5 sm:grid-cols-3 lg:grid-cols-6">
-          {RARITY_ORDER.map((r) => {
-            const s = summary.per.get(r)!
-            const pct = s.total ? (s.owned / s.total) * 100 : 0
-            return (
-              <div key={r}>
-                <div className="flex items-baseline justify-between gap-1">
-                  <span
-                    className="truncate text-xs font-medium"
-                    style={{ color: RARITY_CSS_VAR[r] }}
-                  >
-                    {RARITY_LABEL[r]}
-                  </span>
-                  <span className="shrink-0 text-xs tabular-nums text-zinc-500">
-                    {s.owned}/{s.total}
-                  </span>
-                </div>
-                <Meter pct={pct} color={RARITY_CSS_VAR[r]} className="mt-1.5 h-1" />
-              </div>
-            )
-          })}
-        </div>
-      </Panel>
+      <SharePanel />
 
       <FilterBar
         facetCount={rarityFilter.size + traits.size}

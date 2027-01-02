@@ -35,9 +35,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     version: '16.0',
-    date: '2027-01-01',
-    summary: 'A guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
+    date: '2027-01-02',
+    summary: 'A link to share your collection, a guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
     items: [
+      {
+        title: 'Share your collection',
+        detail:
+          'Turn on sharing in the Collection tab to get a link that shows off your cats. It’s off unless you turn it on, and you can turn it off any time.',
+        tour: 'share-collection',
+      },
       {
         title: 'A guided tour',
         detail:
