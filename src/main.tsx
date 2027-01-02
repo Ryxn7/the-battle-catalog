@@ -3,7 +3,18 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './lib/auth'
 import App from './App'
+import { loadSample, wasInDemo } from './lib/demo'
+import { preloadPage } from './lib/pages'
 import './index.css'
+
+// A returning player will land on this page, so fetch its code alongside the
+// sign-in check instead of after it. Signed-out visitors skip the download.
+if (Object.keys(localStorage).some((key) => /^sb-.*-auth-token$/.test(key))) {
+  preloadPage(window.location.pathname)
+} else if (wasInDemo()) {
+  preloadPage(window.location.pathname)
+  loadSample().catch(() => {})
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

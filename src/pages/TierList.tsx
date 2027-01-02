@@ -10,6 +10,7 @@ import {
   TIER_LIST_ORDER,
 } from '../data/loader'
 import type { TierPlacement, TierRank } from '../data/types'
+import Growing from '../components/Growing'
 import { useUserCats } from '../hooks/useUserCats'
 import {
   Explainer,
@@ -19,6 +20,7 @@ import {
   PageStack,
   SearchInput,
   Segmented,
+  SyncError,
 } from '../components/ui'
 
 type View = 'base' | 'best'
@@ -123,7 +125,7 @@ function CatChip({ placed, owned }: { placed: Placed; owned: boolean }) {
 }
 
 export default function TierList() {
-  const { rows } = useUserCats()
+  const { rows, ...collection } = useUserCats()
   const [view, setView] = useState<View>('best')
   const [owned, setOwned] = useState<Owned>('all')
   const [query, setQuery] = useState('')
@@ -180,6 +182,10 @@ export default function TierList() {
         you haven&rsquo;t made.
       </Explainer>
 
+      {collection.loadError && (
+        <SyncError message={collection.loadError} onRetry={collection.retryLoad} />
+      )}
+
       {/* Controls */}
       <FilterBar
         count={`${total} cats`}
@@ -208,8 +214,9 @@ export default function TierList() {
       />
 
       {/* Tiers */}
-      <div className="space-y-1.5">
-        {TIER_LIST_ORDER.map((tier) => {
+      <div className="space-y-1.5" data-tour="tiers">
+        <Growing items={TIER_LIST_ORDER} first={3} itemKey={(tier) => tier}>
+          {(tier) => {
           const list = byTier.get(tier)
           if (!list || list.length === 0) return null
           return (
@@ -231,7 +238,8 @@ export default function TierList() {
               </div>
             </section>
           )
-        })}
+        }}
+        </Growing>
       </div>
 
       {/* Attribution */}

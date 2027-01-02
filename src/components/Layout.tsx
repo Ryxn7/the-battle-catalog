@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
 import { signOut, useAuth } from '../lib/auth'
 import { getIdentity } from '../lib/identity'
+import { useTour } from '../lib/tour'
 import { ArrowRight, Close, Menu, Paw } from './icons'
 import Avatar from './Avatar'
+import DemoNotice from './DemoNotice'
 import NightSides from './NightSides'
+import UnsavedNotice from './UnsavedNotice'
 
 /**
  * The full tab list as a sheet.
@@ -16,6 +19,7 @@ import NightSides from './NightSides'
  * ten tabs and rendered for none of them.
  */
 function TabSheet({ onClose }: { onClose: () => void }) {
+  const { startTour } = useTour()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
@@ -83,6 +87,15 @@ function TabSheet({ onClose }: { onClose: () => void }) {
               </ul>
             </div>
           ))}
+          <button
+            onClick={() => {
+              onClose()
+              startTour('welcome')
+            }}
+            className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-zinc-100 ring-1 ring-inset ring-white/10 transition hover:bg-white/[0.04]"
+          >
+            Take the tour
+          </button>
         </div>
       </div>
     </div>
@@ -90,12 +103,19 @@ function TabSheet({ onClose }: { onClose: () => void }) {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { session } = useAuth()
+  const { session, demo, setDemo } = useAuth()
   const { pathname } = useLocation()
+  const navigation = useNavigationType()
   const [sheetOpen, setSheetOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
 
   const { name, avatarUrl } = getIdentity(session?.user)
+
+  // A tab opens at its top, not as far down as the last one was scrolled. On
+  // Back, Forward and reload ('POP') the browser restores the place itself.
+  useLayoutEffect(() => {
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, navigation])
 
   // On a phone the strip scrolls, so the tab you are on can sit off-screen,
   // which makes the nav actively misleading about where you are. Pull it back
@@ -111,10 +131,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       {/* Experimental: a night scene and a playful cat in the side gutters of
           wide screens. Decorative only; see NightSides.tsx. */}
       <NightSides />
-      <header className="pad-safe-top sticky top-0 z-40 border-b border-white/[0.055] bg-zinc-950/90 backdrop-blur-md">
+      <header
+        data-site-header
+        className="pad-safe-top sticky top-0 z-40 border-b border-white/[0.055] bg-zinc-950/90 backdrop-blur-md"
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a
-            href="/"
+          <Link
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
             className="flex min-w-0 items-center gap-2.5 rounded-lg text-[15px] font-semibold text-zinc-100"
           >
             {/* The one place the brand mark is allowed to be a filled shape. */}
@@ -125,18 +149,28 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Paw size={14} />
             </span>
             <span className="truncate font-display">The Battle Catalog</span>
-          </a>
+          </Link>
           <div className="flex shrink-0 items-center gap-3">
             <span className="hidden max-w-[12rem] truncate text-[13px] text-zinc-500 md:inline">
-              {name}
+              {demo ? 'Sample account' : name}
             </span>
-            <Avatar name={name} url={avatarUrl} />
-            <button
-              onClick={() => void signOut()}
-              className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:-my-1 touch:py-2.5"
-            >
-              Sign out
-            </button>
+            {!demo && <Avatar name={name} url={avatarUrl} />}
+            {demo ? (
+              <button
+                // Back to the front door, where they pick Google or Discord.
+                onClick={() => setDemo(false)}
+                className="rounded-lg bg-zinc-100 px-3 py-1.5 text-[13px] font-semibold text-zinc-900 transition hover:bg-white touch:-my-1 touch:py-2.5"
+              >
+                Sign in
+              </button>
+            ) : (
+              <button
+                onClick={() => void signOut()}
+                className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:-my-1 touch:py-2.5"
+              >
+                Sign out
+              </button>
+            )}
           </div>
         </div>
 
@@ -176,6 +210,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
           <button
             onClick={() => setSheetOpen(true)}
+            data-tour="all-tabs"
             aria-label="Show all tabs"
             title="All tabs"
             className="my-1 shrink-0 rounded-lg p-1.5 text-zinc-500 transition hover:bg-white/[0.06] hover:text-zinc-100 touch:my-0 touch:p-2.5"
@@ -183,9 +218,13 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Menu size={16} />
           </button>
         </div>
+        <UnsavedNotice />
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 sm:px-6 sm:py-14">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 sm:px-6 sm:py-14">
+        <DemoNotice />
+        {children}
+      </main>
 
       <footer className="pad-safe-bottom border-t border-white/[0.055] px-4 py-7 sm:px-6">
         {/* zinc-500, not 600: this carries the required "not affiliated with

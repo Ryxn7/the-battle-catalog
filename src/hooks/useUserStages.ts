@@ -1,6 +1,52 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
+import { saveQueues } from '../lib/saveQueue'
+import { loadAll, replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
+
+const table: SyncedTable<string, number> = {
+  label: 'stage progress',
+  load: async () => {
+    const res = await loadAll<{ stage_id: string; cleared: boolean; stars: number }>((from, to) =>
+      supabase!
+        .from('user_stage_progress')
+        .select('stage_id, cleared, stars')
+        .order('stage_id')
+        .range(from, to),
+    )
+    if (res.error) return res
+    return {
+      data: new Map(res.data.filter((r) => r.cleared).map((r) => [r.stage_id, r.stars ?? 1])),
+      error: null,
+    }
+  },
+  sample: ({ stages }) => new Map(Object.entries(stages)),
+  apply: replace,
+  // 0 stars means no row, so a batch can hold both upserts and deletes.
+  queueFor: saveQueues(async (userId, entries, signal) => {
+    const set = entries.filter(([, stars]) => stars > 0)
+    const unset = entries.filter(([, stars]) => stars <= 0).map(([id]) => id)
+    if (set.length > 0) {
+      const res = await supabase!
+        .from('user_stage_progress')
+        .upsert(
+          set.map(([stage_id, stars]) => ({ user_id: userId, stage_id, cleared: true, stars })),
+        )
+        .abortSignal(signal)
+      if (res.error) return res
+    }
+    if (unset.length > 0) {
+      return supabase!
+        .from('user_stage_progress')
+        .delete()
+        .eq('user_id', userId)
+        .in('stage_id', unset)
+        .abortSignal(signal)
+    }
+    return { error: null }
+  }),
+}
+
+const clamp = (n: number) => Math.min(4, Math.max(0, n))
 
 /**
  * Tracks how many crown stars each sub-chapter is cleared at (1–4 for Legend
@@ -12,100 +58,23 @@ import { useAuth } from '../lib/auth'
  * - `cleared` → Set of stage_ids with ≥1 star, for the optimizer's resist-gating
  */
 export function useUserStages() {
-  const { session } = useAuth()
-  const [stars, setStars] = useState<Map<string, number>>(new Map())
-  const [loading, setLoading] = useState(true)
-  const [syncError, setSyncError] = useState<string | null>(null)
-  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
-  const latest = useRef(stars)
-  latest.current = stars
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
 
-  useEffect(() => {
-    if (!supabase || !session) return
-    let cancelled = false
-    supabase
-      .from('user_stage_progress')
-      .select('stage_id, cleared, stars')
-      .then(({ data, error }) => {
-        if (cancelled) return
-        if (error) setSyncError(`Failed to load stage progress: ${error.message}`)
-        else
-          setStars(
-            new Map(
-              (data as { stage_id: string; cleared: boolean; stars: number }[])
-                .filter((r) => r.cleared)
-                .map((r) => [r.stage_id, r.stars ?? 1]),
-            ),
-          )
-        setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [session])
-
-  const cleared = useMemo(() => new Set(stars.keys()), [stars])
-  const getStars = useCallback((stageId: string) => stars.get(stageId) ?? 0, [stars])
-  const isCleared = useCallback((stageId: string) => stars.has(stageId), [stars])
-
-  const flushOne = useCallback(
-    (stageId: string) => {
-      if (!supabase || !session) return
-      const n = latest.current.get(stageId) ?? 0
-      const op =
-        n > 0
-          ? supabase.from('user_stage_progress').upsert({ user_id: session.user.id, stage_id: stageId, cleared: true, stars: n })
-          : supabase.from('user_stage_progress').delete().eq('stage_id', stageId)
-      void op.then(({ error }) => setSyncError(error ? `Save failed: ${error.message}` : null))
-    },
-    [session],
+  const cleared = useMemo(
+    () => new Set([...values].filter(([, stars]) => stars > 0).map(([id]) => id)),
+    [values],
   )
+  const getStars = useCallback((stageId: string) => values.get(stageId) ?? 0, [values])
+  const isCleared = useCallback((stageId: string) => cleared.has(stageId), [cleared])
 
-  const setStarsFor = useCallback(
-    (stageId: string, n: number) => {
-      if (!supabase || !session) return
-      const next = new Map(latest.current)
-      if (n <= 0) next.delete(stageId)
-      else next.set(stageId, Math.min(4, n))
-      latest.current = next
-      setStars(next)
-
-      const pending = timers.current.get(stageId)
-      if (pending) clearTimeout(pending)
-      timers.current.set(
-        stageId,
-        setTimeout(() => {
-          timers.current.delete(stageId)
-          flushOne(stageId)
-        }, 300),
-      )
-    },
-    [session, flushOne],
+  const setStars = useCallback(
+    (stageId: string, n: number) => edit(() => [[stageId, clamp(n)]]),
+    [edit],
   )
-
-  // Bulk update (e.g. Mark all / Clear all), one optimistic state change and a
-  // single upsert/delete, so it can't clobber itself the way many toggle() calls would.
   const setMany = useCallback(
-    (stageIds: string[], n: number) => {
-      if (!supabase || !session || stageIds.length === 0) return
-      const next = new Map(latest.current)
-      for (const id of stageIds) {
-        if (n <= 0) next.delete(id)
-        else next.set(id, Math.min(4, n))
-      }
-      latest.current = next
-      setStars(next)
-
-      const op =
-        n > 0
-          ? supabase
-              .from('user_stage_progress')
-              .upsert(stageIds.map((stage_id) => ({ user_id: session.user.id, stage_id, cleared: true, stars: n })))
-          : supabase.from('user_stage_progress').delete().in('stage_id', stageIds)
-      void op.then(({ error }) => setSyncError(error ? `Save failed: ${error.message}` : null))
-    },
-    [session],
+    (stageIds: string[], n: number) => edit(() => stageIds.map((id) => [id, clamp(n)])),
+    [edit],
   )
 
-  return { cleared, getStars, isCleared, setStars: setStarsFor, setMany, loading, syncError }
+  return { cleared, getStars, isCleared, setStars, setMany, loading, loadError, retryLoad }
 }

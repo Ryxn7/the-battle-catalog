@@ -9,8 +9,8 @@ export interface CatFormData {
 export interface CatData {
   id: number
   rarity: RarityCode
-  /** Wiki page title, for attribution/deep links. */
-  pageName: string
+  /** Wiki page title, for the scripts. The build leaves it out (data-plugin.ts). */
+  pageName?: string
   /** Forms in order: Normal, Evolved, True, Ultra. Length = forms released so far. */
   forms: CatFormData[]
   categories?: string[]
@@ -363,10 +363,4 @@ export interface StrategyStage {
   /** Units linked in the strategy prose (the common case). */
   mentioned: StrategyUnit[]
   battleground: string[]
-}
-
-export interface StrategyFile {
-  id: string
-  name: string
-  stages: StrategyStage[]
 }

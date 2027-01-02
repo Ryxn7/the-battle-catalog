@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
+import { mergePatch, saveQueues } from '../lib/saveQueue'
+import { useSyncedMap, type SyncedTable } from './useSyncedMap'
 
 /**
  * Spendable roll currency (user_resources, one row per user). The roll planner
@@ -36,88 +37,57 @@ export const MIGRATION_HINT =
 const isMissingLegendColumn = (err: { code?: string; message: string }): boolean =>
   err.code === '42703' || err.message.includes('legend_tickets')
 
+/** A database still on 0004 gives, and accepts, a row without legend_tickets. */
+type StoredResources = Omit<UserResources, 'legend_tickets'> & { legend_tickets?: number }
+
+/** There is only one row, so it is a map with one key. */
+const ROW = 'row'
+
 /**
- * Loads the single resources row, applies edits optimistically, and upserts on
- * a short debounce so holding a stepper doesn't fire a write per tick, the
- * same shape as useUserCats, minus the per-key fan-out (there's only one row).
- *
  * A database still on 0004 has no legend_tickets column, and PostgREST fails
  * the *whole* select over it, which would take cat food and the other two
  * tickets down with it. So we retry without that column and carry on in a
  * degraded mode instead, since the plan is still useful without Legend Tickets.
  */
+const table: SyncedTable<typeof ROW, StoredResources, Partial<StoredResources>> = {
+  label: 'resources',
+  load: async () => {
+    const full = await supabase!.from('user_resources').select(COLUMNS).maybeSingle()
+    if (!full.error) {
+      return { data: new Map([[ROW, { ...EMPTY_RESOURCES, ...full.data }]]), error: null }
+    }
+    if (!isMissingLegendColumn(full.error)) return { data: null, error: full.error }
+
+    const legacy = await supabase!.from('user_resources').select(LEGACY_COLUMNS).maybeSingle()
+    if (legacy.error) return { data: null, error: legacy.error }
+    const { legend_tickets: _, ...empty } = EMPTY_RESOURCES
+    return { data: new Map([[ROW, { ...empty, ...legacy.data }]]), error: null }
+  },
+  sample: ({ resources }) => new Map([[ROW, resources]]),
+  apply: (row, patch) => ({ ...row!, ...patch }),
+  // Only the edited counts are sent, so the others keep what another device set.
+  queueFor: saveQueues(
+    (userId, entries, signal) =>
+      supabase!
+        .from('user_resources')
+        .upsert(entries.map(([, patch]) => ({ user_id: userId, ...patch })))
+        .abortSignal(signal),
+    mergePatch,
+  ),
+}
+
+/** This user's spendable roll currency. */
 export function useUserResources() {
-  const { session } = useAuth()
-  const [resources, setResources] = useState<UserResources>(EMPTY_RESOURCES)
-  const [loading, setLoading] = useState(true)
-  const [syncError, setSyncError] = useState<string | null>(null)
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const stored = values.get(ROW)
   /** False when the database predates migration 0005. */
-  const [hasLegendTickets, setHasLegendTickets] = useState(true)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const latest = useRef(resources)
-  latest.current = resources
-  const legendReady = useRef(true)
-  legendReady.current = hasLegendTickets
-
-  useEffect(() => {
-    if (!supabase || !session) return
-    let cancelled = false
-
-    const apply = (row: Partial<UserResources> | null) => {
-      if (row) setResources({ ...EMPTY_RESOURCES, ...row })
-      setLoading(false)
-    }
-
-    void (async () => {
-      if (!supabase) return
-      const full = await supabase.from('user_resources').select(COLUMNS).maybeSingle()
-      if (cancelled) return
-
-      if (!full.error) {
-        apply(full.data as Partial<UserResources> | null)
-        return
-      }
-      if (!isMissingLegendColumn(full.error)) {
-        setSyncError(`Failed to load resources: ${full.error.message}`)
-        setLoading(false)
-        return
-      }
-
-      setHasLegendTickets(false)
-      setSyncError(MIGRATION_HINT)
-      const legacy = await supabase.from('user_resources').select(LEGACY_COLUMNS).maybeSingle()
-      if (cancelled) return
-      if (legacy.error) setSyncError(`Failed to load resources: ${legacy.error.message}`)
-      else apply(legacy.data as Partial<UserResources> | null)
-    })()
-
-    return () => {
-      cancelled = true
-    }
-  }, [session])
+  const hasLegendTickets = !stored || stored.legend_tickets !== undefined
+  const resources = useMemo<UserResources>(() => ({ ...EMPTY_RESOURCES, ...stored }), [stored])
 
   const update = useCallback(
-    (patch: Partial<UserResources>) => {
-      if (!supabase || !session) return
-      setResources((prev) => ({ ...prev, ...patch }))
-      if (timer.current) clearTimeout(timer.current)
-      timer.current = setTimeout(() => {
-        timer.current = null
-        if (!supabase) return
-        // Writing a column the database doesn't have fails the whole upsert.
-        const { legend_tickets, ...legacy } = latest.current
-        const row = legendReady.current ? { ...legacy, legend_tickets } : legacy
-        void supabase
-          .from('user_resources')
-          .upsert({ user_id: session.user.id, ...row })
-          .then(({ error }) => {
-            if (error) setSyncError(`Save failed: ${error.message}`)
-            else setSyncError(legendReady.current ? null : MIGRATION_HINT)
-          })
-      }, 500)
-    },
-    [session],
+    (patch: Partial<UserResources>) => edit(() => [[ROW, patch]]),
+    [edit],
   )
 
-  return { resources, loading, update, syncError, hasLegendTickets }
+  return { resources, loading, update, loadError, retryLoad, hasLegendTickets }
 }

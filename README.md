@@ -16,10 +16,15 @@
 
 - **Sign in with Google or Discord.** Your data is private to your account,
   enforced by Postgres Row Level Security.
+- **Try it without signing in**: a sample account to click around in. It never touches the
+  database, and nothing changed there is saved.
+- **Guided tour** for new players, and short walkthroughs for new features, started from the
+  patch notes (`src/data/tours.ts`).
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
 - **Seed tracker** that shows what your upcoming rare-gacha rolls will give, on both tracks,
-  with rerolls and guaranteed sets. A faithful port of
+  with rerolls and guaranteed sets. Your seed and roll history follow your account
+  between devices. A faithful port of
   [battle-cats-rolls](https://gitlab.com/godfat/battle-cats-rolls), plus a Roll Plan that
   picks which banner to roll on and when.
 - **Talents and Ultra Talents** tracker, with an NP upgrade optimizer ranked on the community
@@ -80,7 +85,7 @@ and item images are loaded from the wiki's CDN; none are stored in this repo.
 To refresh for a new game version:
 
 1. Bump `GAME_VERSION` / `BCDATA_VERSION` in `scripts/lib/bcdata.mjs` and the import paths
-   in `src/data/loader.ts`, then `git mv src/data/<old> src/data/<new>`.
+   under `src/data/parts/`, then `git mv src/data/<old> src/data/<new>`.
 2. Run the fetchers in this order (each validates its joins and aborts rather than write
    data it can't verify; read every report): `fetch-wiki-data`, `check-materials`,
    `fetch-talent-data`, `fetch-evolution-data`, `fetch-abilities-data`, `fetch-combo-data`,
@@ -93,7 +98,6 @@ To refresh for a new game version:
    - `node scripts/run-ts.mjs scripts/verify-seed-tracker.ts`
    - `node scripts/run-ts.mjs scripts/verify-roll-path.ts`
    - `node scripts/run-ts.mjs scripts/verify-talent-queue.ts`
-   - `node scripts/run-ts.mjs scripts/verify-identity.ts`
 
 ## Contributors
 

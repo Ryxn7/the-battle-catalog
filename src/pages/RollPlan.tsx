@@ -1,14 +1,16 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useUserCats } from '../hooks/useUserCats'
-import { useUserResources } from '../hooks/useUserResources'
-import { parseSeed, useSeedSession } from '../lib/seedState'
+import { MIGRATION_HINT, useUserResources } from '../hooks/useUserResources'
+import { useSeedSession } from '../hooks/useSeedSession'
+import { parseSeed } from '../lib/seedState'
 import {
   bannerNotice,
   groupEvents,
   loadGodfatData,
   type GodfatData,
 } from '../lib/godfat'
+import NumberInput from '../components/NumberInput'
 import RollRoute, { PriorityBadge, PullLine, costText } from '../components/RollRoute'
 import { planRollPath, surveyBanners, FOOD_PER_ROLL } from '../lib/rollPath'
 import {
@@ -50,14 +52,13 @@ function ResourceField({
       <span className="text-xs font-medium uppercase tracking-wide text-zinc-500" title={hint}>
         {label}
       </span>
-      <input
-        type="number"
-        min={0}
+      <NumberInput
         step={step}
         value={value}
         disabled={disabled}
         title={disabled ? hint : undefined}
-        onChange={(e) => onChange(Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+        emptyAs={0}
+        onChange={onChange}
         className="w-full rounded-lg bg-zinc-800 px-3 py-2 text-sm tabular-nums text-zinc-100 transition hover:ring-zinc-700 focus:ring-zinc-600 disabled:cursor-not-allowed"
       />
     </label>
@@ -70,15 +71,19 @@ export default function RollPlan() {
   const [data, setData] = useState<GodfatData | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
 
-  const { rows: ownedRows } = useUserCats()
+  const { rows: ownedRows, ...collection } = useUserCats()
   const ownedOurIds = useMemo(() => {
     const s = new Set<number>()
     for (const [id, row] of ownedRows) if (row.owned) s.add(id)
     return s
   }, [ownedRows])
 
-  const { resources, update, syncError, hasLegendTickets } = useUserResources()
-  const { seedInput, lastId, forceGuaranteed } = useSeedSession()
+  const { resources, update, hasLegendTickets, ...saved } = useUserResources()
+  // Until the stored counts are here, the fields would show zeros.
+  const locked = saved.loading || saved.loadError !== null
+  const { seedInput, lastId, forceGuaranteed, ...session } = useSeedSession()
+  // One message for all, and one tap to retry whichever failed.
+  const failed = [saved, session, collection].filter((s) => s.loadError)
   const seed = useMemo(() => parseSeed(seedInput), [seedInput])
 
   useEffect(() => {
@@ -185,6 +190,7 @@ export default function RollPlan() {
             hint="Cat food only. Rare Tickets are counted in their own field."
             value={resources.cat_food}
             step={150}
+            disabled={locked}
             onChange={(n) => update({ cat_food: n })}
           />
           <ResourceField
@@ -192,6 +198,7 @@ export default function RollPlan() {
             hint="Each is worth one single pull on a Rare Cat Capsule banner."
             value={resources.rare_tickets}
             step={1}
+            disabled={locked}
             onChange={(n) => update({ rare_tickets: n })}
           />
           <ResourceField
@@ -199,6 +206,7 @@ export default function RollPlan() {
             hint="One guaranteed Uber from the Platinum Capsule pool."
             value={resources.platinum_tickets}
             step={1}
+            disabled={locked}
             onChange={(n) => update({ platinum_tickets: n })}
           />
           <ResourceField
@@ -210,13 +218,21 @@ export default function RollPlan() {
             }
             value={resources.legend_tickets}
             step={1}
-            disabled={!hasLegendTickets}
+            disabled={locked || !hasLegendTickets}
             onChange={(n) => update({ legend_tickets: n })}
           />
         </div>
-        {syncError && (
+        {failed.length > 0 && (
           <div className="mt-3">
-            <SyncError message={syncError} tone={hasLegendTickets ? 'danger' : 'caution'} />
+            <SyncError
+              message={failed[0].loadError!}
+              onRetry={() => failed.forEach((s) => s.retryLoad())}
+            />
+          </div>
+        )}
+        {!hasLegendTickets && (
+          <div className="mt-3">
+            <SyncError message={MIGRATION_HINT} tone="caution" />
           </div>
         )}
       </Panel>
@@ -237,8 +253,8 @@ export default function RollPlan() {
         </div>
       )}
 
-      {/* No seed yet */}
-      {seed === null ? (
+      {/* Nothing if a load failed: a plan missing your seed, cats or budget would be wrong. */}
+      {session.loading || failed.length > 0 ? null : seed === null ? (
         <div className="rounded-xl bg-zinc-900 p-10 text-center">
           <p className="text-sm text-zinc-400">
             The plan needs your seed. It is what says which cat each pull lands on.
@@ -255,7 +271,7 @@ export default function RollPlan() {
         plan && (
           <>
             {/* Summary */}
-            <section aria-label="Plan summary" className="grid gap-3 sm:grid-cols-3">
+            <section aria-label="Plan summary" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Stat
                 label="Plan gets you"
                 value={String(plan.prizes.length)}
@@ -305,7 +321,7 @@ export default function RollPlan() {
                   What each banner and capsule would give you from where the seed sits <em>now</em>,
                   before any of the steps above. This is what the route chose between.
                 </p>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {survey.map((s) => (
                     <Row key={s.event.key} className="p-3">
                       <div className="mb-2 flex flex-wrap items-center gap-1.5">

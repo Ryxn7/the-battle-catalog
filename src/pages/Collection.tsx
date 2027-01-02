@@ -15,11 +15,13 @@ import { useUserCats } from '../hooks/useUserCats'
 import { useUserTalents } from '../hooks/useUserTalents'
 import CatCard from '../components/CatCard'
 import TraitFilter from '../components/TraitFilter'
+import Growing from '../components/Growing'
 import { previewPools } from '../components/ShowMore'
 import {
   Chip,
   EmptyState,
   FilterBar,
+  LoadFailed,
   LoadingState,
   Meter,
   PageHeader,
@@ -139,8 +141,8 @@ function ResetCollection({ ownedCount, onConfirm }: { ownedCount: number; onConf
 }
 
 export default function Collection() {
-  const { rows, loading, update, markManyOwned, syncError } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
+  const { rows, update, markManyOwned, ...collection } = useUserCats()
+  const { getLevel, ...talents } = useUserTalents()
   const [query, setQuery] = useState('')
   const [rarityFilter, setRarityFilter] = useState<Set<RarityCode>>(new Set())
   const [ownedFilter, setOwnedFilter] = useState<OwnedFilter>('all')
@@ -200,12 +202,15 @@ export default function Collection() {
       return next
     })
 
-  if (loading || talentsLoading) {
+  if (collection.loading || talents.loading) {
     return <LoadingState>Loading your collection&hellip;</LoadingState>
+  }
+  if (collection.loadError) {
+    return <LoadFailed title="Collection" sources={[collection, talents]} />
   }
 
   const talentPctFor = (catId: number, owned: boolean): number | null => {
-    if (!owned) return null
+    if (!owned || talents.loadError) return null
     const c = talentCompletion(catId, (tid) => getLevel(catId, tid))
     return c ? c.pct : null
   }
@@ -216,6 +221,9 @@ export default function Collection() {
   // matching cat rather than making them expand each section again.
   const filtersActive =
     query.trim() !== '' || rarityFilter.size > 0 || ownedFilter !== 'all' || traits.size > 0
+
+  // The first card on the page, which the welcome tour points at.
+  const firstId = RARITY_ORDER.map((r) => visible.find((c) => c.rarity === r)).find(Boolean)?.id
 
   // `items-start` matters: without it grid rows stretch every card to match the
   // tallest one, so expanding a card would visually inflate its whole row.
@@ -228,7 +236,9 @@ export default function Collection() {
         lead="Every cat in the game. Mark what you own, then set its form, level and plus level. Everything else in the app reads from this."
       />
 
-      {syncError && <SyncError message={syncError} />}
+      {talents.loadError && (
+        <SyncError message={talents.loadError} onRetry={talents.retryLoad} />
+      )}
 
       {/* Where you stand. One panel: the headline number leads, the per-rarity
           detail supports it, and nothing else competes. */}
@@ -335,7 +345,8 @@ export default function Collection() {
         <EmptyState>No cats match these filters.</EmptyState>
       ) : (
         <div className="space-y-10">
-          {RARITY_ORDER.map((r) => {
+          <Growing items={RARITY_ORDER} first={2} step={1} restartOn={query} itemKey={(r) => r}>
+            {(r) => {
             const section = visible.filter((cat) => cat.rarity === r)
             if (section.length === 0) return null
             const ownedHere = section.filter((cat) => rows.get(cat.id)?.owned).length
@@ -358,6 +369,7 @@ export default function Collection() {
                 talentPct={talentPctFor(cat.id, rows.get(cat.id)?.owned ?? false)}
                 expanded={expandedId === cat.id}
                 onToggle={toggleExpanded}
+                tour={cat.id === firstId ? 'first-cat' : undefined}
               />
             )
             return (
@@ -387,16 +399,25 @@ export default function Collection() {
                 {isPooled ? (
                   // Ubers/Legends get a second layer: grouped by gacha pool.
                   <div className="space-y-6">
-                    {(showAll ? groups! : previewGroups!).map((g) => (
-                      <div key={g.pool}>
+                    <Growing items={showAll ? groups! : previewGroups!} first={2} restartOn={query} itemKey={(g) => g.pool}>
+                    {(g) => (
+                      <div>
                         <SubHeading meta={g.cats.length}>{g.pool}</SubHeading>
                         <div className={grid}>{g.cats.map(renderCard)}</div>
                       </div>
-                    ))}
+                    )}
+                    </Growing>
                   </div>
                 ) : (
                   <div className={grid}>
-                    {(showAll ? section : section.slice(0, SECTION_PREVIEW)).map(renderCard)}
+                    <Growing
+                      items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
+                      first={12}
+                      restartOn={query}
+                      itemKey={(cat) => cat.id}
+                    >
+                      {renderCard}
+                    </Growing>
                   </div>
                 )}
                 {/* Filtering already narrows the list, so the cap only applies to
@@ -410,7 +431,8 @@ export default function Collection() {
                 )}
               </section>
             )
-          })}
+          }}
+          </Growing>
         </div>
       )}
 

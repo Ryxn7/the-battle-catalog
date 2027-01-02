@@ -1,3 +1,5 @@
+import type { TourId } from './tours'
+
 /**
  * Release notes for the Dashboard's "What's new" card, newest first. Only the
  * first entry is shown; older ones stay here as the site's changelog.
@@ -14,6 +16,8 @@ export interface PatchNoteItem {
   /** The tab the change lives on, linked from the item. */
   to?: string
   toLabel?: string
+  /** A walkthrough of the change, offered as "Show me". */
+  tour?: TourId
   /** Cat ids shown as a strip of icons under the item (e.g. the new cats). */
   cats?: number[]
 }
@@ -29,6 +33,41 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    version: '16.0',
+    date: '2027-01-01',
+    summary: 'A guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
+    items: [
+      {
+        title: 'A guided tour',
+        detail:
+          'A short walk through the site, one step at a time. New features can get their own too: look for “Show me” in these notes. “Do this next” also moved to the top of this page.',
+        tour: 'welcome',
+      },
+      {
+        title: 'Your seed follows you',
+        detail:
+          'Your seed and the rolls you’ve marked are saved to your account, so your phone and computer show the same thing.',
+        tour: 'seed-sync',
+      },
+      {
+        title: 'Unranked cats in the Optimizer',
+        detail:
+          'Cats that have talents but no community score used to be missing from the Optimizer. They’re listed there now.',
+        tour: 'unranked-cats',
+      },
+      {
+        title: 'Sign in with Discord',
+        detail:
+          'You can use Discord as well as Google. If both use the same verified email, they open the same account and the same collection.',
+      },
+      {
+        title: 'Fixes across the site',
+        detail:
+          'Tabs open at the top again, number boxes keep what you type, and a page says so when your saved data didn’t load. In 118 stages, an enemy that comes at several strengths now shows them all.',
+      },
+    ],
+  },
   {
     // Counted 2026-12-12 against the 15.4.1 data in d827cb0.
     version: '16.0',

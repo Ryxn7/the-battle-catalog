@@ -14,13 +14,16 @@ import type { RarityCode } from '../data/types'
 import {
   buildCatPlan,
   buildUltraQueue,
+  buildUnrankedPlans,
   buildUpgradeQueue,
   type PlanItem,
   type UltraPlan,
+  type UnrankedPlan,
 } from '../lib/optimizer'
 import { useUserCats } from '../hooks/useUserCats'
 import { useUserTalents } from '../hooks/useUserTalents'
 import { useUserStages } from '../hooks/useUserStages'
+import Growing from '../components/Growing'
 import NpCalculator from '../components/NpCalculator'
 import {
   Badge,
@@ -29,6 +32,7 @@ import {
   Explainer,
   Footnote,
   GhostButton,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -84,12 +88,12 @@ function ScoreBadge({ item, large = false }: { item: PlanItem; large?: boolean }
  * Without this, a top-ranked "Attacks Angel" reads as broadly useful, the
  * exact misreading that made the old queue look nonsensical.
  */
-function OnlyVsBadge({ trait }: { trait?: string }) {
+function OnlyVsBadge({ trait, scored = true }: { trait?: string; scored?: boolean }) {
   if (!trait) return null
   return (
     <Badge
       tone="info"
-      title={`This talent only does anything against ${trait} enemies. Its score already accounts for that, but skip it if you aren't fighting them.`}
+      title={`This talent only does anything against ${trait} enemies. ${scored ? 'Its score already accounts for that, but skip' : 'Skip'} it if you aren't fighting them.`}
     >
       {trait} only
     </Badge>
@@ -250,6 +254,60 @@ function UltraRow({ plan, rank }: { plan: UltraPlan; rank: number }) {
   )
 }
 
+/**
+ * One owned cat the score list predates: its talents and what they cost. No rank
+ * number, score or tier, because the source has no opinion on it.
+ */
+function UnrankedRow({ plan }: { plan: UnrankedPlan }) {
+  const cat = plan.cat
+  const icon = cat.forms[2]?.icon ?? cat.forms[cat.forms.length - 1].icon
+  return (
+    <Row boxed className={TILE} style={rarityWash(cat.rarity)}>
+      <CatThumb src={catIconUrl(icon, 96)} rarityColor={RARITY_CSS_VAR[cat.rarity]} size={36} />
+
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-display text-sm font-semibold text-zinc-100">{plan.catName}</p>
+        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400">
+          {plan.items.map((it) => (
+            <li key={it.talent.id} className="flex flex-wrap items-center gap-x-1.5">
+              <span className="text-zinc-300">{it.talent.name}</span>
+              {it.npToTarget === 0 ? (
+                <span className="text-[11px] text-emerald-400">Maxed</span>
+              ) : (
+                <>
+                  <span className="tabular-nums">
+                    Lv {it.currentLevel}/{it.targetLevel} · {it.npToTarget} NP
+                  </span>
+                  {it.status === 'held' && (
+                    <Badge tone="caution" title={it.heldReason}>
+                      Held
+                    </Badge>
+                  )}
+                </>
+              )}
+              <OnlyVsBadge trait={it.onlyVs} scored={false} />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="shrink-0 text-right sm:w-20">
+        {plan.npRemaining === 0 ? (
+          <p className="text-[11px] text-emerald-400">Maxed</p>
+        ) : (
+          <>
+            <p className="text-sm font-semibold tabular-nums text-zinc-100">
+              {plan.npRemaining}
+              <span className="text-xs font-normal text-zinc-500"> NP</span>
+            </p>
+            <p className="text-[11px] text-zinc-600">to max all</p>
+          </>
+        )}
+      </div>
+    </Row>
+  )
+}
+
 function CatPlanCard({
   catId,
   getLevel,
@@ -320,11 +378,33 @@ function CatPlanCard({
 const QUEUE_PREVIEW = 5
 
 export default function Optimizer() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getLevel, loading: talentsLoading } = useUserTalents()
-  const { cleared, loading: stagesLoading } = useUserStages()
+  const collection = useUserCats()
+  const talents = useUserTalents()
+  const stages = useUserStages()
+
+  // Waits for all three, so the queues are worked out once (see Dashboard.tsx).
+  const sources = [collection, talents, stages]
+  if (sources.some((s) => s.loading)) {
+    return <LoadingState>Loading optimizer&hellip;</LoadingState>
+  }
+  if (sources.some((s) => s.loadError)) return <LoadFailed title="Optimizer" sources={sources} />
+  return (
+    <LoadedOptimizer rows={collection.rows} getLevel={talents.getLevel} cleared={stages.cleared} />
+  )
+}
+
+function LoadedOptimizer({
+  rows,
+  getLevel,
+  cleared,
+}: {
+  rows: ReturnType<typeof useUserCats>['rows']
+  getLevel: ReturnType<typeof useUserTalents>['getLevel']
+  cleared: ReturnType<typeof useUserStages>['cleared']
+}) {
   const [showAllQueue, setShowAllQueue] = useState(false)
   const [showAllUltra, setShowAllUltra] = useState(false)
+  const [showAllUnranked, setShowAllUnranked] = useState(false)
   const [showBuilds, setShowBuilds] = useState(false)
 
   const ownedCats = useMemo(() => cats.filter((c) => rows.get(c.id)?.owned), [rows])
@@ -336,11 +416,11 @@ export default function Optimizer() {
     () => buildUltraQueue(ownedCats, getLevel, cleared),
     [ownedCats, getLevel, cleared],
   )
+  const unranked = useMemo(
+    () => buildUnrankedPlans(ownedCats, getLevel, cleared),
+    [ownedCats, getLevel, cleared],
+  )
   const planCats = useMemo(() => ownedCats.filter((c) => catHasPriority(c.id)), [ownedCats])
-
-  if (catsLoading || talentsLoading || stagesLoading) {
-    return <LoadingState>Loading optimizer&hellip;</LoadingState>
-  }
 
   return (
     <PageStack>
@@ -349,9 +429,9 @@ export default function Optimizer() {
         lead="Where your next NP does the most good, ranked across every cat you own."
       />
 
-      <Explainer summary="Every talent carries the Pin Advisory Team's 0 to 10 score, and the queue orders by that score against the NP it costs to finish, so a near-equal talent that costs a tenth as much comes first.">
+      <Explainer summary="Every ranked talent carries the Pin Advisory Team's 0 to 10 score, and the queue orders by that score against the NP it costs to finish, so a near-equal talent that costs a tenth as much comes first.">
         The optimizer ranks where your <span className="font-medium text-zinc-100">NP</span> does
-        the most good. Every talent carries the{' '}
+        the most good. Every ranked talent carries the{' '}
         <span className="font-medium text-zinc-100">Pin Advisory Team</span>&rsquo;s{' '}
         <span className="font-medium text-zinc-100">0 to 10 score</span>, and the queue orders by
         that score against the NP it costs to finish, so a near-equal talent that costs a tenth as
@@ -366,7 +446,7 @@ export default function Optimizer() {
       </Explainer>
 
       {/* Upgrade-next queue */}
-      <section aria-labelledby="upgrade-next">
+      <section aria-labelledby="upgrade-next" data-tour="upgrade-next">
         <SectionHeading id="upgrade-next" meta={queue.length > 0 ? `${queue.length} queued` : undefined}>
           Upgrade next
         </SectionHeading>
@@ -375,19 +455,19 @@ export default function Optimizer() {
             {ownedCats.length === 0
               ? 'Mark some cats owned in the Collection tab to get recommendations.'
               : planCats.length === 0
-                ? `None of your owned cats have community talent scores. The source is ${talentPriorityData.sourceVersion}, so cats released after it aren't rated.`
+                ? `None of your owned cats have community talent scores. The source is ${talentPriorityData.sourceVersion}, so cats released after it aren't rated.${unranked.length > 0 ? ' Their talents are listed under Unranked cats below.' : ''}`
                 : 'Every recommended talent is already maxed or held. Nice.'}
           </EmptyState>
         ) : (
           <>
             <div className="space-y-1.5">
-              {(showAllQueue ? queue : queue.slice(0, QUEUE_PREVIEW)).map((item, i) => (
-                <QueueRow
-                  key={`${item.catId}-${item.isUltra}-${item.talent.id}`}
-                  item={item}
-                  rank={i + 1}
-                />
-              ))}
+              <Growing
+                items={showAllQueue ? queue : queue.slice(0, QUEUE_PREVIEW)}
+                first={QUEUE_PREVIEW}
+                itemKey={(item) => `${item.catId}-${item.isUltra}-${item.talent.id}`}
+              >
+                {(item, i) => <QueueRow item={item} rank={i + 1} />}
+              </Growing>
             </div>
             {queue.length > QUEUE_PREVIEW && (
               <ShowMoreButton
@@ -417,15 +497,56 @@ export default function Optimizer() {
             Ultra Talent, against the NP it costs.
           </p>
           <div className="space-y-1.5">
-            {(showAllUltra ? ultraQueue : ultraQueue.slice(0, QUEUE_PREVIEW)).map((p, i) => (
-              <UltraRow key={p.cat.id} plan={p} rank={i + 1} />
-            ))}
+            <Growing
+              items={showAllUltra ? ultraQueue : ultraQueue.slice(0, QUEUE_PREVIEW)}
+              first={1}
+              step={QUEUE_PREVIEW}
+              itemKey={(p) => p.cat.id}
+            >
+              {(p, i) => <UltraRow plan={p} rank={i + 1} />}
+            </Growing>
           </div>
           {ultraQueue.length > QUEUE_PREVIEW && (
             <ShowMoreButton
               hidden={ultraQueue.length - QUEUE_PREVIEW}
               expanded={showAllUltra}
               onToggle={() => setShowAllUltra((v) => !v)}
+            />
+          )}
+        </section>
+      )}
+
+      {/* Owned cats the score list predates. Listed so they don't silently
+          vanish, but never ranked: there is no score to rank them by. */}
+      {unranked.length > 0 && (
+        <section aria-labelledby="unranked-cats" data-tour="unranked-cats">
+          <SectionHeading
+            id="unranked-cats"
+            meta={`${unranked.length} cat${unranked.length === 1 ? '' : 's'}`}
+          >
+            Unranked cats
+          </SectionHeading>
+          <p className="mb-3 max-w-3xl text-sm leading-relaxed text-zinc-500">
+            You own these and they have talents, but the Pin Advisory scores are from{' '}
+            <span className="text-zinc-200">{talentPriorityData.sourceVersion}</span> and don&rsquo;t
+            cover them. They&rsquo;re in alphabetical order, with maxed cats last, so the order says
+            nothing about which is worth the NP.
+          </p>
+          <div className="space-y-1.5">
+            <Growing
+              items={showAllUnranked ? unranked : unranked.slice(0, QUEUE_PREVIEW)}
+              first={1}
+              step={QUEUE_PREVIEW}
+              itemKey={(p) => p.cat.id}
+            >
+              {(p) => <UnrankedRow plan={p} />}
+            </Growing>
+          </div>
+          {unranked.length > QUEUE_PREVIEW && (
+            <ShowMoreButton
+              hidden={unranked.length - QUEUE_PREVIEW}
+              expanded={showAllUnranked}
+              onToggle={() => setShowAllUnranked((v) => !v)}
             />
           )}
         </section>
@@ -455,9 +576,9 @@ export default function Optimizer() {
           </SectionHeading>
           {showBuilds && (
             <div className="reveal grid grid-cols-1 gap-3 md:grid-cols-2">
-              {planCats.map((c) => (
-                <CatPlanCard key={c.id} catId={c.id} getLevel={getLevel} clearedStages={cleared} />
-              ))}
+              <Growing items={planCats} first={6} itemKey={(c) => c.id}>
+                {(c) => <CatPlanCard catId={c.id} getLevel={getLevel} clearedStages={cleared} />}
+              </Growing>
             </div>
           )}
         </section>
@@ -467,7 +588,7 @@ export default function Optimizer() {
         Ranked by the Pin Advisory Team&rsquo;s 0&ndash;10 talent scores against NP cost ·{' '}
         {talentPriorityData.talentsScored} talents over {talentPriorityData.catsCovered} of{' '}
         {talentPriorityData.catsWithTalents} cats · source {talentPriorityData.sourceVersion}, so
-        cats newer than that are shown unranked
+        cats without scores are listed separately, unranked
       </Footnote>
     </PageStack>
   )

@@ -2,6 +2,8 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { catById, catIconUrl, RARITY_CSS_VAR } from '../data/loader'
 import { PATCH_NOTES } from '../data/patchNotes'
+import { useAuth } from '../lib/auth'
+import { useTour } from '../lib/tour'
 import { ArrowRight, ChevronDown } from './icons'
 import { Badge, CatThumb, Panel, ShowMoreButton } from './ui'
 
@@ -42,12 +44,15 @@ function readHidden(): string | null {
   }
 }
 
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December',
+]
+
+/** By hand: starting up the browser's own date formatting held the page back. */
 function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
+  const [year, month, day] = iso.split('-').map(Number)
+  return `${MONTHS[month - 1]} ${day}, ${year}`
 }
 
 /**
@@ -59,8 +64,11 @@ function formatDate(iso: string): string {
 export default function PatchNotes() {
   const note = PATCH_NOTES[0]
   const noteKey = note ? `${note.version}@${note.date}` : ''
+  // A visitor trying the demo came for the site, not for what changed on it.
+  const { demo } = useAuth()
+  const { startTour } = useTour()
   const [dismissed, setDismissed] = useState(() => readHidden() === noteKey)
-  const [open, setOpen] = useState(!dismissed)
+  const [open, setOpen] = useState(!dismissed && !demo)
   const [all, setAll] = useState(false)
   const listId = useId()
   const headingId = useId()
@@ -119,7 +127,7 @@ export default function PatchNotes() {
 
         {open && (
           <div id={listId} className="reveal">
-            <ul className="mt-4 grid gap-x-8 md:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 md:grid-cols-2">
               {note.items.map((item, i) => (
                 <li
                   key={item.title}
@@ -129,6 +137,15 @@ export default function PatchNotes() {
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-[15px] font-semibold text-zinc-100">{item.title}</h3>
+                    {item.tour && (
+                      <button
+                        onClick={() => startTour(item.tour!)}
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-400 transition hover:text-accent touch:-my-2 touch:py-2"
+                      >
+                        Show me
+                        <ArrowRight size={12} />
+                      </button>
+                    )}
                     {item.to && (
                       <Link
                         to={item.to}

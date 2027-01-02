@@ -11,8 +11,10 @@ import {
   wikiFileUrl,
 } from '../data/loader'
 import type { CatData, MaterialData, RecipeItem } from '../data/types'
+import Growing from '../components/Growing'
 import { useUserCats } from '../hooks/useUserCats'
 import { useUserMaterials } from '../hooks/useUserMaterials'
+import NumberInput, { MAX_COUNT } from '../components/NumberInput'
 import { Minus, Plus } from '../components/icons'
 import {
   Badge,
@@ -20,6 +22,7 @@ import {
   EmptyState,
   Explainer,
   Footnote,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -27,7 +30,6 @@ import {
   Row,
   SectionHeading,
   SubHeading,
-  SyncError,
 } from '../components/ui'
 
 /** Real wiki item icon, falling back to a colored dot (e.g. catseyes have no clean icon). */
@@ -114,15 +116,18 @@ function MaterialRow({
         >
           <Minus size={14} />
         </Step>
-        <input
-          type="number"
-          min={0}
+        <NumberInput
           value={qty}
-          onChange={(e) => setQuantity(material.id, Math.max(0, parseInt(e.target.value, 10) || 0))}
+          emptyAs={0}
+          onChange={(n) => setQuantity(material.id, n)}
           className="w-14 rounded-lg bg-zinc-800 px-1.5 py-1 text-center text-sm tabular-nums text-zinc-100 transition focus:ring-zinc-600"
           aria-label={material.name}
         />
-        <Step onClick={() => setQuantity(material.id, qty + 1)} label={`Increase ${material.name}`}>
+        <Step
+          onClick={() => setQuantity(material.id, qty + 1)}
+          disabled={qty >= MAX_COUNT}
+          label={`Increase ${material.name}`}
+        >
           <Plus size={14} />
         </Step>
       </div>
@@ -131,8 +136,8 @@ function MaterialRow({
 }
 
 export default function Materials() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getQuantity, setQuantity, loading: matsLoading, syncError } = useUserMaterials()
+  const { rows, ...collection } = useUserCats()
+  const { getQuantity, setQuantity, ...stock } = useUserMaterials()
   const [showEvolutions, setShowEvolutions] = useState(true)
 
   // Owned cats whose next material evolution (True or Ultra Form) has a known
@@ -153,8 +158,11 @@ export default function Materials() {
     return list
   }, [rows])
 
-  if (catsLoading || matsLoading) {
+  if (collection.loading || stock.loading) {
     return <LoadingState>Loading materials&hellip;</LoadingState>
+  }
+  if (stock.loadError || collection.loadError) {
+    return <LoadFailed title="Materials" sources={[stock, collection]} />
   }
 
   // Resolve a recipe against current inventory: owned count + shortfall per item.
@@ -186,8 +194,6 @@ export default function Materials() {
         Ultra Talents on Behemoth units. Recipes come from the game&rsquo;s own{' '}
         <span className="text-zinc-200">unitbuy.csv</span>, so the counts are the real ones.
       </Explainer>
-
-      {syncError && <SyncError message={syncError} />}
 
       {/* Pending evolutions lead: this is the answer, the catalog below is the
           input. The old page put six groups of counters first and buried the
@@ -223,11 +229,12 @@ export default function Materials() {
                   <div key={label}>
                     <SubHeading meta={group.length}>{label}</SubHeading>
                     <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                      {group.map((p) => {
+                      <Growing items={group} first={4} itemKey={(p) => p.cat.id}>
+                      {(p) => {
                         const items = resolveRecipe(p.recipe)
                         const ready = items.every((it) => it.short === 0)
                         return (
-                          <Panel key={p.cat.id} padded={false} className="p-3">
+                          <Panel padded={false} className="p-3">
                             <div className="mb-2 flex items-center gap-2.5">
                               <CatThumb
                                 src={catIconUrl(p.cat.forms[p.formIdx].icon, 96)}
@@ -265,7 +272,8 @@ export default function Materials() {
                             </div>
                           </Panel>
                         )
-                      })}
+                      }}
+                      </Growing>
                     </div>
                   </div>
                 )
@@ -279,21 +287,23 @@ export default function Materials() {
         <SectionHeading id="inventory" meta={`${materials.length} items`}>
           Your stock
         </SectionHeading>
-        {groups.map(({ group, items }) => (
-          <div key={group}>
-            <SubHeading meta={items.length}>{group}</SubHeading>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((m) => (
-                <MaterialRow
-                  key={m.id}
-                  material={m}
-                  qty={getQuantity(m.id)}
-                  setQuantity={setQuantity}
-                />
-              ))}
+        <Growing items={groups} first={1} itemKey={({ group }) => group}>
+          {({ group, items }) => (
+            <div>
+              <SubHeading meta={items.length}>{group}</SubHeading>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((m) => (
+                  <MaterialRow
+                    key={m.id}
+                    material={m}
+                    qty={getQuantity(m.id)}
+                    setQuantity={setQuantity}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          )}
+        </Growing>
       </section>
 
       <Footnote>

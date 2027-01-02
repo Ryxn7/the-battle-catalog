@@ -15,6 +15,7 @@ import { useUserCats } from '../hooks/useUserCats'
 import { useUserTalents } from '../hooks/useUserTalents'
 import TalentCard from '../components/TalentCard'
 import TraitFilter from '../components/TraitFilter'
+import Growing from '../components/Growing'
 import { previewPools } from '../components/ShowMore'
 import {
   Chip,
@@ -22,6 +23,7 @@ import {
   Explainer,
   FilterBar,
   Footnote,
+  LoadFailed,
   LoadingState,
   PageHeader,
   PageStack,
@@ -29,7 +31,6 @@ import {
   Segmented,
   ShowMoreButton,
   SubHeading,
-  SyncError,
 } from '../components/ui'
 
 // Cats that have any talent data, in in-game guide order (rarity, then id).
@@ -54,8 +55,8 @@ const SCOPE_OPTIONS = [
 const SECTION_PREVIEW = 12
 
 export default function Talents() {
-  const { rows, loading: catsLoading } = useUserCats()
-  const { getLevel, setLevel, loading: talentsLoading, syncError } = useUserTalents()
+  const { rows, ...collection } = useUserCats()
+  const { getLevel, setLevel, ...talents } = useUserTalents()
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<'owned' | 'all'>('owned')
   const [traits, setTraits] = useState<Set<string>>(new Set())
@@ -101,8 +102,11 @@ export default function Talents() {
   // An active filter is a specific question, show everything that matches.
   const filtersActive = query.trim() !== '' || rarityFilter.size > 0 || traits.size > 0
 
-  if (catsLoading || talentsLoading) {
+  if (collection.loading || talents.loading) {
     return <LoadingState>Loading talents&hellip;</LoadingState>
+  }
+  if (talents.loadError || collection.loadError) {
+    return <LoadFailed title="Talents & Abilities" sources={[talents, collection]} />
   }
 
   const cardGrid = 'grid grid-cols-1 items-start gap-2.5 lg:grid-cols-2 2xl:grid-cols-3'
@@ -124,8 +128,6 @@ export default function Talents() {
         <span className="text-fuchsia-300">Ultra Talents</span> are a separate, later system:
         certain Uber Rares unlock 1 to 3 extra talents and a second Talent Orb slot at Level 60.
       </Explainer>
-
-      {syncError && <SyncError message={syncError} />}
 
       <FilterBar
         facetCount={rarityFilter.size + traits.size}
@@ -184,7 +186,8 @@ export default function Talents() {
       ) : (
         // Sectioned by rarity, like the in-game Cat Guide.
         <div className="space-y-10">
-          {RARITY_ORDER.map((r) => {
+          <Growing items={RARITY_ORDER} first={2} step={1} restartOn={query} itemKey={(r) => r}>
+            {(r) => {
             const section = visible.filter((c) => c.rarity === r)
             if (section.length === 0) return null
             const isPooled = POOLED_RARITIES.includes(r)
@@ -222,16 +225,25 @@ export default function Talents() {
                 {isPooled ? (
                   // Ubers/Legends get a second layer: grouped by gacha pool.
                   <div className="space-y-6">
-                    {(showAll ? groups! : previewGroups!).map((g) => (
-                      <div key={g.pool}>
+                    <Growing items={showAll ? groups! : previewGroups!} first={2} restartOn={query} itemKey={(g) => g.pool}>
+                    {(g) => (
+                      <div>
                         <SubHeading meta={g.cats.length}>{g.pool}</SubHeading>
                         <div className={cardGrid}>{g.cats.map(renderCard)}</div>
                       </div>
-                    ))}
+                    )}
+                    </Growing>
                   </div>
                 ) : (
                   <div className={cardGrid}>
-                    {(showAll ? section : section.slice(0, SECTION_PREVIEW)).map(renderCard)}
+                    <Growing
+                      items={showAll ? section : section.slice(0, SECTION_PREVIEW)}
+                      first={12}
+                      restartOn={query}
+                      itemKey={(cat) => cat.id}
+                    >
+                      {renderCard}
+                    </Growing>
                   </div>
                 )}
                 {!filtersActive && hiddenCount > 0 && (
@@ -243,7 +255,8 @@ export default function Talents() {
                 )}
               </section>
             )
-          })}
+          }}
+          </Growing>
         </div>
       )}
 

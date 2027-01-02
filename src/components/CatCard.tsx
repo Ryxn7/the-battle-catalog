@@ -1,7 +1,8 @@
-import { memo, useState } from 'react'
+import { memo } from 'react'
 import type { CatData } from '../data/types'
 import { abilitiesFor, catIconUrl, FORM_LABEL, RARITY_CSS_VAR } from '../data/loader'
 import type { UserCat, UserCatPatch } from '../hooks/useUserCats'
+import NumberInput from './NumberInput'
 import TraitChips from './TraitChips'
 import { CatThumb, Meter } from './ui'
 import { Check, Plus } from './icons'
@@ -15,23 +16,17 @@ interface Props {
   /** Whether this card's details are open (one card at a time, owned by the page). */
   expanded: boolean
   onToggle: (catId: number) => void
+  /** Lets a guided tour point here (data/tours.ts). */
+  tour?: string
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
-/**
- * A number field with its unit label, used for level and plus level. The text
- * stays local while you type and only whole numbers are committed: committing a
- * cleared field as `min` wrote "1" back under the caret, so retyping 45 into
- * the Level box saved 145, clamped to 60.
- */
+/** A number field with its unit label, used for level and plus level. */
 function NumberField({
   label,
   ariaLabel,
-  value,
-  min,
-  max,
-  onChange,
+  ...field
 }: {
   label: string
   ariaLabel: string
@@ -40,27 +35,11 @@ function NumberField({
   max: number
   onChange: (n: number) => void
 }) {
-  const [draft, setDraft] = useState<string | null>(null)
   return (
     <label className="flex flex-1 items-center gap-1.5 rounded-lg bg-zinc-800 px-2.5 py-1.5 transition focus-within:ring-zinc-600">
       <span className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{label}</span>
-      <input
-        type="number"
-        min={min}
-        max={max}
-        value={draft ?? value}
-        onChange={(e) => {
-          const text = e.target.value
-          const n = parseInt(text, 10)
-          if (Number.isNaN(n)) {
-            setDraft(text) // empty mid-edit: commit nothing yet
-            return
-          }
-          const next = clamp(n, min, max)
-          setDraft(next === n ? text : String(next))
-          if (next !== value) onChange(next)
-        }}
-        onBlur={() => setDraft(null)}
+      <NumberInput
+        {...field}
         className="w-full min-w-0 bg-transparent text-sm tabular-nums text-zinc-100 outline-none"
         aria-label={ariaLabel}
       />
@@ -68,7 +47,7 @@ function NumberField({
   )
 }
 
-function CatCard({ cat, row, update, talentPct, expanded, onToggle }: Props) {
+function CatCard({ cat, row, update, talentPct, expanded, onToggle, tour }: Props) {
   const owned = row?.owned ?? false
   const form = clamp(row?.form ?? 0, 0, cat.forms.length - 1)
   const displayForm = owned ? form : 0
@@ -76,6 +55,7 @@ function CatCard({ cat, row, update, talentPct, expanded, onToggle }: Props) {
 
   return (
     <div
+      data-tour={tour}
       className={`cv-auto rounded-xl p-3.5 ring-1 transition-colors ${
         owned ? 'bg-zinc-900 ring-white/10' : 'bg-zinc-900 ring-white/5 hover:bg-zinc-900'
       }`}

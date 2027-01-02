@@ -12,9 +12,9 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useUserResources } from '../hooks/useUserResources'
-import { useSeedSession } from '../lib/seedState'
+import { useDeviceState } from '../lib/seedState'
 import RollRoute, { CatIcon, PriorityBadge, costText } from './RollRoute'
-import { Panel, SectionHeading, SubHeading } from './ui'
+import { Panel, SectionHeading, SubHeading, SyncError } from './ui'
 import { ArrowRight } from './icons'
 import type { GodfatData, GroupedEvents } from '../lib/godfat'
 import { planRollPath, priorityOf } from '../lib/rollPath'
@@ -36,10 +36,10 @@ export default function RollPlanner({
   lastId: number
   ownedOurIds: ReadonlySet<number>
 }) {
-  const { resources, hasLegendTickets } = useUserResources()
+  const { resources, hasLegendTickets, loadError, retryLoad } = useUserResources()
   // Same session the table reads, so "Simulate guaranteed" applies to the route
   // too, otherwise the panel would contradict the tracks right below it.
-  const { forceGuaranteed } = useSeedSession()
+  const { forceGuaranteed } = useDeviceState()
 
   const plan = useMemo(
     () =>
@@ -100,7 +100,9 @@ export default function RollPlanner({
         ranking: pull by pull, with ticket timing.
       </p>
 
-      {plan.steps.length === 0 ? (
+      {loadError ? (
+        <SyncError message={loadError} onRetry={retryLoad} />
+      ) : plan.steps.length === 0 ? (
         <p className="rounded-xl bg-zinc-800 p-3 text-xs leading-relaxed text-zinc-400">
           {plan.note}{' '}
           {plan.spend.catFood === 0 && (
