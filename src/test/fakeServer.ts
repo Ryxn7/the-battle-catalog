@@ -86,6 +86,7 @@ export class FakeServer {
         .map((c) => [c.cat_id, c.form, c.level, c.plus_level])
       return reply(200, share ? { name: share.name, cats } : null)
     }
+    if (url.pathname.includes('/rpc/')) return table === 'send_player_report' ? reply(200, true) : reply(204, null)
 
     const rows = (this.tables[table] ??= [])
     if (method === 'GET') {
