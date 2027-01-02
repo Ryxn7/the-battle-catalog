@@ -76,7 +76,7 @@ export class FakeServer {
       })
     if (failure) return reply(failure.status, failure.body)
 
-    if (url.pathname.includes('/rpc/')) return reply(204, null)
+    if (url.pathname.includes('/rpc/')) return table === 'send_player_report' ? reply(200, true) : reply(204, null)
 
     const rows = (this.tables[table] ??= [])
     if (method === 'GET') {

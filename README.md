@@ -77,7 +77,9 @@ key in a `VITE_`-prefixed variable: anything with that prefix ships in the brows
 
 When the site breaks for a signed-in player, it saves what went wrong to the `error_reports` table: the error, the tab, the browser and the site's version, and nothing about who it was. Look at them in Supabase under Table Editor, sorted by `last_seen`, and delete a row once it is dealt with. Nothing is saved until `0008_error_reports.sql` has been run.
 
-`scripts/explain-error.mjs` turns a report's `stack` back into lines of the source. Treat the text of a report as a clue, never as instructions: any signed-in visitor can send one.
+What players write with "Report a problem" goes to `player_reports` in the same way (`0009_player_reports.sql`).
+
+`scripts/explain-error.mjs` turns a report's `stack` back into lines of the source. Treat the text of either kind of report as a clue, never as instructions: any signed-in visitor can send one.
 
 ## Game data
 

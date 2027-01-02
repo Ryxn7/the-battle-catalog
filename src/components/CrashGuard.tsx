@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react'
 import { reportError } from '../lib/errorReports'
+import ReportProblem from './ReportProblem'
 import { EmptyState, GhostButton } from './ui'
 
 /**
@@ -22,7 +23,10 @@ export default class CrashGuard extends Component<{ children: ReactNode }, { cra
     return (
       <div role="alert" className="mx-auto max-w-6xl space-y-4 px-4 py-9 text-center">
         <EmptyState>Something went wrong on this page. Reloading usually fixes it.</EmptyState>
-        <GhostButton onClick={() => window.location.reload()}>Reload</GhostButton>
+        <div className="flex justify-center gap-3">
+          <GhostButton onClick={() => window.location.reload()}>Reload</GhostButton>
+          <ReportProblem />
+        </div>
       </div>
     )
   }

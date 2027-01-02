@@ -55,14 +55,20 @@ export function browserName(ua: string): string {
   return `Unknown on ${system}`
 }
 
+function currentPage(): string {
+  const { pathname } = window.location
+  return TABS.some((tab) => tab.path === pathname) ? pathname : 'other'
+}
+
+const siteVersion = () => document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? 'unknown'
+
 export async function reportError(kind: ErrorKind, error: unknown): Promise<void> {
   try {
     const { name, message, code } = (error ?? {}) as { name?: string; message?: string; code?: string }
     const what = withoutPersonalInfo(
       `${code ?? name ?? 'Error'}: ${message ?? (typeof error === 'string' ? error : 'no message')}`,
     )
-    const { pathname } = window.location
-    const page = TABS.some((tab) => tab.path === pathname) ? pathname : 'other'
+    const page = currentPage()
     const key = `${kind} ${page} ${what}`
     if (!supabase || sent.has(key) || sent.size >= MOST_PER_VISIT) return
     sent.add(key)
@@ -75,10 +81,26 @@ export async function reportError(kind: ErrorKind, error: unknown): Promise<void
       p_page: page,
       p_stack: withoutPersonalInfo(frames(error).join('\n')),
       p_browser: browserName(navigator.userAgent),
-      p_version: document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? 'unknown',
+      p_version: siteVersion(),
     })
   } catch {
     /* see above */
+  }
+}
+
+/** Sends what a player wrote, as written. False when it was not kept. */
+export async function sendPlayerReport(message: string): Promise<boolean> {
+  try {
+    // Until migration 0009 is run this answers with an error, so with false.
+    const { data } = await supabase!.rpc('send_player_report', {
+      p_message: message,
+      p_page: currentPage(),
+      p_browser: browserName(navigator.userAgent),
+      p_version: siteVersion(),
+    })
+    return data === true
+  } catch {
+    return false
   }
 }
 
