@@ -50,7 +50,7 @@ export default function SignIn() {
         </p>
 
         <p className="mt-8 border-t border-white/5 pt-6 text-xs leading-relaxed text-zinc-500">
-          Your data is private to your account. Unofficial fan project, not affiliated with or
+          Your data is private to your account unless you choose to share it. Unofficial fan project, not affiliated with or
           endorsed by PONOS Corporation.
         </p>
       </div>
