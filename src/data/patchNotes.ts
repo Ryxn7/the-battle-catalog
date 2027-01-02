@@ -36,8 +36,14 @@ export const PATCH_NOTES: PatchNote[] = [
   {
     version: '16.0',
     date: '2027-01-02',
-    summary: 'A link to share your collection, a guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
+    summary: 'A friends list, a link to share your collection, a guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
     items: [
+      {
+        title: 'A friends list',
+        detail:
+          'Swap friend codes with other players and look through each other’s collections. Nobody can find you without your code, and nothing is shared until a request is accepted.',
+        tour: 'friends',
+      },
       {
         title: 'Share your collection',
         detail:

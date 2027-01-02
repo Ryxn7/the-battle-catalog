@@ -7,7 +7,7 @@ import { SHARED_PATH } from './sharing'
 
 /**
  * Every tab is its own download, so opening the site costs one page rather than
- * all ten plus every data file. The page you asked for loads first; the rest
+ * all of them plus every data file. The page you asked for loads first; the rest
  * follow quietly once the browser is idle (see `prefetchPages`), which keeps
  * tab switches quick and the installed app usable offline.
  */
@@ -24,6 +24,7 @@ const loaders: Record<string, () => Promise<PageModule>> = {
   '/seed': () => import('../pages/SeedTracker'),
   '/plan': () => import('../pages/RollPlan'),
   '/tiers': () => import('../pages/TierList'),
+  '/friends': () => import('../pages/Friends'),
 }
 
 export const PAGE_PATHS = Object.keys(loaders)

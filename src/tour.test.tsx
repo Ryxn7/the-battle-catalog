@@ -78,7 +78,7 @@ it.each(Object.entries(TOURS))('%s finds something to light up at every step', a
   const router = open('/')
   if (id !== 'welcome') {
     fireEvent.click(await screen.findByText('Show', {}, slow))
-    const title = { 'seed-sync': 'Your seed follows you', 'unranked-cats': 'Unranked cats in the Optimizer', 'share-collection': 'Share your collection' }[id]!
+    const title = { 'seed-sync': 'Your seed follows you', 'unranked-cats': 'Unranked cats in the Optimizer', 'share-collection': 'Share your collection', friends: 'A friends list' }[id]!
     fireEvent.click(screen.getByText(title).parentElement!.querySelector('button')!)
   }
   for (const [i, { title, path, target }] of (steps as TourStep[]).entries()) {

@@ -13,6 +13,7 @@ export const PAGE_TABLES: Record<string, string[]> = {
   '/seed': ['cats'],
   '/plan': ['cats'],
   '/tiers': ['cats'],
+  '/friends': [],
 }
 
 /**

@@ -26,6 +26,7 @@ const hooks = async () => ({
   ...(await import('./useUserResources')),
   ...(await import('./useSeedSession')),
   ...(await import('./useUserShare')),
+  ...(await import('./useFriends')),
 })
 
 const TAMA = { user_id: USER_ID, cat_id: 7, owned: true, form: 2, level: 50, plus_level: 30 }
@@ -111,6 +112,14 @@ const cases = [
     edit: (h: any) => h.setName('Mina'),
     use: async () => (await hooks()).useUserShare,
     saved: { user_id: USER_ID, code: 'abcdefgh23456789', name: 'Mina' },
+  },
+  {
+    name: 'friend code',
+    table: 'user_friend_codes',
+    seed: [{ user_id: USER_ID, code: 'abcd2345' }],
+    edit: (h: any) => h.makeCode(),
+    use: async () => (await hooks()).useFriends,
+    saved: { user_id: USER_ID, code: expect.stringMatching(/^(?!abcd2345)[a-z0-9]{8}$/) },
   },
 ]
 

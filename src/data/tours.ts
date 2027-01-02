@@ -95,6 +95,15 @@ export const TOURS = {
       ifMissing: 'You’ll find sharing here on the Collection tab. It isn’t available right now, so come back to this one later.',
     },
   ],
+  friends: [
+    {
+      path: '/friends',
+      target: 'friends',
+      title: 'Add your friends',
+      body: 'Get a friend code here and swap codes with someone you know. Once one of you accepts, you can both look through each other’s cats.',
+      ifMissing: 'Friends have their own tab. It isn’t available right now, so come back to this one later.',
+    },
+  ],
 } satisfies Record<string, TourStep[]>
 
 export type TourId = keyof typeof TOURS
