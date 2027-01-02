@@ -57,6 +57,11 @@ export const PATCH_NOTES: PatchNote[] = [
         tour: 'unranked-cats',
       },
       {
+        title: 'Sign in with Discord',
+        detail:
+          'You can use Discord as well as Google. If both use the same verified email, they open the same account and the same collection.',
+      },
+      {
         title: 'Fixes across the site',
         detail:
           'Tabs open at the top again, number boxes keep what you type, and a page says so when your saved data didn’t load. In 118 stages, an enemy that comes at several strengths now shows them all.',

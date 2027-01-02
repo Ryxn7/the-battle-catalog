@@ -96,6 +96,17 @@ it('stays in the demo after a reload, and leaves it on request', async () => {
   expect(await screen.findByText('Continue with Google')).toBeTruthy()
 })
 
+it('offers every way to sign in from the demo, and signs in with the one picked', async () => {
+  const signInWithOAuth = vi.fn(async () => ({}))
+  Object.assign(server.client.auth, { signInWithOAuth })
+  open('/materials')
+  await tryIt()
+  fireEvent.click(await screen.findByText('Sign in'))
+  expect(await screen.findByText('Continue with Google')).toBeTruthy()
+  fireEvent.click(screen.getByText('Continue with Discord'))
+  expect(signInWithOAuth).toHaveBeenCalledWith(expect.objectContaining({ provider: 'discord' }))
+})
+
 it('replaces the sample with the real account on signing in, for good', async () => {
   server.tables.user_cats = [{ user_id: USER_ID, cat_id: 0, owned: true, form: 0, level: 1, plus_level: 0 }]
   open('/')

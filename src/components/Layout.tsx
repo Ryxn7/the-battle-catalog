@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import { GROUPED_TABS as GROUPED, GROUP_LABEL } from '../lib/tabs'
-import { signInWithProvider, signOut, useAuth } from '../lib/auth'
+import { signOut, useAuth } from '../lib/auth'
+import { getIdentity } from '../lib/identity'
 import { useTour } from '../lib/tour'
 import { ArrowRight, Close, Menu, Paw } from './icons'
+import Avatar from './Avatar'
 import DemoNotice from './DemoNotice'
 import NightSides from './NightSides'
 import UnsavedNotice from './UnsavedNotice'
@@ -101,17 +103,13 @@ function TabSheet({ onClose }: { onClose: () => void }) {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { session, demo } = useAuth()
+  const { session, demo, setDemo } = useAuth()
   const { pathname } = useLocation()
   const navigation = useNavigationType()
   const [sheetOpen, setSheetOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
 
-  const displayName =
-    (session?.user.user_metadata.full_name as string | undefined) ??
-    (session?.user.user_metadata.name as string | undefined) ??
-    session?.user.email ??
-    (demo ? 'Sample account' : 'Commander')
+  const { name, avatarUrl } = getIdentity(session?.user)
 
   // A tab opens at its top, not as far down as the last one was scrolled. On
   // Back, Forward and reload ('POP') the browser restores the place itself.
@@ -154,11 +152,13 @@ export default function Layout({ children }: { children: ReactNode }) {
           </Link>
           <div className="flex shrink-0 items-center gap-3">
             <span className="hidden max-w-[12rem] truncate text-[13px] text-zinc-500 md:inline">
-              {displayName}
+              {demo ? 'Sample account' : name}
             </span>
+            {!demo && <Avatar name={name} url={avatarUrl} />}
             {demo ? (
               <button
-                onClick={() => void signInWithProvider('google')}
+                // Back to the front door, where they pick Google or Discord.
+                onClick={() => setDemo(false)}
                 className="rounded-lg bg-zinc-100 px-3 py-1.5 text-[13px] font-semibold text-zinc-900 transition hover:bg-white touch:-my-1 touch:py-2.5"
               >
                 Sign in

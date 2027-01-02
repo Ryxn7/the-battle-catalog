@@ -34,6 +34,12 @@ export default function SignIn() {
           Continue with Google
         </button>
         <button
+          onClick={() => void signInWithProvider('discord')}
+          className="mt-3 w-full rounded-xl bg-white/[0.06] px-4 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-inset ring-white/10 transition hover:bg-white/10"
+        >
+          Continue with Discord
+        </button>
+        <button
           onClick={() => setDemo(true)}
           className="mt-3 w-full rounded-xl px-4 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-inset ring-white/15 transition hover:bg-white/[0.06]"
         >
