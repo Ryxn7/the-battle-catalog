@@ -76,6 +76,8 @@ export class FakeServer {
       })
     if (failure) return reply(failure.status, failure.body)
 
+    if (url.pathname.includes('/rpc/')) return reply(204, null)
+
     const rows = (this.tables[table] ??= [])
     if (method === 'GET') {
       const offset = Number(url.searchParams.get('offset') ?? 0)

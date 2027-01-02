@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './lib/auth'
 import { isSupabaseConfigured } from './lib/supabase'
+import CrashGuard from './components/CrashGuard'
 import Layout from './components/Layout'
 import SetupNotice from './components/SetupNotice'
 import SignIn from './pages/SignIn'
@@ -35,7 +36,15 @@ export default function App() {
       <Layout>
         <Routes>
           {PAGE_PATHS.map((path) => (
-            <Route key={path} path={path} element={<PageSlot key={path} path={path} />} />
+            <Route
+              key={path}
+              path={path}
+              element={
+                <CrashGuard key={path}>
+                  <PageSlot path={path} />
+                </CrashGuard>
+              }
+            />
           ))}
           {TABS.filter((tab) => !built.has(tab.path)).map((tab) => (
             <Route key={tab.path} path={tab.path} element={<Placeholder tab={tab} />} />

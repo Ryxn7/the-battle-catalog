@@ -1,4 +1,5 @@
 import { DEMO_USER, loadSample, type SampleAccount } from './demo'
+import { reportRefusal } from './errorReports'
 import type { saveQueues } from './saveQueue'
 
 /** `E` is what an edit holds: the whole value, or only the columns it changes. */
@@ -110,6 +111,7 @@ class TableStore<K, V, E> {
       this.loaded = true
       if (!unchanged) this.set({ values, loading: false })
     } else if (!this.loaded) {
+      reportRefusal('load', error)
       this.set({ loading: false, loadError: `Failed to load ${this.table.label}: ${error.message}` })
     }
     // A failed refresh keeps what is on screen. The next one may work.

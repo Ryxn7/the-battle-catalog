@@ -3,9 +3,13 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './lib/auth'
 import App from './App'
+import CrashGuard from './components/CrashGuard'
 import { loadSample, wasInDemo } from './lib/demo'
+import { watchForErrors } from './lib/errorReports'
 import { preloadPage } from './lib/pages'
 import './index.css'
+
+if (import.meta.env.PROD) watchForErrors()
 
 // A returning player will land on this page, so fetch its code alongside the
 // sign-in check instead of after it. Signed-out visitors skip the download.
@@ -18,11 +22,13 @@ if (Object.keys(localStorage).some((key) => /^sb-.*-auth-token$/.test(key))) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
+    <CrashGuard>
+      <BrowserRouter>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </BrowserRouter>
+    </CrashGuard>
   </StrictMode>,
 )
 
