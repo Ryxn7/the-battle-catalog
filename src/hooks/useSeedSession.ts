@@ -26,7 +26,7 @@ const ROW = 'row'
  *
  * No `copyAs`: rolls made from an old seed would show the wrong cats.
  */
-const table: SyncedTable<typeof ROW, SeedPosition | null> = {
+export const seedTable: SyncedTable<typeof ROW, SeedPosition | null> = {
   label: 'your seed',
   load: async () => {
     const { data, error } = await supabase!
@@ -71,7 +71,7 @@ const table: SyncedTable<typeof ROW, SeedPosition | null> = {
  * device to the next.
  */
 export function useSeedSession() {
-  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(seedTable)
   const { demo } = useAuth()
   const device = useDeviceState()
   const stored = values.get(ROW)

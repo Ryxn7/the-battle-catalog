@@ -27,6 +27,7 @@ import { getIdentity } from '../lib/identity'
 import { useTour } from '../lib/tour'
 import type { CatData } from '../data/types'
 import { ArrowRight } from '../components/icons'
+import BackupPanel from '../components/BackupPanel'
 import PatchNotes from '../components/PatchNotes'
 import {
   Badge,
@@ -477,6 +478,8 @@ function LoadedDashboard({
           </p>
         </Panel>
       )}
+
+      <BackupPanel />
     </PageStack>
   )
 }

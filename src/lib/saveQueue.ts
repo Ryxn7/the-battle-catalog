@@ -175,6 +175,10 @@ export function subscribeSaves(listener: () => void) {
 
 export const flushSaves = () => queues.forEach(({ queue }) => void queue.flush())
 
+/** Whether anything of this user's still has to reach the server. */
+export const savesPending = (userId: string | undefined) =>
+  queues.some((q) => q.userId === userId && q.queue.size > 0)
+
 /** "2 changes ..." while saves are failing for this user, otherwise null. */
 export function saveProblem(userId: string | undefined): string | null {
   const failing = queues.filter((q) => q.userId === userId && q.queue.error)

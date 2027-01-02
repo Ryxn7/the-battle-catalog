@@ -11,7 +11,7 @@ export interface UserTalent {
 
 const key = (catId: number, talentId: number) => `${catId}:${talentId}`
 
-const table: SyncedTable<string, UserTalent> = {
+export const talentTable: SyncedTable<string, UserTalent> = {
   label: 'talents',
   copyAs: 'talents',
   load: async () => {
@@ -46,7 +46,7 @@ const table: SyncedTable<string, UserTalent> = {
 
 /** This user's talent levels. */
 export function useUserTalents() {
-  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(talentTable)
 
   const getLevel = useCallback(
     (catId: number, talentId: number) => values.get(key(catId, talentId))?.level ?? 0,

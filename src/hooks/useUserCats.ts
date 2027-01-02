@@ -13,7 +13,7 @@ export interface UserCat {
 
 export type UserCatPatch = Partial<Omit<UserCat, 'cat_id'>>
 
-const defaultRow = (catId: number): UserCat => ({
+export const defaultRow = (catId: number): UserCat => ({
   cat_id: catId,
   owned: false,
   form: 0,
@@ -26,7 +26,7 @@ const defaultRow = (catId: number): UserCat => ({
  * cannot undo what another device changed on it. Columns left out of a new row
  * get the database defaults, which match defaultRow except for `owned`.
  */
-const table: SyncedTable<number, UserCat, UserCatPatch> = {
+export const catTable: SyncedTable<number, UserCat, UserCatPatch> = {
   label: 'collection',
   copyAs: 'cats',
   // An account without cats is greeted as a new player.
@@ -64,7 +64,7 @@ const table: SyncedTable<number, UserCat, UserCatPatch> = {
  * user_id is sent explicitly to satisfy the insert WITH CHECK.
  */
 export function useUserCats() {
-  const { values: rows, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { values: rows, edit, loading, loadError, retryLoad } = useSyncedMap(catTable)
 
   const update = useCallback(
     (catId: number, patch: UserCatPatch) =>

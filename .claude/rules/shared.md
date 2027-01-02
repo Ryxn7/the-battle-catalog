@@ -66,6 +66,7 @@ To add a player table:
 1. Write the next numbered file in `supabase/migrations/` (open pull requests may already use that number), using `0006_seed_state.sql` as the model. It needs row level security, own-row policies and explicit grants.
 2. Add `sample` rows for the demo.
 3. Add the table to `src/test/fakeServer.ts` and to the cases in `src/hooks/userData.test.ts`.
+4. If players enter it by hand, add it to the backup file (`src/lib/backup.ts`, `src/hooks/useBackup.ts`). Players keep those files for years, so raise its `VERSION` and keep reading the older ones.
 
 Never run SQL on the live database or change Supabase settings yourself. Put the SQL file in the pull request and say there that the project owner has to run it. Code can go live before the SQL is run, so it has to keep working without it (see `isMissingTable` in `useSeedSession.ts`).
 

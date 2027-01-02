@@ -84,7 +84,8 @@ class TableStore<K, V, E> {
   /** What the browser's copy holds. */
   private written: ReadonlyMap<K, V> | null = null
   private copyTimer: ReturnType<typeof setTimeout> | undefined
-  private running = false
+  /** The load under way, which ends with why it failed, or null. */
+  private running: Promise<string | null> | null = null
   private startedAt = 0
   /** Edits the running load may have missed. */
   private sinceLoadBegan: [K, E][] | null = null
@@ -131,6 +132,21 @@ class TableStore<K, V, E> {
     if (Date.now() - this.startedAt >= REFRESH_GAP) void this.load()
   }
 
+  /**
+   * The rows as the server has them now, with edits still being saved on top.
+   * Rejects when they can't be read, whatever is on screen.
+   */
+  fresh = async (): Promise<ReadonlyMap<K, V>> => {
+    if (this.userId !== DEMO_USER || !this.loaded) {
+      // One already under way may have read the rows before another device's save.
+      await this.running
+      const error = await this.load()
+      if (error !== null) throw new Error(error)
+    }
+    if (!this.inUse()) throw new Error('You are signed out.')
+    return this.state.values
+  }
+
   edit = (change: (current: ReadonlyMap<K, V>) => [K, E][]) => {
     if (!this.loaded && (!this.copy || this.copyError)) return
     const changes = change(this.state.values)
@@ -163,8 +179,11 @@ class TableStore<K, V, E> {
   /** False once its user has signed out. */
   private inUse = () => stores.get(this.table) === this
 
-  private async load() {
-    this.running = true
+  private load(): Promise<string | null> {
+    return (this.running ??= this.loadNow())
+  }
+
+  private async loadNow(): Promise<string | null> {
     this.startedAt = Date.now()
     // A save still running now, or started during the load, may finish before
     // the load answers with the older row. So put all of them back on top.
@@ -174,7 +193,7 @@ class TableStore<K, V, E> {
       data: null,
       error: { message: e instanceof Error ? e.message : String(e) },
     }))
-    this.running = false
+    this.running = null
     this.sinceLoadBegan = null
     if (!error) {
       const held = this.held.filter(([k, e]) => sameWhereEdited(e, this.copy?.get(k), data!.get(k)))
@@ -200,6 +219,7 @@ class TableStore<K, V, E> {
       this.retryLater()
     }
     // A failed refresh keeps what is on screen. The next one may work.
+    return error && error.message
   }
 
   /** In silence, so the message on screen doesn't come and go. */
