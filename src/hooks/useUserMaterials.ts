@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase'
 import { saveQueues } from '../lib/saveQueue'
 import { loadAll, replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
-const table: SyncedTable<string, number> = {
+export const materialTable: SyncedTable<string, number> = {
   label: 'materials',
   copyAs: 'materials',
   load: async () => {
@@ -32,7 +32,7 @@ const table: SyncedTable<string, number> = {
 
 /** This user's material quantities, keyed by material_id. */
 export function useUserMaterials() {
-  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(materialTable)
 
   const getQuantity = useCallback((id: string) => values.get(id) ?? 0, [values])
   const setQuantity = useCallback(

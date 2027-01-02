@@ -36,8 +36,14 @@ export const PATCH_NOTES: PatchNote[] = [
   {
     version: '16.0',
     date: '2027-01-02',
-    summary: 'A friends list, a link to share your collection, a guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
+    summary: 'Backup files, a friends list, a link to share your collection, a guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
     items: [
+      {
+        title: 'Backup files',
+        detail:
+          'Download your cats, talents, materials, stages, tickets and seed as a file from the bottom of this page, and load it back if something goes wrong.',
+        tour: 'backup',
+      },
       {
         title: 'A friends list',
         detail:

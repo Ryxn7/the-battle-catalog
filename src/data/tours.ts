@@ -104,6 +104,14 @@ export const TOURS = {
       ifMissing: 'Friends have their own tab. It isn’t available right now, so come back to this one later.',
     },
   ],
+  backup: [
+    {
+      path: '/',
+      target: 'backup',
+      title: 'Keep a copy of your data',
+      body: 'Download everything you’ve entered as a file. If something goes wrong, load the file here to get it back. You’ll see what changes before anything is replaced.',
+    },
+  ],
 } satisfies Record<string, TourStep[]>
 
 export type TourId = keyof typeof TOURS

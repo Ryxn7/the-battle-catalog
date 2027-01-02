@@ -49,7 +49,7 @@ const ROW = 'row'
  * tickets down with it. So we retry without that column and carry on in a
  * degraded mode instead, since the plan is still useful without Legend Tickets.
  */
-const table: SyncedTable<typeof ROW, StoredResources, Partial<StoredResources>> = {
+export const resourceTable: SyncedTable<typeof ROW, StoredResources, Partial<StoredResources>> = {
   label: 'resources',
   load: async () => {
     const full = await supabase!.from('user_resources').select(COLUMNS).maybeSingle()
@@ -78,7 +78,7 @@ const table: SyncedTable<typeof ROW, StoredResources, Partial<StoredResources>> 
 
 /** This user's spendable roll currency. */
 export function useUserResources() {
-  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(resourceTable)
   const stored = values.get(ROW)
   /** False when the database predates migration 0005. */
   const hasLegendTickets = !stored || stored.legend_tickets !== undefined

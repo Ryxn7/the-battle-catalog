@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase'
 import { saveQueues } from '../lib/saveQueue'
 import { loadAll, replace, useSyncedMap, type SyncedTable } from './useSyncedMap'
 
-const table: SyncedTable<string, number> = {
+export const stageTable: SyncedTable<string, number> = {
   label: 'stage progress',
   copyAs: 'stages',
   load: async () => {
@@ -59,7 +59,7 @@ const clamp = (n: number) => Math.min(4, Math.max(0, n))
  * - `cleared` → Set of stage_ids with ≥1 star, for the optimizer's resist-gating
  */
 export function useUserStages() {
-  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(table)
+  const { values, edit, loading, loadError, retryLoad } = useSyncedMap(stageTable)
 
   const cleared = useMemo(
     () => new Set([...values].filter(([, stars]) => stars > 0).map(([id]) => id)),
