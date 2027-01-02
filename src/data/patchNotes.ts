@@ -35,9 +35,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     version: '16.0',
-    date: '2027-01-01',
-    summary: 'A guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
+    date: '2027-01-02',
+    summary: 'A link to share your collection, a guided tour, a seed that follows you between devices, and unranked cats in the Optimizer.',
     items: [
+      {
+        title: 'Share your collection',
+        detail:
+          'Turn on sharing in the Collection tab to get a link that shows off your cats. It’s off unless you turn it on, and you can turn it off any time.',
+        tour: 'share-collection',
+      },
       {
         title: 'A guided tour',
         detail:
@@ -70,6 +76,11 @@ export const PATCH_NOTES: PatchNote[] = [
         title: 'Fixes across the site',
         detail:
           'Tabs open at the top again, number boxes keep what you type, and a page says so when your saved data didn’t load. In 118 stages, an enemy that comes at several strengths now shows them all.',
+      },
+      {
+        title: 'Report a problem',
+        detail:
+          'Something wrong, or an idea? Use “Report a problem” at the bottom of any page or in the list of all tabs. If a page breaks while you’re signed in, the site also sends the error, the tab and your browser by itself, never who you are.',
       },
     ],
   },

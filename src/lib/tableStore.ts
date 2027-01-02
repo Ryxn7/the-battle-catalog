@@ -1,5 +1,6 @@
 import { DEMO_USER, loadSample, type SampleAccount } from './demo'
 import { readCopy, writeCopy } from './deviceCopy'
+import { reportRefusal } from './errorReports'
 import { subscribeSaves, type saveQueues } from './saveQueue'
 import { supabase } from './supabase'
 
@@ -182,17 +183,22 @@ class TableStore<K, V, E> {
       // from working everything out again.
       const unchanged = !this.state.loading && !this.state.loadError && sameRows(this.state.values, values)
       this.loaded = true
+      const back = this.copyError !== null
       this.copy = this.copyError = null
       this.held = []
       if (!unchanged) this.set({ values, loading: false })
       if (held.length > 0) this.table.queueFor(this.userId).put(held)
       this.keepCopy()
       copyListeners.forEach((l) => l())
+      // The server answers again, so whatever had no copy to show can load too.
+      if (back) retryFailed()
     } else if (this.copy) {
+      reportRefusal('load', error)
       this.copyError = error.message
       copyListeners.forEach((l) => l())
       setTimeout(() => this.inUse() && this.refresh(), COPY_RETRY)
     } else if (!this.loaded) {
+      reportRefusal('load', error)
       this.set({ loading: false, loadError: `Failed to load ${this.table.label}: ${error.message}` })
     }
     // A failed refresh keeps what is on screen. The next one may work.
@@ -242,6 +248,7 @@ export function copyProblem(): string | null {
     : null
 }
 
+const retryFailed = () => stores.forEach((s) => s.state.loadError && s.open())
 export const retryCopies = () => stores.forEach((s) => s.copyError && s.open())
 
 // A finished save is what makes an edit part of the copy.

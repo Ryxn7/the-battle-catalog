@@ -25,6 +25,7 @@ const hooks = async () => ({
   ...(await import('./useUserStages')),
   ...(await import('./useUserResources')),
   ...(await import('./useSeedSession')),
+  ...(await import('./useUserShare')),
 })
 
 const TAMA = { user_id: USER_ID, cat_id: 7, owned: true, form: 2, level: 50, plus_level: 30 }
@@ -102,6 +103,14 @@ const cases = [
     edit: (h: any) => h.undoRoll(),
     use: async () => (await hooks()).useSeedSession,
     saved: { user_id: USER_ID, seed: 111, last_id: 0, history: [] },
+  },
+  {
+    name: 'sharing',
+    table: 'user_shares',
+    seed: [{ user_id: USER_ID, code: 'abcdefgh23456789', name: 'Tama' }],
+    edit: (h: any) => h.setName('Mina'),
+    use: async () => (await hooks()).useUserShare,
+    saved: { user_id: USER_ID, code: 'abcdefgh23456789', name: 'Mina' },
   },
 ]
 
@@ -525,7 +534,7 @@ describe('switching accounts', () => {
   })
 })
 
-describe.each(cases.filter((c) => c.name !== 'resources' && c.name !== 'seed'))(
+describe.each(cases.filter((c) => ['cats', 'talents', 'materials', 'stages'].includes(c.name)))(
   '$name on a return visit',
   ({ table, seed, edit, use, saved }) => {
     /** Visits once, then opens the site again in the same browser. */
@@ -669,6 +678,8 @@ describe('the copy kept in the browser', () => {
     expect(second.result.current).toMatchObject({ loading: false, loadError: null })
     expect(level(second)).toBe(50)
     expect(copyProblem()).toContain('server down')
+    // The project owner hears about it, even though the player still has a page.
+    expect(server.requests.some((r) => r.table === 'report_error')).toBe(true)
     act(() => second.result.current.update(7, { level: 51 }))
     expect(level(second)).toBe(50)
     server.fail = () => null
@@ -676,6 +687,20 @@ describe('the copy kept in the browser', () => {
     await later(60_000)
     expect(level(second)).toBe(60)
     expect(copyProblem()).toBeNull()
+  })
+
+  it('brings back the rest of the page too once the server answers', async () => {
+    await openCats()
+    await later(2_000)
+    reopen()
+    server.fail = failLoads
+    await openCats()
+    const { result } = renderHook((await hooks()).useUserShare)
+    await later(12_000)
+    expect(result.current.loadError).toContain('server down')
+    server.fail = () => null
+    await later(60_000)
+    expect(result.current.loadError).toBeNull()
   })
 
   it('is not replaced by the empty answer a lapsed sign-in gets', async () => {

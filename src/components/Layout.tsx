@@ -8,6 +8,7 @@ import { ArrowRight, Close, Menu, Paw } from './icons'
 import Avatar from './Avatar'
 import DemoNotice from './DemoNotice'
 import NightSides from './NightSides'
+import { ReportDialog, useCanReport } from './ReportProblem'
 import UnsavedNotice from './UnsavedNotice'
 
 /**
@@ -18,7 +19,7 @@ import UnsavedNotice from './UnsavedNotice'
  * with room for each tab's own description, which until now was written for all
  * ten tabs and rendered for none of them.
  */
-function TabSheet({ onClose }: { onClose: () => void }) {
+function TabSheet({ onClose, onReport }: { onClose: () => void; onReport?: () => void }) {
   const { startTour } = useTour()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -96,6 +97,17 @@ function TabSheet({ onClose }: { onClose: () => void }) {
           >
             Take the tour
           </button>
+          {onReport && (
+            <button
+              onClick={() => {
+                onClose()
+                onReport()
+              }}
+              className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-zinc-100 ring-1 ring-inset ring-white/10 transition hover:bg-white/[0.04]"
+            >
+              Report a problem
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -106,6 +118,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { session, demo, setDemo } = useAuth()
   const { pathname } = useLocation()
   const navigation = useNavigationType()
+  const canReport = useCanReport()
+  const [reporting, setReporting] = useState(false)
   const [sheetOpen, setSheetOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
 
@@ -240,10 +254,21 @@ export default function Layout({ children }: { children: ReactNode }) {
             Roll data by godfat
             <ArrowRight size={11} />
           </a>
+          {canReport && (
+            <button onClick={() => setReporting(true)} className="text-zinc-300 underline transition hover:text-zinc-100">
+              Report a problem
+            </button>
+          )}
         </div>
       </footer>
 
-      {sheetOpen && <TabSheet onClose={() => setSheetOpen(false)} />}
+      {sheetOpen && (
+        <TabSheet
+          onClose={() => setSheetOpen(false)}
+          onReport={canReport ? () => setReporting(true) : undefined}
+        />
+      )}
+      {reporting && <ReportDialog onClose={() => setReporting(false)} />}
     </div>
   )
 }

@@ -86,6 +86,15 @@ export const TOURS = {
       body: 'Your seed is now saved to your account. Set it on your phone and it’s there on your computer, along with the rolls you’ve marked.',
     },
   ],
+  'share-collection': [
+    {
+      path: '/collection',
+      target: 'share',
+      title: 'Show off your collection',
+      body: 'Turn this on to get a link to your cats that anyone can open, no account needed. Turn it off any time and the link stops working.',
+      ifMissing: 'You’ll find sharing here on the Collection tab. It isn’t available right now, so come back to this one later.',
+    },
+  ],
 } satisfies Record<string, TourStep[]>
 
 export type TourId = keyof typeof TOURS

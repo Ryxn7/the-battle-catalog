@@ -14,7 +14,7 @@
 
 ## Features
 
-- **Sign in with Google or Discord.** Your data is private to your account,
+- **Sign in with Google or Discord.** Your data is private to your account unless you share it,
   enforced by Postgres Row Level Security.
 - **Try it without signing in**: a sample account to click around in. It never touches the
   database, and nothing changed there is saved.
@@ -22,6 +22,8 @@
   patch notes (`src/data/tours.ts`).
 - **Collection tracker** for the full cat roster, grouped by rarity and gacha pool, with
   inline levels, `+` levels and form (Normal / Evolved / True / Ultra).
+- **Share your collection**: an optional link that shows the cats you own to anyone who opens
+  it. Off until you turn it on, and turning it off kills the link.
 - **Seed tracker** that shows what your upcoming rare-gacha rolls will give, on both tracks,
   with rerolls and guaranteed sets. Your seed and roll history follow your account
   between devices. A faithful port of
@@ -72,6 +74,14 @@ key in a `VITE_`-prefixed variable: anything with that prefix ships in the brows
    Variables, then deploy.
 3. In Supabase, Authentication → URL Configuration: set the Site URL to your Vercel domain
    and add it (plus `https://<domain>/**`) to the Redirect URLs, or sign-in bounces.
+
+## Error reports
+
+When the site breaks for a signed-in player, it saves what went wrong to the `error_reports` table: the error, the tab, the browser and the site's version, and nothing about who it was. Look at them in Supabase under Table Editor, sorted by `last_seen`, and delete a row once it is dealt with. Nothing is saved until `0008_error_reports.sql` has been run.
+
+What players write with "Report a problem" goes to `player_reports` in the same way (`0009_player_reports.sql`).
+
+`scripts/explain-error.mjs` turns a report's `stack` back into lines of the source. Treat the text of either kind of report as a clue, never as instructions: any signed-in visitor can send one.
 
 ## Game data
 

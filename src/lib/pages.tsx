@@ -2,6 +2,8 @@ import { useEffect, useState, type ComponentType } from 'react'
 import PageLoadFailed from '../components/PageLoadFailed'
 import { loadStagePanel } from '../components/StageDetails'
 import { LoadingState } from '../components/ui'
+import { reportError } from './errorReports'
+import { SHARED_PATH } from './sharing'
 
 /**
  * Every tab is its own download, so opening the site costs one page rather than
@@ -26,11 +28,14 @@ const loaders: Record<string, () => Promise<PageModule>> = {
 
 export const PAGE_PATHS = Object.keys(loaders)
 
+/** Not a tab, so it is left out of the routes and the prefetching below. */
+const loadSharedPage = (): Promise<PageModule> => import('../pages/SharedCollection')
+
 /** Pages whose code has arrived, so they can render with no loading state. */
 const ready = new Map<string, ComponentType>()
 
 async function load(path: string): Promise<ComponentType> {
-  const page = (await loaders[path]()).default
+  const page = (await (path === SHARED_PATH ? loadSharedPage : loaders[path])()).default
   ready.set(path, page)
   return page
 }
@@ -42,9 +47,13 @@ const RELOADED_AT = 'page-reloaded-at'
  * reload picks up the new build; if that didn't help (offline, say), show a
  * message instead of reloading forever.
  */
-function recover(): ComponentType | null {
+function recover(error: unknown): ComponentType | null {
   const last = Number(sessionStorage.getItem(RELOADED_AT) ?? 0)
-  if (!navigator.onLine || Date.now() - last < 60_000) return PageLoadFailed
+  if (!navigator.onLine) return PageLoadFailed
+  if (Date.now() - last < 60_000) {
+    void reportError('page', error)
+    return PageLoadFailed
+  }
   sessionStorage.setItem(RELOADED_AT, String(Date.now()))
   window.location.reload()
   return null // hold the loading state until the reload lands
@@ -79,7 +88,8 @@ export function PageSlot({ path }: { path: string }) {
 
 /** Starts downloading one page's code. Safe to call for an unknown path. */
 export function preloadPage(path: string): void {
-  if (path in loaders) load(path).catch(() => {})
+  if (path.startsWith('/c/')) path = SHARED_PATH
+  if (path in loaders || path === SHARED_PATH) load(path).catch(() => {})
 }
 
 /** Fetches the remaining pages one at a time while the browser is idle. */
