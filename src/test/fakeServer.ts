@@ -129,6 +129,7 @@ export class FakeServer {
       return reply(200, share ? { name: share.name, cats } : null)
     }
     if (url.pathname.includes('/rpc/') && FRIEND_CALLS.includes(table)) return reply(200, this.friends(table, body[0]))
+    if (url.pathname.includes('/rpc/')) return table === 'send_player_report' ? reply(200, true) : reply(204, null)
 
     // Row level security: another player's rows are not there.
     const visible = (r: Row) => r.user_id === undefined || r.user_id === this.signedInAs

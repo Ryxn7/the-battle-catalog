@@ -13,6 +13,17 @@ More than one person works here, each with their own Claude, and the Claudes can
 - Merge only when the person you're working for asks you to. A merge to `main` goes live.
 - Leave `Co-Authored-By: Claude` lines out of commits.
 
+## Making a change
+
+- **Find the cause first.** See the problem happen before you change code, then fix what causes it instead of hiding the symptom. Look for the same mistake elsewhere: one copy-pasted box that was wrong usually means others are too.
+- **Add a test for every bug you fix.** Run it against the old code to see it fail, then against the fix to see it pass. Where you can, test for the whole kind of mistake, like the grid check in `src/pages/siteCheck.test.tsx`.
+- **Use the site before calling it done.** Click through what you changed in a real browser, at phone and computer size, with the console open. Bugs here have mostly hidden in failed loads, retyping in number boxes, remembered choices that no longer exist, and downloads that drop partway.
+- **Check facts instead of guessing.** Look up current docs for a library, and count or measure any number you give. If something seems to hit a limit, work out what sets it before accepting it.
+- **Look over the full diff** before you open the pull request, and take out anything the change doesn't need.
+- **Write the pull request for someone who wasn't there:** what was wrong, the cause, the fix, how you tested it, and what you couldn't test. Say so plainly if something failed or was skipped.
+- **Before a merge,** bring the branch up to date with `main` and wait for GitHub's checks to pass on that version. If they fail, fix the cause. Never skip or loosen a test to get past it.
+- **Keep these rules current.** When you learn something the next session would trip over, add it here in the same pull request, in a line or two.
+
 ## Commands
 
 ```sh
@@ -51,7 +62,7 @@ A mistake here can wipe what a player has entered by hand.
 
 To add a player table:
 
-1. Write the next numbered file in `supabase/migrations/`, using `0006_seed_state.sql` as the model. It needs row level security, own-row policies and explicit grants.
+1. Write the next numbered file in `supabase/migrations/` (open pull requests may already use that number), using `0006_seed_state.sql` as the model. It needs row level security, own-row policies and explicit grants.
 2. Add `sample` rows for the demo.
 3. Add the table to `src/test/fakeServer.ts` and to the cases in `src/hooks/userData.test.ts`.
 

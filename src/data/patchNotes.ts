@@ -78,6 +78,11 @@ export const PATCH_NOTES: PatchNote[] = [
         detail:
           'Tabs open at the top again, number boxes keep what you type, and a page says so when your saved data didn’t load. In 118 stages, an enemy that comes at several strengths now shows them all.',
       },
+      {
+        title: 'Report a problem',
+        detail:
+          'Something wrong, or an idea? Use “Report a problem” at the bottom of any page or in the list of all tabs. If a page breaks while you’re signed in, the site also sends the error, the tab and your browser by itself, never who you are.',
+      },
     ],
   },
   {

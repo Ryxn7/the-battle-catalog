@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from 'react'
 import PageLoadFailed from '../components/PageLoadFailed'
 import { loadStagePanel } from '../components/StageDetails'
 import { LoadingState } from '../components/ui'
+import { reportError } from './errorReports'
 import { SHARED_PATH } from './sharing'
 
 /**
@@ -47,9 +48,13 @@ const RELOADED_AT = 'page-reloaded-at'
  * reload picks up the new build; if that didn't help (offline, say), show a
  * message instead of reloading forever.
  */
-function recover(): ComponentType | null {
+function recover(error: unknown): ComponentType | null {
   const last = Number(sessionStorage.getItem(RELOADED_AT) ?? 0)
-  if (!navigator.onLine || Date.now() - last < 60_000) return PageLoadFailed
+  if (!navigator.onLine) return PageLoadFailed
+  if (Date.now() - last < 60_000) {
+    void reportError('page', error)
+    return PageLoadFailed
+  }
   sessionStorage.setItem(RELOADED_AT, String(Date.now()))
   window.location.reload()
   return null // hold the loading state until the reload lands

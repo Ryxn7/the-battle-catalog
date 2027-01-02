@@ -1,3 +1,4 @@
+import { reportRefusal } from './errorReports'
 import { supabase } from './supabase'
 
 export interface WriteError {
@@ -71,6 +72,7 @@ class SaveQueue<K, V> {
     this.inFlight = false
     this.error = error?.message ?? null
     this.failures = error ? this.failures + 1 : 0
+    if (error) reportRefusal('save', error)
     if (error) this.schedule(Math.min(RETRY_MAX, RETRY_MIN * 2 ** (this.failures - 1)))
     else if (this.entries.size > 0) this.schedule(SAVE_DELAY)
     else this.cancelTimer()
