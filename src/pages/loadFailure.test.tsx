@@ -51,6 +51,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   keepRowsOf(undefined) // so the next test starts with nothing loaded
+  localStorage.clear() // nor kept from a last visit
   vi.useRealTimers()
 })
 

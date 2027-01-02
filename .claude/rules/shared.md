@@ -55,6 +55,7 @@ A mistake here can wipe what a player has entered by hand.
 
 - Read and write player tables only through `useSyncedMap` (`src/hooks/`), which uses `src/lib/tableStore.ts` and `src/lib/saveQueue.ts`. They block edits until the data has loaded, retry failed saves, and keep an older save from landing on top of a newer one.
 - People use the site on a phone and a computer at once. Where a row has several independent fields, save only the ones that changed (`mergePatch`, and `groupByColumns` when saving several rows, as in `useUserCats.ts`). The seed row is the exception: its fields only make sense together, so it is saved whole.
+- The browser keeps a copy of some tables for the next visit (`copyAs`, `src/lib/deviceCopy.ts`). It can be older than the database, so it is only shown: `tableStore.ts` holds edits made on it until fresh rows arrive, and drops one if another device changed the same value. Never save from a copy directly. Leave `copyAs` out for the seed. If the shape of a copied row changes, raise `VERSION`.
 - Supabase returns at most 1000 rows without saying it left some out. Use `loadAll` for any table that can grow.
 - The sample account must never contact the database. Its rows come from `src/data/sampleAccount.json`, and its edits stay in memory.
 - Ids for cats, talents, materials and stages are stored in players' rows. An existing id must never change meaning.

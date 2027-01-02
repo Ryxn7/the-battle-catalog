@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { DEMO_USER, loadSample, rememberDemo, wasInDemo } from './demo'
+import { keepCopiesOf } from './deviceCopy'
 import { supabase } from './supabase'
 import { keepRowsOf } from './tableStore'
 
@@ -19,9 +20,23 @@ const AuthContext = createContext<AuthState>({
   setDemo: () => {},
 })
 
+/**
+ * The sign-in supabase-js keeps in the browser, without waiting for it to be
+ * renewed. Enough to know whose rows to show; the server still decides. It is
+ * removed when a sign-in ends, but stays when it only couldn't be renewed.
+ */
+function storedSession(): Session | null {
+  try {
+    const stored = JSON.parse(localStorage.getItem(supabase!.auth['storageKey']) ?? 'null')
+    return stored?.user?.id && stored.refresh_token ? stored : null
+  } catch {
+    return null
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [session, setSession] = useState(storedSession)
+  const [loading, setLoading] = useState(!session)
   const [demoOn, setDemoOn] = useState(wasInDemo)
 
   const setDemo = useCallback((on: boolean) => {
@@ -37,21 +52,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return
     }
     supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session)
+      setSession(data.session ?? storedSession())
       setLoading(false)
     })
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession)
+      setSession(newSession ?? storedSession())
     })
     return () => subscription.unsubscribe()
   }, [])
 
-  // Don't keep one account's rows in memory after it signs out.
+  // Don't keep one account's rows in memory or in the browser after it signs out.
   const demo = demoOn && !session
   const userId = session?.user.id ?? (demo ? DEMO_USER : undefined)
   useEffect(() => keepRowsOf(userId), [userId])
+  const accountId = session?.user.id
+  useEffect(() => {
+    if (!loading) keepCopiesOf(accountId)
+  }, [loading, accountId])
 
   // Signing in ends the demo, so signing out later shows the front door again.
   const signedIn = Boolean(session)

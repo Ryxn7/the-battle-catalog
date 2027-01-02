@@ -30,7 +30,7 @@ const noSubscription = () => () => {}
 
 /**
  * This user's rows of one table: edited optimistically and saved through the
- * table's queue. What an earlier page loaded shows at once, and is read again
+ * table's queue. What an earlier page or visit loaded shows at once, and is read again
  * in the background on opening a page and on coming back to the browser tab,
  * since another device may have changed it.
  *

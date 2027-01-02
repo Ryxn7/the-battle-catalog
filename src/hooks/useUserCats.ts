@@ -28,6 +28,9 @@ const defaultRow = (catId: number): UserCat => ({
  */
 const table: SyncedTable<number, UserCat, UserCatPatch> = {
   label: 'collection',
+  copyAs: 'cats',
+  // An account without cats is greeted as a new player.
+  skipEmptyCopy: true,
   load: async () => {
     const res = await loadAll<UserCat>((from, to) =>
       supabase!

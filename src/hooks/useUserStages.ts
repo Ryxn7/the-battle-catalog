@@ -5,6 +5,7 @@ import { loadAll, replace, useSyncedMap, type SyncedTable } from './useSyncedMap
 
 const table: SyncedTable<string, number> = {
   label: 'stage progress',
+  copyAs: 'stages',
   load: async () => {
     const res = await loadAll<{ stage_id: string; cleared: boolean; stars: number }>((from, to) =>
       supabase!

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type Session } from '@supabase/supabase-js'
 import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { fetchWithEarlyRows } from './earlyRows'
@@ -29,6 +29,11 @@ afterEach(() => {
 })
 
 it('asks early for exactly what the hooks ask for first', async () => {
+  const { supabase } = await import('./supabase')
+  vi.spyOn(supabase!.auth, 'getSession').mockResolvedValue({
+    data: { session: { user: { id: 'a' } } as Session },
+    error: null,
+  })
   const hooks = [
     (await import('../hooks/useUserCats')).useUserCats,
     (await import('../hooks/useUserTalents')).useUserTalents,

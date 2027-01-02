@@ -132,6 +132,7 @@ const SCENARIOS = [
   { name: 'stages-repeat', path: '/stages', signedIn: true, ready: 'main h1', repeat: true },
   // Second visit, more than an hour later.
   { name: 'dashboard-expired', path: '/', signedIn: true, ready: 'main h1', repeat: true, expired: true },
+  { name: 'stages-expired', path: '/stages', signedIn: true, ready: 'main h1', repeat: true, expired: true },
   // Tab clicks from a settled dashboard. Only the last click is timed.
   { name: 'tab-to-collection', path: '/', signedIn: true, ready: 'main h1', clicks: ['/collection'] },
   { name: 'tab-to-optimizer', path: '/', signedIn: true, ready: 'main h1', clicks: ['/optimizer'] },
@@ -268,6 +269,7 @@ async function once(build, s) {
       await page.goto(origin + s.path)
       await page.waitForSelector(s.ready)
       await page.waitForLoadState('networkidle')
+      await page.waitForTimeout(1200) // the copy for the next visit is written after a second
     }
     await page.close()
     page = await context.newPage()

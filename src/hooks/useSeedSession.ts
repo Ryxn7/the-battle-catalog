@@ -23,6 +23,8 @@ const ROW = 'row'
  * Saved whole, never column by column: a seed with another roll's history
  * would be wrong. `null` stands for a database without migration 0006, where
  * the position stays in the browser as it used to.
+ *
+ * No `copyAs`: rolls made from an old seed would show the wrong cats.
  */
 const table: SyncedTable<typeof ROW, SeedPosition | null> = {
   label: 'your seed',
