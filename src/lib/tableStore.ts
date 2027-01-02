@@ -32,8 +32,8 @@ export interface TableState<K, V> {
 
 /** Switching tabs fires several events at once, and sometimes rapidly. */
 const REFRESH_GAP = 5_000
-/** How long to wait after failing to replace a copy from the last visit. */
-const COPY_RETRY = 15_000
+/** How long to wait after a failed first load before trying again. */
+const LOAD_RETRY = 15_000
 /** Writing the copy takes the phone a moment, so let the page draw first. */
 const COPY_DELAY = 1_000
 
@@ -127,7 +127,7 @@ class TableStore<K, V, E> {
   refresh = () => {
     // The demo's edits exist only here, and a second load would undo them.
     if (this.userId === DEMO_USER) return
-    if (!(this.loaded || this.copy) || this.running || document.visibilityState === 'hidden') return
+    if (this.state.loading || this.running || document.visibilityState === 'hidden') return
     if (Date.now() - this.startedAt >= REFRESH_GAP) void this.load()
   }
 
@@ -183,25 +183,28 @@ class TableStore<K, V, E> {
       // from working everything out again.
       const unchanged = !this.state.loading && !this.state.loadError && sameRows(this.state.values, values)
       this.loaded = true
-      const back = this.copyError !== null
       this.copy = this.copyError = null
       this.held = []
-      if (!unchanged) this.set({ values, loading: false })
+      if (!unchanged) this.set({ values, loading: false, loadError: null })
       if (held.length > 0) this.table.queueFor(this.userId).put(held)
       this.keepCopy()
       copyListeners.forEach((l) => l())
-      // The server answers again, so whatever had no copy to show can load too.
-      if (back) retryFailed()
     } else if (this.copy) {
       reportRefusal('load', error)
       this.copyError = error.message
       copyListeners.forEach((l) => l())
-      setTimeout(() => this.inUse() && this.refresh(), COPY_RETRY)
+      this.retryLater()
     } else if (!this.loaded) {
       reportRefusal('load', error)
       this.set({ loading: false, loadError: `Failed to load ${this.table.label}: ${error.message}` })
+      this.retryLater()
     }
     // A failed refresh keeps what is on screen. The next one may work.
+  }
+
+  /** In silence, so the message on screen doesn't come and go. */
+  private retryLater() {
+    setTimeout(() => this.inUse() && !this.loaded && this.refresh(), LOAD_RETRY)
   }
 
   private async read(): ReturnType<SyncedTable<K, V, E>['load']> {
@@ -248,7 +251,6 @@ export function copyProblem(): string | null {
     : null
 }
 
-const retryFailed = () => stores.forEach((s) => s.state.loadError && s.open())
 export const retryCopies = () => stores.forEach((s) => s.copyError && s.open())
 
 // A finished save is what makes an edit part of the copy.
@@ -256,7 +258,7 @@ subscribeSaves(() => stores.forEach((s) => s.keepCopy()))
 
 if (typeof window !== 'undefined') {
   const finishCopies = () => stores.forEach((s) => s.finishCopy())
-  window.addEventListener('online', retryCopies)
+  window.addEventListener('online', () => stores.forEach((s) => s.refresh()))
   window.addEventListener('pagehide', finishCopies)
   // Phones often drop a background tab without any further event.
   document.addEventListener('visibilitychange', () => {

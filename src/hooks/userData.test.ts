@@ -333,6 +333,27 @@ describe('loading', () => {
   })
 })
 
+describe('a page that has no copy to show', () => {
+  it('loads by itself once the server answers, without flashing in between', async () => {
+    const { useFriends } = await import('./useFriends')
+    server.fail = () => SERVER_ERROR
+    const { result } = renderHook(useFriends)
+    await later(12_000)
+    const failed = () => result.current.sources.map((s) => Boolean(s.loadError))
+    expect(failed()).toEqual([true, true])
+    const seen = new Set<boolean>()
+    for (let i = 0; i < 30; i++) {
+      await later(1_000)
+      seen.add(result.current.loading)
+    }
+    expect([...seen]).toEqual([false])
+    server.fail = () => null
+    await later(40_000)
+    expect(failed()).toEqual([false, false])
+    expect(result.current.loading).toBe(false)
+  })
+})
+
 describe('changes made on another device', () => {
   const comeBack = async () => {
     act(() => void window.dispatchEvent(new Event('focus')))
